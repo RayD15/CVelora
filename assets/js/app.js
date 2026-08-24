@@ -291,7 +291,7 @@ function templateModern(){
   if(state.layout==='single'){
     return `<div class="flex flex-col">${left.replace('p-[26px] sm:p-[28px]','p-[24px] sm:p-[26px]')}${right}</div>`;
   }
-  return `<div class="grid" style="grid-template-columns:248px 1fr; min-height:297mm">${left}${right}</div>`;
+  return `<div class="grid" style="grid-template-columns:248px 1fr; min-height:auto">${left}${right}</div>`;
 }
 
 function templateMinimal(){
@@ -417,7 +417,7 @@ function templateExecutive(){
 }
 function templateSwiss(){
   const p=state.personal; const c=state.color;
-  return `<div class="bg-white text-[#1a1a1a] grid" style="grid-template-columns:52px 1fr; min-height:297mm">
+  return `<div class="bg-white text-[#1a1a1a] grid" style="grid-template-columns:52px 1fr; min-height:auto">
       <div class="flex flex-col items-center py-[18px] gap-[14px]" style="background:${c}">
         <div class="mono text-[9px] tracking-[0.18em] font-semibold text-white" style="writing-mode:vertical-rl; transform:rotate(180deg)">CVFORGE — 2026</div>
         <div class="w-[1px] h-[24px] bg-white/30"></div>
@@ -447,7 +447,7 @@ function templateSwiss(){
 function templateProfessional(){
   const p=state.personal; const c=state.color;
   const photo = state.showPhoto ? (p.photo ? `<img src="${p.photo}" class="w-[72px] h-[72px] rounded-[10px] object-cover border border-[#ece9e3]">` : `<div class="w-[72px] h-[72px] rounded-[10px] flex items-center justify-center font-bold text-white" style="background:${c}">${(p.fullName||'?')[0]}</div>`) : '';
-  return `<div class="bg-white text-[#1a1a1a] grid" style="grid-template-columns:228px 1fr; min-height:297mm">
+  return `<div class="bg-white text-[#1a1a1a] grid" style="grid-template-columns:228px 1fr; min-height:auto">
       <div class="p-[22px] border-r border-[#ece9e3]" style="background:#fcfaf7">
         <div class="flex flex-col items-center text-center">
           ${photo}
