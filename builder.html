@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Merakit CV — CVelora</title>
 <meta name="color-scheme" content="light">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230A0A0B'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='serif' font-size='18'>◆</text></svg>">
+<link rel="icon" href="assets/logo/cvelora-logo-icon.png">
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;700&family=Roboto:wght@400;700&family=Poppins:wght@400;600&family=Open+Sans:wght@400;600&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/app.css">
@@ -27,8 +27,10 @@
 
 <header class="sticky top-0 z-40 bg-paper/90 backdrop-blur border-b border-line no-print">
   <div class="max-w-[1440px] mx-auto px-4 h-[48px] flex items-center justify-between gap-3">
-    <a href="index.html" class="serif text-[18px] tracking-[-0.02em]">CVelora</a>
-    <span id="autosave-badge" class="hidden sm:inline-flex items-center gap-1.5 mono text-[10px] tracking-[0.08em] text-stone"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>AUTO-SAVE</span>
+    <div class="flex items-center gap-2.5">
+      <a href="index.html" class="flex items-center gap-2"><img src="assets/logo/cvelora-logo-icon.png" alt="CVelora" class="w-7 h-7 rounded-lg object-contain border border-line bg-white"><span class="serif text-[18px] tracking-[-0.02em]">CVelora</span></a>
+      <span id="autosave-badge" class="hidden sm:inline-flex items-center gap-1.5 mono text-[10px] tracking-[0.08em] text-stone"><span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>AUTO-SAVE</span>
+    </div>
     <button type="button" id="btn-download" class="bg-ink text-white mono text-[11px] tracking-[0.08em] px-5 py-2.5 rounded-[8px] hover:bg-black transition">UNDUH PDF</button>
   </div>
 </header>
