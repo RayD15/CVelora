@@ -145,10 +145,10 @@
 
       <!-- education -->
       <div id="sec-education" class="border border-line bg-white collapsible" data-section="education">
-        <button type="button" class="collapsible-head w-full px-4 py-3 border-b border-line flex items-center justify-between text-left hover:bg-[#FFFBF5] transition">
-          <h2 class="mono text-[11px] tracking-[0.12em] font-semibold">02 — EDUCATION <span class="mono text-[10px] font-normal text-stone ml-2" id="summary-education"></span></h2>
-          <span class="flex items-center gap-2"><button type="button" data-add="education" class="mono text-[10px] tracking-[0.06em] border border-ink bg-ink text-white px-2.5 py-1 hover:bg-black">+ TAMBAH</button><span class="mono text-[12px] ml-1">▾</span></span>
-        </button>
+        <div class="px-4 py-3 border-b border-line flex items-center justify-between gap-2">
+          <button type="button" class="collapsible-head flex-1 text-left mono text-[11px] tracking-[0.12em] font-semibold hover:text-ink text-left">02 — EDUCATION <span class="mono text-[10px] font-normal text-stone ml-2" id="summary-education"></span> <span class="mono text-[10px] text-stone ml-1 collapsible-arrow">▾</span></button>
+          <button type="button" data-add="education" class="shrink-0 mono text-[10px] tracking-[0.06em] border border-ink bg-ink text-white px-2.5 py-1 hover:bg-black">+ TAMBAH</button>
+        </div>
         <div class="collapsible-content p-3 space-y-3" style="max-height:1200px">
           <p class="mono text-[11px] text-stone">Tulis dari yang terbaru. Jika masih sekolah, isi tahun lulus dengan perkiraan.</p>
           <div id="education-list" class="space-y-3"></div>
@@ -157,10 +157,10 @@
 
       <!-- skills -->
       <div id="sec-skills" class="border border-line bg-white collapsible" data-section="skills">
-        <button type="button" class="collapsible-head w-full px-4 py-3 border-b border-line flex items-center justify-between text-left hover:bg-[#FFFBF5] transition">
-          <h2 class="mono text-[11px] tracking-[0.12em] font-semibold">03 — SKILLS <span class="mono text-[10px] font-normal text-stone ml-2" id="summary-skills"></span></h2>
-          <span class="flex items-center gap-2"><button type="button" data-add="skill" class="mono text-[10px] border border-ink bg-ink text-white px-2.5 py-1">+ TAMBAH</button><span class="mono text-[12px] ml-1">▾</span></span>
-        </button>
+        <div class="px-4 py-3 border-b border-line flex items-center justify-between gap-2">
+          <button type="button" class="collapsible-head flex-1 text-left mono text-[11px] tracking-[0.12em] font-semibold hover:text-ink">03 — SKILLS <span class="mono text-[10px] font-normal text-stone ml-2" id="summary-skills"></span> <span class="mono text-[10px] text-stone ml-1 collapsible-arrow">▾</span></button>
+          <button type="button" data-add="skill" class="shrink-0 mono text-[10px] border border-ink bg-ink text-white px-2.5 py-1 hover:bg-black">+ TAMBAH</button>
+        </div>
         <div class="collapsible-content p-3 space-y-2" style="max-height:1200px">
           <p class="mono text-[11px] text-stone">Pilih 6-10 skill relevan. Untuk lamaran ATS, <b>matikan</b> level bar di bawah.</p>
           <label class="mono text-[11px] flex items-center gap-2 px-1"><input id="skill-bars" type="checkbox" checked> tampilkan level (Hanya Modern & Executive)</label>
@@ -170,10 +170,10 @@
 
       <!-- experience -->
       <div id="sec-experience" class="border border-line bg-white collapsible" data-section="experience">
-        <button type="button" class="collapsible-head w-full px-4 py-3 border-b border-line flex items-center justify-between text-left hover:bg-[#FFFBF5] transition">
-          <h2 class="mono text-[11px] tracking-[0.12em] font-semibold">04 — EXPERIENCE <span class="mono text-[10px] font-normal text-stone ml-2" id="summary-experience"></span></h2>
-          <span class="flex items-center gap-2"><button type="button" data-add="experience" class="mono text-[10px] border border-ink bg-ink text-white px-2.5 py-1">+ TAMBAH</button><span class="mono text-[12px] ml-1">▾</span></span>
-        </button>
+        <div class="px-4 py-3 border-b border-line flex items-center justify-between gap-2">
+          <button type="button" class="collapsible-head flex-1 text-left mono text-[11px] tracking-[0.12em] font-semibold hover:text-ink">04 — EXPERIENCE <span class="mono text-[10px] font-normal text-stone ml-2" id="summary-experience"></span> <span class="mono text-[10px] text-stone ml-1 collapsible-arrow">▾</span></button>
+          <button type="button" data-add="experience" class="shrink-0 mono text-[10px] border border-ink bg-ink text-white px-2.5 py-1 hover:bg-black">+ TAMBAH</button>
+        </div>
         <div class="collapsible-content p-3 space-y-3" style="max-height:1200px">
           <div class="px-1"><label class="mono text-[11px] flex items-center gap-2 border border-amber-200 bg-amber-50 px-3 py-2"><input id="no-exp" type="checkbox"> Saya belum punya pengalaman kerja (pelajar)</label><p class="mono text-[10px] text-stone mt-1">Jika dicentang, Experience hilang di CV — fokus ke Project & Sertifikat biar tidak kosong.</p></div>
           <div id="experience-list" class="space-y-3"></div>
@@ -182,10 +182,10 @@
 
       <!-- projects -->
       <div id="sec-projects" class="border border-line bg-white collapsible" data-section="projects">
-        <button type="button" class="collapsible-head w-full px-4 py-3 border-b border-line flex items-center justify-between text-left hover:bg-[#FFFBF5] transition">
-          <h2 class="mono text-[11px] tracking-[0.12em] font-semibold">05 — PROJECTS <span class="mono text-[10px] font-normal text-stone ml-2" id="summary-projects"></span></h2>
-          <span class="flex items-center gap-2"><button type="button" data-add="project" class="mono text-[10px] border border-ink bg-ink text-white px-2.5 py-1">+ TAMBAH</button><span class="mono text-[12px] ml-1">▾</span></span>
-        </button>
+        <div class="px-4 py-3 border-b border-line flex items-center justify-between gap-2">
+          <button type="button" class="collapsible-head flex-1 text-left mono text-[11px] tracking-[0.12em] font-semibold hover:text-ink">05 — PROJECTS <span class="mono text-[10px] font-normal text-stone ml-2" id="summary-projects"></span> <span class="mono text-[10px] text-stone ml-1 collapsible-arrow">▾</span></button>
+          <button type="button" data-add="project" class="shrink-0 mono text-[10px] border border-ink bg-ink text-white px-2.5 py-1 hover:bg-black">+ TAMBAH</button>
+        </div>
         <div class="collapsible-content p-3 space-y-3" style="max-height:1200px">
           <p class="mono text-[11px] text-stone">Paling penting untuk pelajar RPL. Tulis project nyata + tech stack.</p>
           <div id="project-list" class="space-y-3"></div>
@@ -194,10 +194,10 @@
 
       <!-- certs -->
       <div id="sec-certificates" class="border border-line bg-white collapsible" data-section="certificates">
-        <button type="button" class="collapsible-head w-full px-4 py-3 border-b border-line flex items-center justify-between text-left hover:bg-[#FFFBF5] transition">
-          <h2 class="mono text-[11px] tracking-[0.12em] font-semibold">06 — CERTIFICATES <span class="mono text-[10px] font-normal text-stone ml-2" id="summary-certificates"></span></h2>
-          <span class="flex items-center gap-2"><button type="button" data-add="certificate" class="mono text-[10px] border border-ink bg-ink text-white px-2.5 py-1">+ TAMBAH</button><span class="mono text-[12px] ml-1">▾</span></span>
-        </button>
+        <div class="px-4 py-3 border-b border-line flex items-center justify-between gap-2">
+          <button type="button" class="collapsible-head flex-1 text-left mono text-[11px] tracking-[0.12em] font-semibold hover:text-ink">06 — CERTIFICATES <span class="mono text-[10px] font-normal text-stone ml-2" id="summary-certificates"></span> <span class="mono text-[10px] text-stone ml-1 collapsible-arrow">▾</span></button>
+          <button type="button" data-add="certificate" class="shrink-0 mono text-[10px] border border-ink bg-ink text-white px-2.5 py-1 hover:bg-black">+ TAMBAH</button>
+        </div>
         <div class="collapsible-content p-3 space-y-3" style="max-height:1200px">
           <p class="mono text-[11px] text-stone">Sertifikat Dicoding/BNSP/dsb. Kosongkan kalau belum ada — tidak wajib.</p>
           <div id="certificate-list" class="space-y-3"></div>
@@ -206,10 +206,10 @@
 
       <!-- languages -->
       <div id="sec-languages" class="border border-line bg-white collapsible" data-section="languages">
-        <button type="button" class="collapsible-head w-full px-4 py-3 border-b border-line flex items-center justify-between text-left hover:bg-[#FFFBF5] transition">
-          <h2 class="mono text-[11px] tracking-[0.12em] font-semibold">07 — LANGUAGES <span class="mono text-[10px] font-normal text-stone ml-2" id="summary-languages"></span></h2>
-          <span class="flex items-center gap-2"><button type="button" data-add="language" class="mono text-[10px] border border-ink bg-ink text-white px-2.5 py-1">+ TAMBAH</button><span class="mono text-[12px] ml-1">▾</span></span>
-        </button>
+        <div class="px-4 py-3 border-b border-line flex items-center justify-between gap-2">
+          <button type="button" class="collapsible-head flex-1 text-left mono text-[11px] tracking-[0.12em] font-semibold hover:text-ink">07 — LANGUAGES <span class="mono text-[10px] font-normal text-stone ml-2" id="summary-languages"></span> <span class="mono text-[10px] text-stone ml-1 collapsible-arrow">▾</span></button>
+          <button type="button" data-add="language" class="shrink-0 mono text-[10px] border border-ink bg-ink text-white px-2.5 py-1 hover:bg-black">+ TAMBAH</button>
+        </div>
         <div class="collapsible-content p-3 space-y-2" style="max-height:1200px">
           <div id="language-list" class="space-y-2"></div>
         </div>

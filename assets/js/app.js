@@ -691,20 +691,18 @@ function setupCollapsibles(){
   document.querySelectorAll('.collapsible').forEach(card=>{
     const head=card.querySelector('.collapsible-head'); const content=card.querySelector('.collapsible-content');
     if(!head || !content) return;
-    // avoid binding twice
     if(head.dataset.bound) return; head.dataset.bound="1";
-    // Don't toggle when clicking + TAMBAH inside header - stop propagation there
-    card.querySelectorAll('[data-add]').forEach(b=> b.addEventListener('click', e=> e.stopPropagation()));
     head.addEventListener('click', ()=>{
       const isCollapsed=content.classList.contains('collapsed');
+      const arrow=head.querySelector('.collapsible-arrow') || head.querySelector('span.mono:last-child');
       if(isCollapsed){
         content.classList.remove('collapsed'); content.style.maxHeight=content.scrollHeight+'px';
         setTimeout(()=> content.style.maxHeight='1200px', 260);
-        head.querySelector('span.mono:last-child') && (head.querySelector('span.mono:last-child').textContent='▾');
+        if(arrow) arrow.textContent='▾';
       } else {
         content.style.maxHeight=content.scrollHeight+'px';
         requestAnimationFrame(()=>{ content.classList.add('collapsed'); content.style.maxHeight='0px'; });
-        head.querySelector('span.mono:last-child') && (head.querySelector('span.mono:last-child').textContent='▸');
+        if(arrow) arrow.textContent='▸';
       }
     });
   });
