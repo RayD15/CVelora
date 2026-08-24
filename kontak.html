@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kontak — CVForge</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="assets/css/app.css">
+<script>tailwind.config={theme:{extend:{colors:{paper:'#FDFCF8',ink:'#0A0A0B',line:'#E8E0D5',stone:'#8A8578'}}}}</script>
+</head>
+<body class="bg-paper text-ink">
+<nav class="sticky top-0 z-50 bg-paper/80 backdrop-blur border-b border-line">
+  <div class="max-w-[760px] mx-auto px-5 h-[56px] flex items-center justify-between">
+    <a href="index.html" class="serif text-[18px] tracking-[-0.02em]">CVForge</a>
+    <a href="builder.html" class="bg-ink text-white mono text-[11px] px-4 py-2 rounded-[8px]">BUAT CV</a>
+  </div>
+</nav>
+<main class="max-w-[760px] mx-auto px-5 py-10 sm:py-14">
+  <div class="mono text-[11px] tracking-[0.16em] text-stone">KONTAK</div>
+  <h1 class="serif text-[32px] leading-none tracking-[-0.02em] mt-2">Ada yang perlu dibantu?</h1>
+  <p class="mono text-[12px] leading-5 text-stone mt-3">Balas paling lambat 1×24 jam. Untuk bug/template request, tulis sejelas mungkin.</p>
+
+  <div class="mt-8 grid sm:grid-cols-2 gap-4">
+    <a href="mailto:halo@cvforge.id?subject=Halo%20CVForge" class="border border-line bg-white p-5 hover:border-ink transition block">
+      <div class="mono text-[11px] tracking-[0.08em] font-semibold">EMAIL</div>
+      <div class="serif text-[16px] mt-1">halo@cvforge.id</div>
+      <div class="mono text-[11px] text-stone mt-1">Klik untuk buka email</div>
+    </a>
+    <div class="border border-line bg-white p-5">
+      <div class="mono text-[11px] tracking-[0.08em] font-semibold">LOKASI</div>
+      <div class="mono text-[13px] mt-1">Jakarta, Indonesia</div>
+      <div class="mono text-[11px] text-stone mt-1">Remote — balas via email</div>
+    </div>
+  </div>
+
+  <div class="mt-6 border border-line bg-white p-5">
+    <h2 class="mono text-[11px] tracking-[0.08em] font-semibold">KIRIM PESAN</h2>
+    <p class="mono text-[11px] text-stone mt-1">Form ini demo (tidak ke server) — klik Kirim akan buka email kamu otomatis.</p>
+    <form id="kontak-form" class="mt-4 space-y-3">
+      <div class="grid sm:grid-cols-2 gap-3">
+        <div><label class="form-label">Nama</label><input id="k-nama" required class="form-input mt-1.5" placeholder="Nama kamu"></div>
+        <div><label class="form-label">Email</label><input id="k-email" required type="email" class="form-input mt-1.5" placeholder="email@contoh.com"></div>
+      </div>
+      <div><label class="form-label">Pesan</label><textarea id="k-pesan" required rows="4" class="form-input mt-1.5" placeholder="Tulis bug, request template, atau pertanyaan..."></textarea></div>
+      <button type="submit" class="bg-ink text-white mono text-[11px] px-5 py-2.5 rounded-[8px] hover:bg-black transition">KIRIM VIA EMAIL →</button>
+      <p id="k-status" class="mono text-[11px] text-emerald-700 hidden">Membuka email...</p>
+    </form>
+  </div>
+
+  <div class="mt-6 flex gap-3">
+    <a href="builder.html" class="bg-ink text-white mono text-[11px] px-5 py-2.5 rounded-[8px]">BUAT CV SEKARANG →</a>
+    <a href="kebijakan.html" class="border border-line bg-white mono text-[11px] px-5 py-2.5 hover:border-ink">LIHAT KEBIJAKAN</a>
+  </div>
+</main>
+<footer class="border-t border-line bg-paper mt-12">
+  <div class="max-w-[760px] mx-auto px-5 py-6 mono text-[11px] tracking-[0.06em] text-stone flex justify-between">
+    <span>© 2026 CVForge</span>
+    <span class="flex gap-4"><a href="builder.html" class="hover:text-ink hover:underline">BUILDER</a><a href="kebijakan.html" class="hover:text-ink hover:underline">KEBIJAKAN</a><a href="kontak.html" class="underline text-ink">KONTAK</a></span>
+  </div>
+</footer>
+<script>
+document.getElementById('kontak-form')?.addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const nama=document.getElementById('k-nama').value.trim();
+  const email=document.getElementById('k-email').value.trim();
+  const pesan=document.getElementById('k-pesan').value.trim();
+  if(!nama || !email || !pesan){ alert('Lengkapi nama, email, pesan dulu.'); return; }
+  const subject=encodeURIComponent('Kontak CVForge — ' + nama);
+  const body=encodeURIComponent('Nama: '+nama+'\nEmail: '+email+'\n\nPesan:\n'+pesan);
+  document.getElementById('k-status').classList.remove('hidden');
+  location.href='mailto:halo@cvforge.id?subject='+subject+'&body='+body;
+  setTimeout(()=>{ document.getElementById('k-status').textContent='Jika email tidak terbuka, kirim manual ke halo@cvforge.id'; }, 1500);
+});
+</script>
+</body>
+</html>
