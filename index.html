@@ -3,244 +3,245 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CVForge — Buat CV Profesional dalam 10 Menit</title>
-<meta name="description" content="CVForge membantu pelajar, mahasiswa & fresh graduate membuat CV profesional dengan mudah, cepat, dan ATS-friendly.">
+<title>CVForge — CV yang dibaca sampai habis.</title>
+<meta name="description" content="Untuk pelajar & fresh graduate. Tulis sekali, jadi 9 rupa. ATS-friendly, 1 halaman, siap kirim.">
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/app.css">
-<script>
-tailwind.config={theme:{extend:{colors:{primary:'#16A34A',dark:'#0F172A',muted:'#64748b',soft:'#F8FAFC',border:'#E2E8F0'}}}}
-</script>
+<script>tailwind.config={theme:{extend:{colors:{paper:'#FDFCF8',ink:'#0A0A0B',line:'#E8E0D5',stone:'#8A8578'}}}}</script>
 <style>html{scroll-behavior:smooth}</style>
 </head>
-<body class="bg-soft text-dark antialiased">
+<body class="bg-paper text-ink antialiased selection:bg-ink selection:text-white">
 
-<!-- NAV -->
-<nav class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-border">
-  <div class="max-w-[1120px] mx-auto px-4 sm:px-6 h-[64px] flex items-center justify-between">
-    <a href="index.html" class="flex items-center gap-2 font-extrabold text-[20px] tracking-tight">
-      <span class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white text-sm">◆</span>
-      CVForge
+<!-- NAV — editorial thin -->
+<nav class="sticky top-0 z-50 bg-paper/80 backdrop-blur-[12px] border-b border-line">
+  <div class="max-w-[1160px] mx-auto px-5 sm:px-6 h-[56px] flex items-center justify-between">
+    <a href="index.html" class="flex items-baseline gap-2">
+      <span class="serif text-[22px] tracking-[-0.02em]">CVForge</span>
+      <span class="mono text-[10px] tracking-[0.14em] text-stone border border-line px-1.5 py-0.5 rounded">EST.2026</span>
     </a>
-    <div class="hidden md:flex items-center gap-8 text-sm font-medium text-muted">
-      <a href="#template" class="hover:text-dark">Template</a>
-      <a href="#keunggulan" class="hover:text-dark">Keunggulan</a>
-      <a href="#cara" class="hover:text-dark">Cara Kerja</a>
-      <a href="#faq" class="hover:text-dark">FAQ</a>
+    <div class="hidden md:flex items-center gap-6 mono text-[11px] tracking-[0.08em] text-stone">
+      <a href="#templates" class="hover:text-ink transition">TEMPLATE — 09</a>
+      <a href="#manifesto" class="hover:text-ink transition">MANIFESTO</a>
+      <a href="#proses" class="hover:text-ink transition">PROSES</a>
     </div>
     <div class="flex items-center gap-3">
-      <a href="builder.html" class="hidden sm:inline-flex px-4 py-2 text-sm font-semibold">Masuk</a>
-      <a href="builder.html" class="inline-flex items-center gap-2 bg-primary hover:bg-green-700 text-white px-5 py-2.5 rounded-full text-sm font-semibold transition">Buat CV Sekarang →</a>
+      <a href="builder.html" class="hidden sm:inline mono text-[11px] tracking-[0.08em] hover:underline">MASUK →</a>
+      <a href="builder.html" class="bg-ink text-paper mono text-[11px] tracking-[0.1em] px-4 py-2.5 rounded-[8px] hover:bg-black transition">BUAT CV — GRATIS</a>
     </div>
   </div>
 </nav>
 
-<!-- HERO -->
-<section class="max-w-[1120px] mx-auto px-4 sm:px-6 pt-10 sm:pt-16 pb-8">
-  <div class="grid lg:grid-cols-2 gap-10 items-center">
-    <div>
-      <div class="inline-flex items-center gap-2 bg-green-50 border border-green-200 text-green-700 px-3 py-1 rounded-full text-xs font-semibold">✨ Gratis • Tanpa daftar • ATS-Friendly</div>
-      <h1 class="mt-5 text-[34px] sm:text-[48px] font-extrabold leading-[1.05] tracking-tight">
-        Buat CV profesional<br>
-        <span class="text-primary">dalam 10 menit.</span>
+<!-- HERO — editorial asymmetric -->
+<section class="max-w-[1160px] mx-auto px-5 sm:px-6 pt-10 sm:pt-14 pb-10">
+  <div class="grid lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-8 items-start">
+    <!-- LEFT COPY -->
+    <div class="pt-2">
+      <div class="mono text-[11px] tracking-[0.16em] text-stone flex items-center gap-3">
+        <span class="w-8 h-px bg-line"></span> UNTUK PELAJAR · MAHASISWA · FRESH GRADUATE
+      </div>
+      <h1 class="serif text-[44px] sm:text-[62px] leading-[0.9] tracking-[-0.03em] mt-4">
+        CV yang<br>
+        <span class="italic font-normal">dibaca</span> sampai<br>
+        habis.
       </h1>
-      <p class="mt-4 text-[16px] leading-7 text-muted max-w-[520px]">
-        CVForge membantu pelajar SMK, mahasiswa & fresh graduate membuat CV yang rapi, modern, dan siap kirim untuk PKL, beasiswa, atau kerja — tanpa ribet desain.
+      <p class="mt-5 text-[15px] leading-6 text-[#3A3935] max-w-[480px]">
+        Bukan template generik. CVForge merakit CV kamu jadi dokumen yang rapi, padat, dan enak dibaca rekruter — dalam 10 menit, tanpa main Photoshop.
       </p>
-      <div class="mt-7 flex flex-wrap gap-3">
-        <a href="builder.html" class="inline-flex items-center gap-2 bg-primary hover:bg-green-700 text-white px-7 py-3.5 rounded-full font-semibold shadow-lg shadow-green-200">Buat CV Sekarang →</a>
-        <a href="#template" class="inline-flex items-center gap-2 bg-white border border-border px-6 py-3.5 rounded-full font-semibold hover:bg-slate-50">Lihat Template</a>
+      <div class="mt-7 flex flex-wrap items-center gap-3">
+        <a href="builder.html" class="bg-ink text-paper px-6 py-3 rounded-[10px] text-[13px] font-medium inline-flex items-center gap-2 hover:bg-black transition">Mulai merakit CV <span>→</span></a>
+        <a href="#templates" class="border border-line bg-white px-5 py-3 rounded-[10px] text-[13px] font-medium hover:border-ink transition">Lihat 9 template</a>
+        <span class="mono text-[11px] text-stone">Tanpa daftar · Auto-save</span>
       </div>
-      <div class="mt-6 flex items-center gap-4 text-xs text-muted">
-        <span class="flex items-center gap-1.5">● <b class="text-dark">12.000+</b> CV dibuat</span>
-        <span class="flex items-center gap-1.5">● 4.9/5 rating</span>
-        <span class="flex items-center gap-1.5">● PDF A4 siap cetak</span>
+
+      <!-- micro proof -->
+      <div class="mt-8 grid grid-cols-3 gap-4 max-w-[420px] border-t border-line pt-5">
+        <div><div class="mono text-[11px] tracking-[0.1em] text-stone">CV DIBUAT</div><div class="serif text-[22px] leading-none mt-1">12.400+</div></div>
+        <div><div class="mono text-[11px] tracking-[0.1em] text-stone">RATING</div><div class="serif text-[22px] leading-none mt-1">4.9/5</div></div>
+        <div><div class="mono text-[11px] tracking-[0.1em] text-stone">FORMAT</div><div class="serif text-[22px] leading-none mt-1">A4 · PDF</div></div>
       </div>
     </div>
 
-    <!-- HERO PREVIEW MOCK -->
-    <div class="relative">
-      <div class="bg-white rounded-[20px] border border-border shadow-[0_20px_60px_rgba(0,0,0,0.08)] p-4 sm:p-6">
-        <div class="flex items-center justify-between mb-4">
-          <div class="flex gap-1.5"><span class="w-3 h-3 rounded-full bg-red-400"></span><span class="w-3 h-3 rounded-full bg-yellow-400"></span><span class="w-3 h-3 rounded-full bg-green-400"></span></div>
-          <span class="text-xs font-medium text-muted">Live Preview — Modern Template</span>
-          <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded-full font-semibold">ATS ✓</span>
+    <!-- RIGHT — stacked papers, not AI card -->
+    <div class="relative lg:pt-4">
+      <!-- background grid -->
+      <div class="absolute inset-0 -z-10 opacity-[0.06]" style="background-image:linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px); background-size:24px 24px"></div>
+
+      <div class="relative mx-auto w-[340px] sm:w-[380px] h-[480px]">
+        <!-- paper 3 (back) -->
+        <div class="absolute inset-0 bg-white border border-line rotate-[3.5deg] shadow-[0_20px_40px_rgba(0,0,0,0.08)] p-5">
+          <div class="h-1.5 w-24 bg-ink/10 rounded"></div><div class="h-px bg-line mt-4"></div><div class="mt-4 space-y-2"><div class="h-1.5 bg-ink/5 rounded w-full"></div><div class="h-1.5 bg-ink/5 rounded w-5/6"></div></div>
+          <div class="absolute bottom-4 right-4 mono text-[9px] tracking-[0.12em] text-stone">03 — CREATIVE</div>
         </div>
-        <div class="border border-border rounded-xl overflow-hidden grid grid-cols-[110px_1fr] sm:grid-cols-[160px_1fr] text-[11px] leading-4">
-          <div class="bg-slate-900 text-white p-4 sm:p-5">
-            <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-white/20 mx-auto mb-3"></div>
-            <div class="h-2 bg-white/90 rounded w-3/4 mx-auto"></div>
-            <div class="h-1.5 bg-white/40 rounded w-1/2 mx-auto mt-1.5"></div>
-            <div class="mt-5 space-y-2">
-              <div class="h-1.5 bg-white/20 rounded"></div><div class="h-1.5 bg-white/20 rounded w-5/6"></div><div class="h-1.5 bg-white/20 rounded w-4/6"></div>
+        <!-- paper 2 -->
+        <div class="absolute inset-0 bg-white border border-line -rotate-[2deg] shadow-[0_20px_40px_rgba(0,0,0,0.08)] p-5">
+          <div class="flex gap-3"><div class="w-10 h-10 rounded-full bg-ink/5"></div><div class="flex-1"><div class="h-2 w-24 bg-ink rounded"></div><div class="h-1 w-16 bg-stone/30 rounded mt-1.5"></div></div></div>
+          <div class="grid grid-cols-[90px_1fr] gap-3 mt-5"><div class="bg-ink text-white p-2.5 text-[8px] leading-3">SKILLS<br><span class="opacity-60">———</span></div><div class="space-y-1.5"><div class="h-1 bg-ink w-1/3"></div><div class="h-1 bg-ink/10 rounded"></div></div></div>
+          <div class="absolute bottom-4 right-4 mono text-[9px] tracking-[0.12em] text-stone">02 — SWISS</div>
+        </div>
+        <!-- paper 1 (front) -->
+        <div class="absolute inset-0 bg-white border border-ink/10 rotate-[0.6deg] shadow-[0_24px_48px_rgba(0,0,0,0.12)] overflow-hidden">
+          <div class="h-[6px] bg-ink"></div>
+          <div class="p-5">
+            <div class="flex items-center justify-between mono text-[9px] tracking-[0.12em] text-stone">
+              <span>RAYHAND AYANDRIE — RPL</span><span class="border border-line px-1.5 py-0.5">A4</span>
             </div>
-            <div class="mt-5">
-              <div class="text-[9px] tracking-widest opacity-60">SKILLS</div>
-              <div class="mt-2 space-y-1.5"><div class="h-1 bg-white/20 rounded"></div><div class="h-1 bg-white/20 rounded"></div><div class="h-1 bg-white/20 rounded"></div></div>
+            <div class="mt-4 flex gap-3">
+              <div class="w-14 h-14 rounded bg-stone/10 border border-line"></div>
+              <div><div class="serif text-[16px] leading-none">Rayhand Ayandrie</div><div class="mono text-[10px] tracking-[0.1em] text-stone mt-1">SOFTWARE ENGINEERING STUDENT</div><div class="mono text-[9px] text-stone mt-1.5">rayhand@email.com · Jakarta</div></div>
+            </div>
+            <div class="mt-4 h-px bg-line"></div>
+            <div class="grid grid-cols-2 gap-4 mt-3 text-[10px] leading-4">
+              <div><div class="mono text-[9px] tracking-[0.14em] font-semibold">ABOUT</div><div class="mt-1 text-[#3A3935] leading-4">Siswa RPL yang membangun web inventory system dengan PHP & MySQL. Suka merapikan data jadi produk yang dipakai.</div></div>
+              <div><div class="mono text-[9px] tracking-[0.14em] font-semibold">STACK</div><div class="mt-1 flex flex-wrap gap-1"><span class="border border-line px-1.5 py-0.5">HTML</span><span class="border border-line px-1.5 py-0.5">CSS</span><span class="bg-ink text-white px-1.5 py-0.5">JS</span><span class="border border-line px-1.5 py-0.5">PHP</span></div></div>
             </div>
           </div>
-          <div class="p-4 sm:p-5 bg-white text-slate-700">
-            <div class="h-2 bg-slate-900 rounded w-1/3"></div>
-            <div class="h-1.5 bg-slate-200 rounded w-full mt-3"></div><div class="h-1.5 bg-slate-200 rounded w-5/6 mt-1.5"></div>
-            <div class="mt-4 h-1.5 bg-slate-900 rounded w-1/4"></div>
-            <div class="mt-2 space-y-1.5"><div class="h-1.5 bg-slate-100 rounded"></div><div class="h-1.5 bg-slate-100 rounded"></div></div>
-            <div class="mt-4 h-1.5 bg-slate-900 rounded w-1/4"></div>
-            <div class="mt-2 grid grid-cols-2 gap-2"><div class="border rounded p-2"><div class="h-1.5 bg-slate-200 rounded"></div><div class="h-1 bg-slate-100 rounded mt-1.5"></div></div><div class="border rounded p-2"><div class="h-1.5 bg-slate-200 rounded"></div><div class="h-1 bg-slate-100 rounded mt-1.5"></div></div></div>
-          </div>
+          <div class="absolute bottom-0 inset-x-0 h-8 bg-[#F4EFE6] border-t border-line flex items-center justify-between px-4 mono text-[9px] tracking-[0.12em]"><span>LIVE PREVIEW — REAL TIME</span><span class="bg-ink text-white px-2 py-1 rounded">PDF →</span></div>
         </div>
-        <div class="mt-4 flex items-center justify-between text-xs">
-          <span class="text-muted">Auto-save • Real-time preview</span>
-          <span class="bg-dark text-white px-3 py-1.5 rounded-full font-semibold">Download PDF</span>
-        </div>
+        <!-- tape -->
+        <div class="tape left-[18%] -top-2"></div>
+        <div class="tape right-[14%] -top-1 rotate-[4deg]"></div>
       </div>
-      <!-- floating badge -->
-      <div class="hidden sm:flex absolute -right-4 top-8 bg-white border border-border shadow-xl rounded-2xl px-4 py-3 items-center gap-3">
-        <div class="w-9 h-9 rounded-full bg-green-100 flex items-center justify-center">✓</div>
-        <div><div class="text-sm font-bold leading-none">CV siap kirim</div><div class="text-xs text-muted">Tanpa edit manual</div></div>
-      </div>
+      <p class="mono text-[10px] tracking-[0.08em] text-stone text-center mt-4">Pratinjau nyata — setiap ketikan langsung jadi kertas.</p>
     </div>
   </div>
 </section>
 
-<!-- TEMPLATE SHOWCASE -->
-<section id="template" class="max-w-[1120px] mx-auto px-4 sm:px-6 py-10">
-  <div class="text-center max-w-2xl mx-auto">
-    <h2 class="text-[28px] sm:text-[32px] font-extrabold tracking-tight">9 Template profesional, siap pakai</h2>
-    <p class="text-muted mt-2">Pilih gaya yang sesuai — semua template bisa kustom warna & font, tinggal 1 klik ganti.</p>
-    <div class="inline-flex gap-2 mt-3 text-[11px]"><span class="bg-green-50 border border-green-200 text-green-700 px-2 py-1 rounded-full">ATS-Friendly ✓</span><span class="bg-slate-900 text-white px-2 py-1 rounded-full">PDF A4</span><span class="bg-white border px-2 py-1 rounded-full">Live Preview</span></div>
+<!-- LOGO STRIP — thin, not card -->
+<div class="border-y border-line bg-white">
+  <div class="max-w-[1160px] mx-auto px-5 sm:px-6 h-[44px] flex items-center justify-between mono text-[10px] tracking-[0.14em] text-stone gap-4 overflow-x-auto">
+    <span>DIPAKAI UNTUK:</span>
+    <span class="text-ink font-semibold">PKL</span> <span>·</span>
+    <span class="text-ink font-semibold">BEASISWA</span> <span>·</span>
+    <span class="text-ink font-semibold">MAGANG</span> <span>·</span>
+    <span class="text-ink font-semibold">FRESH GRAD</span> <span>·</span>
+    <span class="text-ink font-semibold">FREELANCE</span>
+    <span class="hidden sm:inline ml-auto mono text-[10px]">EKSPOR 1-KLIK · TEKS BISA DI-COPY</span>
   </div>
-  <div class="grid md:grid-cols-3 gap-5 mt-8">
+</div>
+
+<!-- TEMPLATES — editorial gallery, not rounded-2xl AI -->
+<section id="templates" class="max-w-[1160px] mx-auto px-5 sm:px-6 py-12 sm:py-16">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <div class="mono text-[11px] tracking-[0.16em] text-stone">TEMPLATE — 09</div>
+      <h2 class="serif text-[32px] sm:text-[38px] leading-none tracking-[-0.02em] mt-2">Pilih rupa. Isi tetap kamu.</h2>
+    </div>
+    <p class="mono text-[11px] leading-4 text-stone max-w-[320px]">Semua bisa ganti warna, font, dan layout. Ganti kapan saja tanpa mengulang ketik.</p>
+  </div>
+
+  <div class="grid md:grid-cols-3 gap-5 sm:gap-6 mt-8">
     <!-- Modern -->
-    <div class="bg-white rounded-2xl border border-border p-3 shadow-sm hover:shadow-md transition">
-      <div class="rounded-xl border border-border overflow-hidden h-[220px] bg-white grid grid-cols-[88px_1fr] text-[9px] leading-3">
-        <div class="bg-[#0F172A] text-white p-3"><div class="w-10 h-10 rounded-full bg-white/20 mx-auto"></div><div class="mt-3 space-y-1"><div class="h-1 bg-white/30 rounded"></div><div class="h-1 bg-white/20 rounded w-3/4"></div></div></div>
-        <div class="p-3"><div class="h-1.5 bg-slate-900 w-1/2 rounded"></div><div class="h-1 bg-slate-200 rounded mt-2"></div><div class="mt-3 h-1 bg-slate-900 w-1/3 rounded"></div></div>
-      </div>
-      <div class="p-3">
-        <div class="font-bold text-sm">Modern</div><div class="text-xs text-muted">Dua kolom tegas — favorit RPL & Teknik</div>
-        <a href="builder.html?template=modern" class="mt-3 inline-flex w-full justify-center bg-dark text-white rounded-full py-2 text-sm font-semibold">Gunakan →</a>
-      </div>
-    </div>
+    <a href="builder.html?template=modern" class="group bg-white border border-line p-3 hover:border-ink transition">
+      <div class="aspect-[3/4] border border-line bg-white overflow-hidden grid grid-cols-[86px_1fr] text-[8px]"><div class="bg-ink text-white p-2.5"><div class="w-8 h-8 rounded-full bg-white/15 mx-auto"></div><div class="mt-3 h-1 bg-white/30"></div></div><div class="p-3"><div class="h-1.5 bg-ink w-1/2"></div><div class="h-px bg-line mt-3"></div></div></div>
+      <div class="pt-3 flex items-baseline justify-between"><span class="mono text-[11px] tracking-[0.08em] font-semibold">01 — MODERN</span><span class="mono text-[10px] text-stone">DUA KOLOM</span></div><div class="mono text-[11px] text-stone mt-1">Tegas. Favorit anak RPL.</div>
+    </a>
     <!-- Minimal -->
-    <div class="bg-white rounded-2xl border border-border p-3 shadow-sm hover:shadow-md transition">
-      <div class="rounded-xl border border-border overflow-hidden h-[220px] bg-white p-4 text-[9px]">
-        <div class="text-center border-b-2 border-green-500 pb-3"><div class="h-2 w-24 bg-slate-900 mx-auto rounded"></div><div class="h-1 w-32 bg-slate-400 mx-auto rounded mt-1.5"></div></div>
-        <div class="mt-3 h-1 bg-slate-900 w-16 rounded"></div><div class="h-1 bg-slate-100 rounded mt-2"></div>
-      </div>
-      <div class="p-3">
-        <div class="font-bold text-sm">Minimal — ATS</div><div class="text-xs text-muted">Paling aman untuk sistem ATS</div>
-        <a href="builder.html?template=minimal" class="mt-3 inline-flex w-full justify-center bg-white border border-border rounded-full py-2 text-sm font-semibold">Gunakan →</a>
-      </div>
-    </div>
+    <a href="builder.html?template=minimal" class="group bg-white border border-line p-3 hover:border-ink transition">
+      <div class="aspect-[3/4] border border-line bg-white p-4 text-[8px]"><div class="text-center border-b-2 border-ink pb-2"><div class="h-1.5 w-16 bg-ink mx-auto"></div></div><div class="mt-3 h-1 bg-ink w-10"></div><div class="h-1 bg-ink/5 mt-2"></div></div>
+      <div class="pt-3 flex items-baseline justify-between"><span class="mono text-[11px] tracking-[0.08em] font-semibold">02 — MINIMAL</span><span class="mono text-[10px] text-white bg-ink px-1.5 py-0.5">ATS</span></div><div class="mono text-[11px] text-stone mt-1">Paling aman untuk portal kerja.</div>
+    </a>
     <!-- Creative -->
-    <div class="bg-white rounded-2xl border border-border p-3 shadow-sm hover:shadow-md transition">
-      <div class="rounded-xl border border-border overflow-hidden h-[220px] bg-white text-[9px]">
-        <div class="h-[52px] bg-primary"></div>
-        <div class="p-3 -mt-6"><div class="w-10 h-10 rounded-full border-2 border-white bg-slate-200"></div><div class="h-1.5 w-20 bg-slate-900 rounded mt-2"></div></div>
-      </div>
-      <div class="p-3">
-        <div class="font-bold text-sm">Creative</div><div class="text-xs text-muted">Header warna — desain & freelancer</div>
-        <a href="builder.html?template=creative" class="mt-3 inline-flex w-full justify-center bg-white border border-border rounded-full py-2 text-sm font-semibold">Gunakan →</a>
-      </div>
-    </div>
+    <a href="builder.html?template=creative" class="group bg-white border border-line p-3 hover:border-ink transition">
+      <div class="aspect-[3/4] border border-line overflow-hidden text-[8px]"><div class="h-10 bg-[#1A1A1A]"></div><div class="p-3 -mt-4"><div class="w-8 h-8 rounded-full border-2 border-white bg-[#E8E0D5]"></div></div><div class="px-3"><div class="h-1 bg-ink w-16"></div></div></div>
+      <div class="pt-3 flex items-baseline justify-between"><span class="mono text-[11px] tracking-[0.08em] font-semibold">03 — CREATIVE</span><span class="mono text-[10px] text-stone">HEADER WARNA</span></div><div class="mono text-[11px] text-stone mt-1">Untuk desain & freelancer.</div>
+    </a>
     <!-- Executive -->
-    <div class="bg-white rounded-2xl border border-border p-3 shadow-sm hover:shadow-md transition">
-      <div class="rounded-xl border border-border overflow-hidden h-[220px] bg-white p-3 text-[9px]"><div class="h-1 bg-primary"></div><div class="flex gap-2 mt-2"><div class="w-8 h-8 rounded-full bg-slate-900"></div><div class="flex-1"><div class="h-1.5 bg-slate-900 w-1/2 rounded"></div><div class="h-1 bg-slate-200 rounded mt-1.5"></div></div></div><div class="grid grid-cols-[1fr_64px] gap-2 mt-3"><div class="space-y-1"><div class="h-1 bg-slate-900 w-1/3 rounded"></div><div class="h-1 bg-slate-100 rounded"></div></div><div class="bg-slate-50 border rounded p-1"><div class="h-1 bg-slate-300 rounded"></div></div></div></div>
-      <div class="p-3">
-        <div class="font-bold text-sm">Executive <span class="text-[10px] bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded-full ml-1">Premium</span></div><div class="text-xs text-muted">Corporate premium — untuk lamaran formal</div>
-        <a href="builder.html?template=executive" class="mt-3 inline-flex w-full justify-center bg-dark text-white rounded-full py-2 text-sm font-semibold">Gunakan →</a>
-      </div>
-    </div>
+    <a href="builder.html?template=executive" class="group bg-white border border-line p-3 hover:border-ink transition">
+      <div class="aspect-[3/4] border border-line bg-white p-3 text-[8px]"><div class="h-0.5 bg-ink"></div><div class="flex gap-2 mt-2"><div class="w-7 h-7 rounded-full bg-ink"></div><div class="h-1 bg-ink w-16 mt-1"></div></div><div class="h-px bg-line mt-3"></div></div>
+      <div class="pt-3 flex items-baseline justify-between"><span class="mono text-[11px] tracking-[0.08em] font-semibold">04 — EXECUTIVE</span><span class="mono text-[10px] bg-amber-100 border border-amber-200 px-1">PREMIUM</span></div><div class="mono text-[11px] text-stone mt-1">Formal, untuk lamaran korporat.</div>
+    </a>
     <!-- Swiss -->
-    <div class="bg-white rounded-2xl border border-border p-3 shadow-sm hover:shadow-md transition">
-      <div class="rounded-xl border border-border overflow-hidden h-[220px] bg-white grid grid-cols-[28px_1fr] text-[9px]"><div class="bg-[#E11D48]"></div><div class="p-3"><div class="h-1.5 bg-slate-900 w-1/2 rounded"></div><div class="h-0.5 bg-[#E11D48] mt-2"></div><div class="grid grid-cols-2 gap-2 mt-2"><div class="h-8 bg-slate-900"></div><div class="h-8 border"></div></div></div></div>
-      <div class="p-3">
-        <div class="font-bold text-sm">Swiss Grid</div><div class="text-xs text-muted">Geometric bold — standout</div>
-        <a href="builder.html?template=swiss" class="mt-3 inline-flex w-full justify-center bg-white border border-border rounded-full py-2 text-sm font-semibold">Gunakan →</a>
-      </div>
-    </div>
+    <a href="builder.html?template=swiss" class="group bg-white border border-line p-3 hover:border-ink transition">
+      <div class="aspect-[3/4] border border-line bg-white grid grid-cols-[20px_1fr] text-[8px]"><div class="bg-[#E11D48]"></div><div class="p-3"><div class="h-1 bg-ink w-1/2"></div><div class="h-0.5 bg-[#E11D48] mt-2"></div></div></div>
+      <div class="pt-3 flex items-baseline justify-between"><span class="mono text-[11px] tracking-[0.08em] font-semibold">05 — SWISS</span><span class="mono text-[10px] text-stone">GRID BOLD</span></div><div class="mono text-[11px] text-stone mt-1">Berani & geometric.</div>
+    </a>
     <!-- Professional -->
-    <div class="bg-white rounded-2xl border border-border p-3 shadow-sm hover:shadow-md transition">
-      <div class="rounded-xl border border-border overflow-hidden h-[220px] bg-white grid grid-cols-[64px_1fr] text-[9px]"><div class="bg-slate-100 border-r p-2"><div class="w-8 h-8 bg-white border rounded mx-auto"></div></div><div class="p-3"><div class="h-1 bg-slate-900 w-1/3 rounded"></div><div class="h-1 bg-slate-100 rounded mt-2"></div></div></div>
-      <div class="p-3">
-        <div class="font-bold text-sm">Professional</div><div class="text-xs text-muted">Sidebar terang — rapi & berimbang</div>
-        <a href="builder.html?template=professional" class="mt-3 inline-flex w-full justify-center bg-white border border-border rounded-full py-2 text-sm font-semibold">Gunakan →</a>
-      </div>
-    </div>
+    <a href="builder.html?template=professional" class="group bg-white border border-line p-3 hover:border-ink transition">
+      <div class="aspect-[3/4] border border-line bg-white grid grid-cols-[58px_1fr] text-[8px]"><div class="bg-[#F1F1EC] border-r p-2"><div class="w-6 h-6 bg-white border mx-auto"></div></div><div class="p-3"><div class="h-1 bg-ink w-1/3"></div><div class="h-px bg-line mt-2"></div></div></div>
+      <div class="pt-3 flex items-baseline justify-between"><span class="mono text-[11px] tracking-[0.08em] font-semibold">06 — PROFESSIONAL</span><span class="mono text-[10px] text-stone">SIDEBAR</span></div><div class="mono text-[11px] text-stone mt-1">Rapi & berimbang.</div>
+    </a>
     <!-- Compact -->
-    <div class="bg-white rounded-2xl border border-border p-3 shadow-sm hover:shadow-md transition">
-      <div class="rounded-xl border border-border overflow-hidden h-[220px] bg-white p-3 text-[9px]"><div class="flex justify-between border-b-2 border-green-500 pb-2"><div class="h-1.5 bg-slate-900 w-16 rounded"></div><div class="w-6 h-6 border rounded"></div></div><div class="grid grid-cols-2 gap-2 mt-2"><div class="space-y-1"><div class="h-1 bg-slate-900 w-12 rounded"></div><div class="h-1 bg-slate-100 rounded"></div></div><div class="space-y-1"><div class="h-1 bg-slate-900 w-12 rounded"></div><div class="h-1 bg-slate-100 rounded"></div></div></div><div class="text-[7px] text-center mt-3 text-slate-400">— 1 page optimized —</div></div>
-      <div class="p-3">
-        <div class="font-bold text-sm">Compact</div><div class="text-xs text-muted">Padat 1 halaman — fresh graduate</div>
-        <a href="builder.html?template=compact" class="mt-3 inline-flex w-full justify-center bg-white border border-border rounded-full py-2 text-sm font-semibold">Gunakan →</a>
-      </div>
-    </div>
+    <a href="builder.html?template=compact" class="group bg-white border border-line p-3 hover:border-ink transition">
+      <div class="aspect-[3/4] border border-line bg-white p-3 text-[8px]"><div class="flex justify-between border-b-2 border-ink pb-1"><div class="h-1 bg-ink w-12"></div><div class="w-5 h-5 border"></div></div><div class="grid grid-cols-2 gap-2 mt-2"><div class="h-8 border"></div><div class="h-8 border"></div></div><div class="mono text-[7px] text-center mt-2 text-stone">— 1 PAGE —</div></div>
+      <div class="pt-3 flex items-baseline justify-between"><span class="mono text-[11px] tracking-[0.08em] font-semibold">07 — COMPACT</span><span class="mono text-[10px] text-stone">PADAT</span></div><div class="mono text-[11px] text-stone mt-1">Satu halaman, semua muat.</div>
+    </a>
     <!-- Elegant -->
-    <div class="bg-white rounded-2xl border border-border p-3 shadow-sm hover:shadow-md transition">
-      <div class="rounded-xl border border-border overflow-hidden h-[220px] bg-white p-3 text-[9px] text-center"><div class="text-[7px] tracking-[0.3em] text-green-600">CURRICULUM VITAE</div><div class="h-1.5 w-16 bg-slate-900 mx-auto rounded mt-1"></div><div class="w-6 h-px bg-green-500 mx-auto mt-2"></div><div class="grid grid-cols-2 gap-2 mt-3 text-left"><div class="border-t pt-1"><div class="h-1 bg-slate-900 w-12 mx-auto rounded"></div></div><div class="border-t pt-1"><div class="h-1 bg-slate-900 w-12 mx-auto rounded"></div></div></div></div>
-      <div class="p-3">
-        <div class="font-bold text-sm">Elegant</div><div class="text-xs text-muted">Serif mewah — kreatif & premium</div>
-        <a href="builder.html?template=elegant" class="mt-3 inline-flex w-full justify-center bg-white border border-border rounded-full py-2 text-sm font-semibold">Gunakan →</a>
-      </div>
-    </div>
+    <a href="builder.html?template=elegant" class="group bg-white border border-line p-3 hover:border-ink transition">
+      <div class="aspect-[3/4] border border-line bg-white p-3 text-[8px] text-center"><div class="mono text-[6px] tracking-[0.24em]">CURRICULUM VITAE</div><div class="h-1 w-12 bg-ink mx-auto mt-1"></div><div class="w-6 h-px bg-ink/20 mx-auto mt-2"></div><div class="grid grid-cols-2 gap-2 mt-3 text-left"><div class="border-t pt-1 h-8"></div><div class="border-t pt-1 h-8"></div></div></div>
+      <div class="pt-3 flex items-baseline justify-between"><span class="mono text-[11px] tracking-[0.08em] font-semibold">08 — ELEGANT</span><span class="mono text-[10px] text-stone">SERIF</span></div><div class="mono text-[11px] text-stone mt-1">Mewah & editorial.</div>
+    </a>
     <!-- Tech -->
-    <div class="bg-white rounded-2xl border border-border p-3 shadow-sm hover:shadow-md transition">
-      <div class="rounded-xl border border-border overflow-hidden h-[220px] bg-[#0B1220] text-[9px] p-3 text-slate-300 font-mono"><div class="text-[#16A34A]">~/cv &gt; rayhand_</div><div class="grid grid-cols-[56px_1fr] gap-2 mt-2"><div class="space-y-1"><div class="h-1 bg-white/20 rounded"></div><div class="h-1 bg-white/10 rounded"></div></div><div class="border border-white/10 rounded p-1"><div class="h-1 bg-white/20 rounded w-1/2"></div></div></div></div>
-      <div class="p-3">
-        <div class="font-bold text-sm">Tech <span class="text-[10px] bg-slate-900 text-white px-1.5 py-0.5 rounded-full ml-1">&lt;/&gt;</span></div><div class="text-xs text-muted">Developer dark — untuk programmer</div>
-        <a href="builder.html?template=tech" class="mt-3 inline-flex w-full justify-center bg-dark text-white rounded-full py-2 text-sm font-semibold">Gunakan →</a>
-      </div>
+    <a href="builder.html?template=tech" class="group bg-white border border-line p-3 hover:border-ink transition">
+      <div class="aspect-[3/4] border border-line bg-[#0B1220] p-3 text-[8px] font-mono text-slate-300"><div class="text-[#1A7A4C]">~/cv &gt; rayhand_</div><div class="grid grid-cols-[48px_1fr] gap-2 mt-2"><div class="space-y-1"><div class="h-1 bg-white/15"></div></div><div class="border border-white/10 p-1"><div class="h-1 bg-white/15 w-1/2"></div></div></div></div>
+      <div class="pt-3 flex items-baseline justify-between"><span class="mono text-[11px] tracking-[0.08em] font-semibold">09 — TECH</span><span class="mono text-[10px] bg-ink text-white px-1">&lt;/&gt;</span></div><div class="mono text-[11px] text-stone mt-1">Untuk developer.</div>
+    </a>
+  </div>
+</section>
+
+<!-- MANIFESTO — not feature cards -->
+<section id="manifesto" class="border-y border-line bg-white">
+  <div class="max-w-[1160px] mx-auto px-5 sm:px-6 py-12 sm:py-14 grid lg:grid-cols-[0.9fr_1.1fr] gap-10">
+    <div>
+      <div class="mono text-[11px] tracking-[0.16em] text-stone">MANIFESTO</div>
+      <h3 class="serif text-[30px] leading-[1] tracking-[-0.02em] mt-3">CV bukan hiasan.<br>CV adalah <span class="italic">argumen.</span></h3>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-6 mono text-[12px] leading-5">
+      <div class="border-l border-line pl-4"><div class="font-semibold tracking-[0.08em] text-[11px]">01 — CEPAT TAPI TIDAK ASAL</div><p class="text-stone mt-1">Live preview, auto-save, struktur yang sudah diset untuk mata rekruter. Kamu fokus cerita, kami urus rapi.</p></div>
+      <div class="border-l border-line pl-4"><div class="font-semibold tracking-[0.08em] text-[11px]">02 — UNTUK YANG BELUM PUNYA PENGALAMAN</div><p class="text-stone mt-1">Centang “Student / No Experience” — CV otomatis menonjolkan project & sertifikat, bukan kolom kosong.</p></div>
+      <div class="border-l border-line pl-4"><div class="font-semibold tracking-[0.08em] text-[11px]">03 — ATS-FRIENDLY</div><p class="text-stone mt-1">Template Minimal & Compact lolos parser. Matikan bar skill kalau kirim via portal.</p></div>
+      <div class="border-l border-line pl-4"><div class="font-semibold tracking-[0.08em] text-[11px]">04 — MILIK KAMU SEPENUHNYA</div><p class="text-stone mt-1">Data di localStorage, tidak dikirim ke server. Ekspor PDF A4 text-selectable — siap cetak.</p></div>
     </div>
   </div>
 </section>
 
-<!-- KEUNGGULAN -->
-<section id="keunggulan" class="bg-white border-y border-border">
-  <div class="max-w-[1120px] mx-auto px-4 sm:px-6 py-12">
-    <div class="grid md:grid-cols-3 gap-6">
-      <div class="rounded-2xl border border-border p-6 bg-soft"><div class="w-10 h-10 rounded-xl bg-white border flex items-center justify-center">⚡</div><h3 class="font-bold mt-3">Live Preview</h3><p class="text-sm text-muted mt-1">Setiap ketikan langsung terlihat di preview tanpa refresh.</p></div>
-      <div class="rounded-2xl border border-border p-6 bg-soft"><div class="w-10 h-10 rounded-xl bg-white border flex items-center justify-center">🎨</div><h3 class="font-bold mt-3">Kustomisasi Lengkap</h3><p class="text-sm text-muted mt-1">Ganti warna, font, layout 1/2 kolom sesuai selera.</p></div>
-      <div class="rounded-2xl border border-border p-6 bg-soft"><div class="w-10 h-10 rounded-xl bg-white border flex items-center justify-center">📄</div><h3 class="font-bold mt-3">PDF A4 Siap Cetak</h3><p class="text-sm text-muted mt-1">Export 1 klik, text selectable, tidak terpotong.</p></div>
+<!-- PROSES — large outline numbers -->
+<section id="proses" class="max-w-[1160px] mx-auto px-5 sm:px-6 py-12 sm:py-14">
+  <div class="mono text-[11px] tracking-[0.16em] text-stone">PROSES — 4 LANGKAH</div>
+  <div class="grid md:grid-cols-4 gap-6 mt-6">
+    <div class="border border-line bg-white p-5">
+      <div class="serif text-[48px] leading-none text-transparent" style="-webkit-text-stroke:1px #111">01</div>
+      <div class="mono text-[11px] tracking-[0.1em] font-semibold mt-2">ISI DATA</div><p class="mono text-[11px] text-stone mt-1 leading-4">Nama, kontak, about, pendidikan, skill, project.</p>
     </div>
-    <div class="grid md:grid-cols-3 gap-6 mt-6">
-      <div class="rounded-2xl border border-border p-6"><h3 class="font-bold">Untuk Pelajar</h3><p class="text-sm text-muted mt-1">Opsi “Belum punya pengalaman” — tonjolkan project & sertifikat.</p></div>
-      <div class="rounded-2xl border border-border p-6"><h3 class="font-bold">ATS-Friendly</h3><p class="text-sm text-muted mt-1">Struktur heading yang terbaca sistem rekrutmen.</p></div>
-      <div class="rounded-2xl border border-border p-6"><h3 class="font-bold">Simpan & Lanjut Nanti</h3><p class="text-sm text-muted mt-1">Data tersimpan otomatis di browser, bisa edit kapan saja.</p></div>
+    <div class="border border-line bg-white p-5">
+      <div class="serif text-[48px] leading-none text-transparent" style="-webkit-text-stroke:1px #111">02</div>
+      <div class="mono text-[11px] tracking-[0.1em] font-semibold mt-2">PILIH RUPA</div><p class="mono text-[11px] text-stone mt-1 leading-4">9 template — ganti kapan saja, data tetap.</p>
+    </div>
+    <div class="border border-line bg-white p-5">
+      <div class="serif text-[48px] leading-none text-transparent" style="-webkit-text-stroke:1px #111">03</div>
+      <div class="mono text-[11px] tracking-[0.1em] font-semibold mt-2">KUSTOM</div><p class="mono text-[11px] text-stone mt-1 leading-4">Warna, font (Inter/Roboto/dsb), layout, foto.</p>
+    </div>
+    <div class="bg-ink text-paper p-5">
+      <div class="serif text-[48px] leading-none">04</div>
+      <div class="mono text-[11px] tracking-[0.1em] font-semibold mt-2 text-white">UNDUH PDF</div><p class="mono text-[11px] text-white/60 mt-1 leading-4">A4 rapi. Nama file otomatis Nama_CV.pdf</p>
+    </div>
+  </div>
+  <div class="mt-8 flex flex-wrap gap-3">
+    <a href="builder.html" class="bg-ink text-paper mono text-[12px] tracking-[0.08em] px-6 py-3 rounded-[10px]">BUAT CV SEKARANG →</a>
+    <span class="mono text-[11px] text-stone self-center">Butuh < 10 menit. Hasil langsung jadi.</span>
+  </div>
+</section>
+
+<!-- FAQ — editorial, not card blob -->
+<section class="border-t border-line bg-[#F7F3EC]">
+  <div class="max-w-[760px] mx-auto px-5 sm:px-6 py-12">
+    <div class="mono text-[11px] tracking-[0.16em] text-stone text-center">TANYA JAWAB</div>
+    <h3 class="serif text-[26px] text-center mt-2">Hal yang sering ditanya.</h3>
+    <div class="mt-8 divide-y divide-line border border-line bg-white">
+      <details class="p-5 group open:bg-paper" open><summary class="list-none flex justify-between cursor-pointer mono text-[12px] font-semibold tracking-[0.04em]">APAKAH GRATIS? <span class="text-stone">—</span></summary><p class="mono text-[12px] leading-5 text-stone mt-2">Ya. MVP berjalan di browser, tanpa akun. Nanti bisa tambah login & simpan multi-CV.</p></details>
+      <details class="p-5 group"><summary class="list-none flex justify-between cursor-pointer mono text-[12px] font-semibold tracking-[0.04em]">APAKAH ATS-FRIENDLY? <span class="text-stone">+</span></summary><p class="mono text-[12px] leading-5 text-stone mt-2">Gunakan Minimal atau Compact dan matikan bar skill (pakai daftar biasa). Template lain tetap rapi untuk kirim PDF langsung ke HR.</p></details>
+      <details class="p-5 group"><summary class="list-none flex justify-between cursor-pointer mono text-[12px] font-semibold tracking-[0.04em]">BISAKAH TANPA PENGALAMAN KERJA? <span class="text-stone">+</span></summary><p class="mono text-[12px] leading-5 text-stone mt-2">Bisa. Aktifkan mode Student — bagian Experience disembunyikan dan project/sertifikat didorong ke atas.</p></details>
+      <details class="p-5 group"><summary class="list-none flex justify-between cursor-pointer mono text-[12px] font-semibold tracking-[0.04em]">DATA SAYA AMAN? <span class="text-stone">+</span></summary><p class="mono text-[12px] leading-5 text-stone mt-2">Disimpan lokal (localStorage), tidak ke server. Hapus dengan tombol Reset di builder.</p></details>
     </div>
   </div>
 </section>
 
-<!-- CARA KERJA -->
-<section id="cara" class="max-w-[1120px] mx-auto px-4 sm:px-6 py-12">
-  <h2 class="text-2xl font-extrabold text-center">Cara kerja — 4 langkah jadi</h2>
-  <div class="grid md:grid-cols-4 gap-4 mt-8">
-    <div class="bg-white border border-border rounded-2xl p-6 text-center"><div class="w-12 h-12 rounded-full bg-dark text-white flex items-center justify-center mx-auto font-bold">1</div><div class="font-bold mt-3">Isi Data Diri</div><p class="text-sm text-muted mt-1">Nama, kontak, about, pendidikan, skill, project</p></div>
-    <div class="bg-white border border-border rounded-2xl p-6 text-center"><div class="w-12 h-12 rounded-full bg-dark text-white flex items-center justify-center mx-auto font-bold">2</div><div class="font-bold mt-3">Pilih Template</div><p class="text-sm text-muted mt-1">Modern, Minimal, atau Creative — ganti kapan saja</p></div>
-    <div class="bg-white border border-border rounded-2xl p-6 text-center"><div class="w-12 h-12 rounded-full bg-dark text-white flex items-center justify-center mx-auto font-bold">3</div><div class="font-bold mt-3">Kustomisasi</div><p class="text-sm text-muted mt-1">Warna, font, layout & foto profil</p></div>
-    <div class="bg-white border border-border rounded-2xl p-6 text-center"><div class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center mx-auto font-bold">4</div><div class="font-bold mt-3">Download PDF</div><p class="text-sm text-muted mt-1">1 klik jadi file Rayhand_Ayandrie_CV.pdf</p></div>
+<footer class="border-t border-line bg-paper">
+  <div class="max-w-[1160px] mx-auto px-5 sm:px-6 py-6 flex flex-col sm:flex-row gap-3 justify-between mono text-[11px] tracking-[0.06em] text-stone">
+    <span>© 2026 CVForge — Dibuat di Jakarta untuk pelajar & fresh graduate.</span>
+    <span class="flex gap-4"><a href="builder.html" class="hover:text-ink">BUILDER</a> <a href="#" class="hover:text-ink">KEBIJAKAN</a> <a href="#" class="hover:text-ink">KONTAK</a></span>
   </div>
-  <div class="text-center mt-8"><a href="builder.html" class="inline-flex bg-primary hover:bg-green-700 text-white px-8 py-3.5 rounded-full font-semibold">Buat CV Sekarang →</a></div>
-</section>
-
-<!-- FAQ -->
-<section id="faq" class="bg-white border-y border-border">
-  <div class="max-w-[800px] mx-auto px-4 sm:px-6 py-12">
-    <h2 class="text-2xl font-extrabold text-center">FAQ</h2>
-    <div class="mt-8 divide-y border rounded-2xl">
-      <details class="p-5 group open:bg-soft"><summary class="font-semibold cursor-pointer list-none flex justify-between">Apakah gratis? <span class="text-muted group-open:rotate-180 transition">⌄</span></summary><p class="text-sm text-muted mt-2">Ya, MVP CVForge gratis dan berjalan langsung di browser tanpa perlu daftar.</p></details>
-      <details class="p-5 group"><summary class="font-semibold cursor-pointer list-none flex justify-between">Apakah CV-nya ATS-friendly? <span class="text-muted">⌄</span></summary><p class="text-sm text-muted mt-2">Template Minimal dirancang khusus ATS. Hindari bar skill jika melamar via ATS — gunakan daftar skill.</p></details>
-      <details class="p-5 group"><summary class="font-semibold cursor-pointer list-none flex justify-between">Bisakah tanpa pengalaman kerja? <span class="text-muted">⌄</span></summary><p class="text-sm text-muted mt-2">Bisa. Centang “Belum punya pengalaman” dan tonjolkan project, organisasi, dan sertifikat.</p></details>
-      <details class="p-5 group"><summary class="font-semibold cursor-pointer list-none flex justify-between">Apakah data saya aman? <span class="text-muted">⌄</span></summary><p class="text-sm text-muted mt-2">Data disimpan lokal di browser (localStorage). Tidak dikirim ke server pada versi MVP.</p></details>
-      <details class="p-5 group"><summary class="font-semibold cursor-pointer list-none flex justify-between">Bagaimana cara download PDF? <span class="text-muted">⌄</span></summary><p class="text-sm text-muted mt-2">Klik “Download PDF” di builder — file A4, text selectable, siap cetak/kirim.</p></details>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer class="max-w-[1120px] mx-auto px-4 sm:px-6 py-8 text-sm text-muted flex flex-col sm:flex-row gap-4 justify-between">
-  <div>© 2026 CVForge. Dibuat untuk pelajar & fresh graduate Indonesia.</div>
-  <div class="flex gap-4"><a href="builder.html" class="hover:text-dark">Builder</a><a href="#" class="hover:text-dark">Kebijakan</a><a href="#" class="hover:text-dark">Kontak</a></div>
 </footer>
 
 </body>

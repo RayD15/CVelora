@@ -3,214 +3,148 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CV Builder — CVForge</title>
+<title>Merakit CV — CVForge</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600&family=Roboto:wght@400;700&family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/app.css">
-<script>tailwind.config={theme:{extend:{colors:{primary:'#16A34A',dark:'#0F172A',muted:'#64748b',soft:'#F8FAFC',border:'#E2E8F0'}}}}</script>
+<script>tailwind.config={theme:{extend:{colors:{paper:'#FDFCF8',ink:'#0A0A0B',line:'#E8E0D5',stone:'#8A8578'}}}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-<style>
-  .form-input{width:100%;border:1px solid #E2E8F0;border-radius:10px;padding:9px 12px;font-size:14px;outline:none;background:white}
-  .form-input:focus{border-color:#16A34A;box-shadow:0 0 0 3px rgba(22,163,74,0.12)}
-  .form-label{font-size:12px;font-weight:600;color:#334155;letter-spacing:0.02em}
-  .section-card{background:white;border:1px solid #E2E8F0;border-radius:16px;padding:16px}
-  .pill{font-size:12px;border:1px solid #E2E8F0;border-radius:999px;padding:6px 10px;display:inline-flex;align-items:center;gap:6px}
-</style>
 </head>
-<body class="bg-soft text-dark">
+<body class="bg-paper text-ink">
 
-<!-- TOP BAR -->
-<header class="sticky top-0 z-40 bg-white border-b border-border no-print">
-  <div class="max-w-[1440px] mx-auto px-3 sm:px-4 h-[56px] flex items-center justify-between gap-3">
+<!-- TOP — thin editorial -->
+<header class="sticky top-0 z-40 bg-paper/90 backdrop-blur border-b border-line no-print">
+  <div class="max-w-[1440px] mx-auto px-4 h-[48px] flex items-center justify-between gap-3">
     <div class="flex items-center gap-3">
-      <a href="index.html" class="flex items-center gap-2 font-extrabold tracking-tight"><span class="w-7 h-7 rounded-lg bg-primary flex items-center justify-center text-white text-xs">◆</span> CVForge</a>
-      <span class="hidden sm:inline text-muted text-sm">/ CV Builder</span>
-      <span class="hidden lg:inline-flex ml-2 text-xs bg-green-50 text-green-700 border border-green-200 px-2 py-1 rounded-full">Auto-save ✓</span>
+      <a href="index.html" class="serif text-[18px] tracking-[-0.02em]">CVForge</a>
+      <span class="hidden sm:inline mono text-[10px] tracking-[0.14em] text-stone border border-line px-1.5 py-0.5">BUILDER</span>
+      <span class="hidden lg:inline mono text-[10px] tracking-[0.08em] text-stone">AUTO-SAVE · LOKAL</span>
     </div>
     <div class="flex items-center gap-2">
-      <button id="btn-reset" class="hidden sm:inline-flex px-3 sm:px-4 py-2 border border-border rounded-full text-sm font-semibold hover:bg-slate-50">Reset</button>
-      <button id="btn-print" class="inline-flex items-center gap-2 border border-border bg-white px-3 sm:px-4 py-2 rounded-full text-sm font-semibold hover:bg-slate-50">🖨️ <span class="hidden sm:inline">Print</span></button>
-      <button id="btn-download" class="inline-flex items-center gap-2 bg-primary hover:bg-green-700 text-white px-4 sm:px-5 py-2 rounded-full text-sm font-semibold shadow">⬇ Download PDF</button>
+      <button id="btn-reset" class="hidden sm:inline mono text-[11px] tracking-[0.06em] border border-line bg-white px-3 py-2 hover:border-ink transition">RESET</button>
+      <button id="btn-print" class="mono text-[11px] tracking-[0.06em] border border-line bg-white px-3 py-2 hover:border-ink transition">PRINT</button>
+      <button id="btn-download" class="bg-ink text-white mono text-[11px] tracking-[0.08em] px-4 py-2.5 hover:bg-black transition">UNDUH PDF</button>
     </div>
   </div>
 </header>
 
-<!-- LAYOUT -->
-<div class="max-w-[1440px] mx-auto flex flex-col lg:flex-row min-h-[calc(100vh-56px)]">
-  <!-- LEFT: FORM -->
-  <div class="w-full lg:w-[440px] xl:w-[480px] lg:h-[calc(100vh-56px)] lg:overflow-y-auto lg:sticky lg:top-[56px] no-print">
-    <div class="p-3 sm:p-4 space-y-4 pb-10">
+<div class="max-w-[1440px] mx-auto flex flex-col lg:flex-row min-h-[calc(100vh-48px)]">
+  <!-- LEFT — form, paper -->
+  <div class="w-full lg:w-[440px] xl:w-[460px] lg:h-[calc(100vh-48px)] lg:overflow-y-auto lg:sticky lg:top-[48px] no-print border-r border-line bg-[#FCFCF9]">
+    <div class="p-4 sm:p-5 space-y-5 pb-12">
 
-      <!-- TEMPLATE & CUSTOM -->
-      <div class="section-card">
-        <div class="flex items-center justify-between">
-          <h2 class="font-bold text-sm">Template & Gaya</h2>
-          <span class="text-xs text-muted">9 template</span>
+      <!-- template -->
+      <div class="border border-line bg-white p-4">
+        <div class="flex items-baseline justify-between">
+          <h2 class="mono text-[11px] tracking-[0.12em] font-semibold">TEMPLATE — 09</h2>
+          <span class="mono text-[10px] text-stone">KLIK UNTUK GANTI</span>
         </div>
         <div class="grid grid-cols-3 gap-2 mt-3">
-          <button data-template="modern" class="template-btn border-2 rounded-xl p-2 text-center bg-white hover:border-primary">
-            <div class="h-[54px] rounded-lg border bg-slate-900 flex items-center justify-center text-[10px] text-white font-bold">MO</div>
-            <div class="text-[11px] font-semibold mt-1 leading-none">Modern</div><div class="text-[9px] text-muted">Dua kolom</div>
-          </button>
-          <button data-template="minimal" class="template-btn border-2 rounded-xl p-2 text-center bg-white hover:border-primary">
-            <div class="h-[54px] rounded-lg border bg-white flex items-center justify-center text-[10px] font-bold">MI</div>
-            <div class="text-[11px] font-semibold mt-1 leading-none">Minimal</div><div class="text-[9px] text-muted">ATS</div>
-          </button>
-          <button data-template="creative" class="template-btn border-2 rounded-xl p-2 text-center bg-white hover:border-primary">
-            <div class="h-[54px] rounded-lg border flex items-center justify-center text-[10px] text-white font-bold" style="background:#16A34A">CR</div>
-            <div class="text-[11px] font-semibold mt-1 leading-none">Creative</div><div class="text-[9px] text-muted">Header warna</div>
-          </button>
-          <button data-template="executive" class="template-btn border-2 rounded-xl p-2 text-center bg-white hover:border-primary">
-            <div class="h-[54px] rounded-lg border bg-white flex flex-col items-center justify-center text-[10px]"><span class="w-6 h-0.5 bg-slate-900"></span><span class="font-bold mt-1">EX</span></div>
-            <div class="text-[11px] font-semibold mt-1 leading-none">Executive</div><div class="text-[9px] text-muted">Corporate</div>
-          </button>
-          <button data-template="swiss" class="template-btn border-2 rounded-xl p-2 text-center bg-white hover:border-primary">
-            <div class="h-[54px] rounded-lg border flex items-center justify-center text-[10px] font-black bg-[#E11D48] text-white">SW</div>
-            <div class="text-[11px] font-semibold mt-1 leading-none">Swiss</div><div class="text-[9px] text-muted">Grid bold</div>
-          </button>
-          <button data-template="professional" class="template-btn border-2 rounded-xl p-2 text-center bg-white hover:border-primary">
-            <div class="h-[54px] rounded-lg border bg-slate-100 flex items-center justify-center text-[10px]"><span class="w-4 h-6 bg-white border"></span><span class="w-8 h-6 bg-white border ml-1"></span></div>
-            <div class="text-[11px] font-semibold mt-1 leading-none">Professional</div><div class="text-[9px] text-muted">Sidebar</div>
-          </button>
-          <button data-template="compact" class="template-btn border-2 rounded-xl p-2 text-center bg-white hover:border-primary">
-            <div class="h-[54px] rounded-lg border bg-white flex items-center justify-center text-[10px] font-mono text-[8px] leading-3">≡ Compact<br>1 page</div>
-            <div class="text-[11px] font-semibold mt-1 leading-none">Compact</div><div class="text-[9px] text-muted">Padat</div>
-          </button>
-          <button data-template="elegant" class="template-btn border-2 rounded-xl p-2 text-center bg-white hover:border-primary">
-            <div class="h-[54px] rounded-lg border bg-white flex flex-col items-center justify-center text-[10px]"><span class="text-[11px] font-serif">Aa</span><span class="w-6 h-px bg-slate-400 mt-1"></span></div>
-            <div class="text-[11px] font-semibold mt-1 leading-none">Elegant</div><div class="text-[9px] text-muted">Serif</div>
-          </button>
-          <button data-template="tech" class="template-btn border-2 rounded-xl p-2 text-center bg-white hover:border-primary">
-            <div class="h-[54px] rounded-lg border bg-[#0B1220] flex items-center justify-center text-[10px] font-mono text-[#16A34A]">&lt;/&gt;</div>
-            <div class="text-[11px] font-semibold mt-1 leading-none">Tech</div><div class="text-[9px] text-muted">Developer</div>
-          </button>
+          <button data-template="modern" class="template-btn border text-left p-2 bg-white hover:border-ink transition"><div class="h-[44px] border bg-ink flex items-center justify-center text-[9px] text-white font-mono">MODERN</div><div class="mono text-[10px] font-semibold mt-1 leading-none">Modern</div></button>
+          <button data-template="minimal" class="template-btn border text-left p-2 bg-white hover:border-ink transition"><div class="h-[44px] border bg-white flex items-center justify-center text-[9px] font-mono">MINIMAL</div><div class="mono text-[10px] font-semibold mt-1 leading-none">Minimal</div></button>
+          <button data-template="creative" class="template-btn border text-left p-2 bg-white hover:border-ink transition"><div class="h-[44px] border bg-ink flex items-center justify-center text-[9px] text-white font-mono">CREATIVE</div><div class="mono text-[10px] font-semibold mt-1 leading-none">Creative</div></button>
+          <button data-template="executive" class="template-btn border text-left p-2 bg-white hover:border-ink transition"><div class="h-[44px] border bg-white flex flex-col items-center justify-center"><span class="w-5 h-px bg-ink"></span><span class="mono text-[8px] mt-1">EXEC</span></div><div class="mono text-[10px] font-semibold mt-1 leading-none">Executive</div></button>
+          <button data-template="swiss" class="template-btn border text-left p-2 bg-white hover:border-ink transition"><div class="h-[44px] border bg-[#E11D48] flex items-center justify-center text-[9px] text-white font-mono">SWISS</div><div class="mono text-[10px] font-semibold mt-1 leading-none">Swiss</div></button>
+          <button data-template="professional" class="template-btn border text-left p-2 bg-white hover:border-ink transition"><div class="h-[44px] border bg-[#F1F1EC] flex items-center justify-center gap-1"><span class="w-3 h-6 bg-white border"></span><span class="w-6 h-6 bg-white border"></span></div><div class="mono text-[10px] font-semibold mt-1 leading-none">Professional</div></button>
+          <button data-template="compact" class="template-btn border text-left p-2 bg-white hover:border-ink transition"><div class="h-[44px] border bg-white flex items-center justify-center mono text-[8px]">COMPACT</div><div class="mono text-[10px] font-semibold mt-1 leading-none">Compact</div></button>
+          <button data-template="elegant" class="template-btn border text-left p-2 bg-white hover:border-ink transition"><div class="h-[44px] border bg-white flex flex-col items-center justify-center"><span class="serif text-[12px]">Aa</span><span class="w-4 h-px bg-ink mt-0.5"></span></div><div class="mono text-[10px] font-semibold mt-1 leading-none">Elegant</div></button>
+          <button data-template="tech" class="template-btn border text-left p-2 bg-white hover:border-ink transition"><div class="h-[44px] border bg-[#0B1220] flex items-center justify-center mono text-[9px] text-emerald-400">&lt;/&gt;</div><div class="mono text-[10px] font-semibold mt-1 leading-none">Tech</div></button>
         </div>
 
         <div class="grid grid-cols-2 gap-3 mt-4">
           <div>
-            <label class="form-label">Warna Utama</label>
-            <div class="flex items-center gap-1.5 mt-1 flex-wrap">
-              <button data-color="#16A34A" class="color-btn w-7 h-7 rounded-full border-2" style="background:#16A34A"></button>
-              <button data-color="#0F172A" class="color-btn w-7 h-7 rounded-full border-2" style="background:#0F172A"></button>
-              <button data-color="#2563EB" class="color-btn w-7 h-7 rounded-full border-2" style="background:#2563EB"></button>
-              <button data-color="#7C3AED" class="color-btn w-7 h-7 rounded-full border-2" style="background:#7C3AED"></button>
-              <button data-color="#DC2626" class="color-btn w-7 h-7 rounded-full border-2" style="background:#DC2626"></button>
-              <label class="w-7 h-7 rounded-full border-2 overflow-hidden cursor-pointer flex items-center justify-center bg-white text-[10px]">🎨<input id="custom-color" type="color" class="sr-only" value="#16A34A"></label>
+            <label class="form-label">Warna</label>
+            <div class="flex items-center gap-1.5 mt-1.5">
+              <button data-color="#0A0A0B" class="color-btn w-6 h-6 rounded-full border" style="background:#0A0A0B"></button>
+              <button data-color="#16A34A" class="color-btn w-6 h-6 rounded-full border" style="background:#16A34A"></button>
+              <button data-color="#2563EB" class="color-btn w-6 h-6 rounded-full border" style="background:#2563EB"></button>
+              <button data-color="#7C3AED" class="color-btn w-6 h-6 rounded-full border" style="background:#7C3AED"></button>
+              <button data-color="#C6A664" class="color-btn w-6 h-6 rounded-full border" style="background:#C6A664"></button>
+              <label class="w-6 h-6 rounded-full border bg-white flex items-center justify-center cursor-pointer text-[10px]">◧<input id="custom-color" type="color" class="sr-only" value="#0A0A0B"></label>
             </div>
           </div>
           <div>
             <label class="form-label">Font</label>
-            <select id="font-select" class="form-input mt-1">
-              <option value="Inter">Inter</option>
-              <option value="Roboto">Roboto</option>
-              <option value="Poppins">Poppins</option>
-              <option value="Open Sans">Open Sans</option>
-              <option value="Montserrat">Montserrat</option>
-            </select>
+            <select id="font-select" class="form-input mt-1.5 mono text-[12px]"><option value="Geist">Geist</option><option value="Inter">Inter</option><option value="Roboto">Roboto</option><option value="Poppins">Poppins</option><option value="Open Sans">Open Sans</option><option value="Montserrat">Montserrat</option></select>
           </div>
         </div>
         <div class="grid grid-cols-2 gap-3 mt-3">
-          <div>
-            <label class="form-label">Layout</label>
-            <select id="layout-select" class="form-input mt-1">
-              <option value="two">Two Column</option>
-              <option value="single">Single Column</option>
-            </select>
-          </div>
-          <label class="flex items-center gap-2 mt-6 text-sm"><input id="show-photo" type="checkbox" checked class="accent-green-600"> Tampilkan foto</label>
+          <div><label class="form-label">Layout</label><select id="layout-select" class="form-input mt-1.5 mono text-[12px]"><option value="two">Two Column</option><option value="single">Single Column</option></select></div>
+          <label class="mono text-[11px] flex items-center gap-2 mt-6"><input id="show-photo" type="checkbox" checked> Tampilkan foto</label>
         </div>
       </div>
 
-      <!-- PERSONAL INFO -->
-      <div class="section-card">
-        <h2 class="font-bold text-sm flex items-center gap-2">👤 Personal Information</h2>
-        <div class="mt-3 space-y-3">
+      <!-- personal -->
+      <div class="border border-line bg-white">
+        <div class="px-4 py-3 border-b border-line flex items-center justify-between"><h2 class="mono text-[11px] tracking-[0.12em] font-semibold">01 — PERSONAL</h2><span class="mono text-[10px] text-stone">WAJIB</span></div>
+        <div class="p-4 space-y-3">
+          <div><label class="form-label">Foto (maks 2MB)</label><input id="photo-input" type="file" accept="image/*" class="form-input mt-1.5 mono text-[11px]"></div>
+          <div class="grid grid-cols-2 gap-3"><div><label class="form-label">Nama Lengkap</label><input id="fullName" class="form-input mt-1.5" placeholder="Rayhand Ayandrie"></div><div><label class="form-label">Job Title</label><input id="jobTitle" class="form-input mt-1.5" placeholder="Software Engineering Student"></div></div>
+          <div class="grid grid-cols-2 gap-3"><div><label class="form-label">Email</label><input id="email" class="form-input mt-1.5" placeholder="email@contoh.com"></div><div><label class="form-label">Telepon</label><input id="phone" class="form-input mt-1.5" placeholder="0812..."></div></div>
+          <div class="grid grid-cols-2 gap-3"><div><label class="form-label">Lokasi</label><input id="location" class="form-input mt-1.5" placeholder="Jakarta, Indonesia"></div><div><label class="form-label">Website</label><input id="website" class="form-input mt-1.5" placeholder="rayhand.dev"></div></div>
+          <div class="grid grid-cols-2 gap-3"><div><label class="form-label">LinkedIn</label><input id="linkedin" class="form-input mt-1.5" placeholder="linkedin.com/in/..."></div><div><label class="form-label">GitHub</label><input id="github" class="form-input mt-1.5" placeholder="github.com/..."></div></div>
           <div>
-            <label class="form-label">Foto Profil</label>
-            <input id="photo-input" type="file" accept="image/*" class="form-input mt-1 text-xs">
-            <p class="text-[11px] text-muted mt-1">Maks 2MB • JPG/PNG</p>
-          </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div><label class="form-label">Nama Lengkap</label><input id="fullName" class="form-input mt-1" placeholder="Rayhand Ayandrie"></div>
-            <div><label class="form-label">Job Title</label><input id="jobTitle" class="form-input mt-1" placeholder="Software Engineering Student"></div>
-          </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div><label class="form-label">Email</label><input id="email" class="form-input mt-1" placeholder="example@email.com" type="email"></div>
-            <div><label class="form-label">Telepon</label><input id="phone" class="form-input mt-1" placeholder="0812-3456-7890"></div>
-          </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div><label class="form-label">Lokasi</label><input id="location" class="form-input mt-1" placeholder="Jakarta, Indonesia"></div>
-            <div><label class="form-label">Website</label><input id="website" class="form-input mt-1" placeholder="rayhand.dev"></div>
-          </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div><label class="form-label">LinkedIn</label><input id="linkedin" class="form-input mt-1" placeholder="linkedin.com/in/..."></div>
-            <div><label class="form-label">GitHub</label><input id="github" class="form-input mt-1" placeholder="github.com/..."></div>
-          </div>
-          <div>
-            <div class="flex items-center justify-between"><label class="form-label">About Me</label><button id="ai-improve" class="text-xs bg-amber-50 border border-amber-200 text-amber-700 px-2 py-1 rounded-full">✨ Improve with AI</button></div>
-            <textarea id="about" rows="4" class="form-input mt-1" placeholder="Saya merupakan siswa Rekayasa Perangkat Lunak yang memiliki ketertarikan pada web development..."></textarea>
-            <p class="text-[11px] text-muted mt-1">AI hanya merapikan kalimat, tidak mengarang pengalaman.</p>
+            <div class="flex items-center justify-between"><label class="form-label">About Me</label><button id="ai-improve" class="mono text-[10px] border border-line px-2 py-1 hover:border-ink transition">PERBAIKI KALIMAT →</button></div>
+            <textarea id="about" rows="4" class="form-input mt-1.5" placeholder="Tulis 2-3 kalimat tentang kamu..."></textarea>
           </div>
         </div>
       </div>
 
-      <!-- EDUCATION -->
-      <div class="section-card">
-        <div class="flex items-center justify-between"><h2 class="font-bold text-sm">🎓 Education</h2><button data-add="education" class="text-xs bg-dark text-white px-3 py-1.5 rounded-full">+ Add Education</button></div>
-        <div id="education-list" class="mt-3 space-y-3"></div>
+      <!-- education -->
+      <div class="border border-line bg-white">
+        <div class="px-4 py-3 border-b border-line flex items-center justify-between"><h2 class="mono text-[11px] tracking-[0.12em] font-semibold">02 — EDUCATION</h2><button data-add="education" class="mono text-[10px] tracking-[0.06em] border border-ink bg-ink text-white px-2.5 py-1 hover:bg-black">+ TAMBAH</button></div>
+        <div id="education-list" class="p-3 space-y-3"></div>
       </div>
 
-      <!-- SKILLS -->
-      <div class="section-card">
-        <div class="flex items-center justify-between"><h2 class="font-bold text-sm">🛠️ Skills</h2><button data-add="skill" class="text-xs bg-dark text-white px-3 py-1.5 rounded-full">+ Add Skill</button></div>
-        <label class="flex items-center gap-2 mt-3 text-xs"><input id="skill-bars" type="checkbox" checked> Tampilkan level (bar) — matikan untuk ATS</label>
-        <div id="skill-list" class="mt-3 space-y-2"></div>
+      <!-- skills -->
+      <div class="border border-line bg-white">
+        <div class="px-4 py-3 border-b border-line flex items-center justify-between"><h2 class="mono text-[11px] tracking-[0.12em] font-semibold">03 — SKILLS</h2><button data-add="skill" class="mono text-[10px] border border-ink bg-ink text-white px-2.5 py-1">+ TAMBAH</button></div>
+        <label class="mono text-[11px] flex items-center gap-2 px-4 pt-3"><input id="skill-bars" type="checkbox" checked> tampilkan level (matikan untuk ATS)</label>
+        <div id="skill-list" class="p-3 space-y-2"></div>
       </div>
 
-      <!-- EXPERIENCE -->
-      <div class="section-card">
-        <div class="flex items-center justify-between"><h2 class="font-bold text-sm">💼 Experience</h2><button data-add="experience" class="text-xs bg-dark text-white px-3 py-1.5 rounded-full">+ Add</button></div>
-        <label class="flex items-center gap-2 mt-3 text-sm bg-amber-50 border border-amber-200 p-2 rounded-xl"><input id="no-exp" type="checkbox"> <span>☑ Student / No Work Experience</span></label>
-        <p class="text-xs text-muted mt-1">Jika dicentang, fokus tonjolkan Project & Sertifikat.</p>
-        <div id="experience-list" class="mt-3 space-y-3"></div>
+      <!-- experience -->
+      <div class="border border-line bg-white">
+        <div class="px-4 py-3 border-b border-line flex items-center justify-between"><h2 class="mono text-[11px] tracking-[0.12em] font-semibold">04 — EXPERIENCE</h2><button data-add="experience" class="mono text-[10px] border border-ink bg-ink text-white px-2.5 py-1">+ TAMBAH</button></div>
+        <div class="px-4 pt-3"><label class="mono text-[11px] flex items-center gap-2 border border-amber-200 bg-amber-50 px-3 py-2"><input id="no-exp" type="checkbox"> Student / No Work Experience</label><p class="mono text-[10px] text-stone mt-1">Jika aktif, Experience disembunyikan — fokus ke Project.</p></div>
+        <div id="experience-list" class="p-3 space-y-3"></div>
       </div>
 
-      <!-- PROJECTS -->
-      <div class="section-card">
-        <div class="flex items-center justify-between"><h2 class="font-bold text-sm">📁 Projects</h2><button data-add="project" class="text-xs bg-dark text-white px-3 py-1.5 rounded-full">+ Add Project</button></div>
-        <div id="project-list" class="mt-3 space-y-3"></div>
+      <!-- projects -->
+      <div class="border border-line bg-white">
+        <div class="px-4 py-3 border-b border-line flex items-center justify-between"><h2 class="mono text-[11px] tracking-[0.12em] font-semibold">05 — PROJECTS</h2><button data-add="project" class="mono text-[10px] border border-ink bg-ink text-white px-2.5 py-1">+ TAMBAH</button></div>
+        <div id="project-list" class="p-3 space-y-3"></div>
       </div>
 
-      <!-- CERTIFICATES -->
-      <div class="section-card">
-        <div class="flex items-center justify-between"><h2 class="font-bold text-sm">📜 Certificates</h2><button data-add="certificate" class="text-xs bg-dark text-white px-3 py-1.5 rounded-full">+ Add</button></div>
-        <div id="certificate-list" class="mt-3 space-y-3"></div>
+      <!-- certs -->
+      <div class="border border-line bg-white">
+        <div class="px-4 py-3 border-b border-line flex items-center justify-between"><h2 class="mono text-[11px] tracking-[0.12em] font-semibold">06 — CERTIFICATES</h2><button data-add="certificate" class="mono text-[10px] border border-ink bg-ink text-white px-2.5 py-1">+ TAMBAH</button></div>
+        <div id="certificate-list" class="p-3 space-y-3"></div>
       </div>
 
-      <!-- LANGUAGES -->
-      <div class="section-card">
-        <div class="flex items-center justify-between"><h2 class="font-bold text-sm">🌐 Languages</h2><button data-add="language" class="text-xs bg-dark text-white px-3 py-1.5 rounded-full">+ Add</button></div>
-        <div id="language-list" class="mt-3 space-y-2"></div>
+      <!-- languages -->
+      <div class="border border-line bg-white">
+        <div class="px-4 py-3 border-b border-line flex items-center justify-between"><h2 class="mono text-[11px] tracking-[0.12em] font-semibold">07 — LANGUAGES</h2><button data-add="language" class="mono text-[10px] border border-ink bg-ink text-white px-2.5 py-1">+ TAMBAH</button></div>
+        <div id="language-list" class="p-3 space-y-2"></div>
       </div>
 
       <div class="flex gap-2">
-        <button id="btn-save" class="flex-1 bg-white border border-border rounded-full py-3 font-semibold text-sm">💾 Save</button>
-        <button id="btn-load-sample" class="flex-1 bg-white border border-border rounded-full py-3 font-semibold text-sm">Load Contoh</button>
+        <button id="btn-save" class="flex-1 border border-line bg-white mono text-[11px] tracking-[0.06em] py-2.5 hover:border-ink">SIMPAN</button>
+        <button id="btn-load-sample" class="flex-1 border border-line bg-white mono text-[11px] tracking-[0.06em] py-2.5 hover:border-ink">MUAT CONTOH</button>
       </div>
-      <p class="text-xs text-center text-muted">Data tersimpan otomatis di browser (localStorage).</p>
+      <p class="mono text-[10px] text-center text-stone">Tersimpan otomatis di browser — tidak ke server.</p>
     </div>
   </div>
 
-  <!-- RIGHT: PREVIEW -->
-  <div class="flex-1 bg-[#eef2f7] p-3 sm:p-6 lg:p-8 flex justify-center items-start lg:overflow-auto">
+  <!-- RIGHT — preview on warm gray -->
+  <div class="flex-1 bg-[#F0EBE0] p-4 sm:p-6 lg:p-8 flex justify-center items-start lg:overflow-auto paper-texture">
     <div id="cv-preview" class="cv-paper"></div>
   </div>
 </div>
 
-<!-- MOBILE STICKY ACTIONS -->
-<div class="lg:hidden fixed bottom-0 inset-x-0 bg-white border-t border-border p-3 flex gap-2 no-print">
-  <button id="btn-download-mobile" class="flex-1 bg-primary text-white rounded-full py-3 font-semibold">⬇ Download PDF</button>
-  <button onclick="document.querySelector('.flex-1.bg-\\[\\#eef2f7\\]').scrollIntoView({behavior:'smooth'})" class="px-5 border border-border rounded-full font-semibold">Preview</button>
+<div class="lg:hidden fixed bottom-0 inset-x-0 bg-paper border-t border-line p-3 flex gap-2 no-print">
+  <button id="btn-download-mobile" class="flex-1 bg-ink text-white mono text-[12px] tracking-[0.08em] py-3">UNDUH PDF</button>
+  <button onclick="document.querySelector('#cv-preview').scrollIntoView({behavior:'smooth', block:'start'})" class="border border-line bg-white mono text-[11px] px-5">PREVIEW</button>
 </div>
 
 <script src="assets/js/app.js"></script>

@@ -1,8 +1,8 @@
 const LS_KEY = 'cvforge_v1';
 const defaultData = {
   template:'modern',
-  color:'#16A34A',
-  font:'Inter',
+  color:'#0A0A0B',
+  font:'Geist',
   layout:'two',
   showPhoto:true,
   skillBars:true,
@@ -91,9 +91,9 @@ function renderForms(){
 function renderEducation(){
   const c=document.getElementById('education-list'); c.innerHTML='';
   state.educations.forEach((edu,i)=>{
-    const wrap=el('div','border border-border rounded-xl p-3 bg-soft space-y-2');
+    const wrap=el('div','border border-line bg-[#FFFBF5] p-3 space-y-2');
     wrap.innerHTML=`
-      <div class="flex justify-between items-center"><span class="text-xs font-bold text-muted">#${i+1}</span><button data-del="education" data-i="${i}" class="text-xs text-red-600 hover:underline">Hapus</button></div>
+      <div class="flex justify-between items-center"><span class="mono text-[10px] tracking-[0.08em] text-stone">#${i+1} — EDUCATION</span><button data-del="education" data-i="${i}" class="mono text-[10px] text-red-600 hover:underline">HAPUS</button></div>
       <input data-k="school" data-i="${i}" data-t="education" class="form-input" placeholder="School / University" value="${esc(edu.school)}">
       <input data-k="major" data-i="${i}" data-t="education" class="form-input" placeholder="Major" value="${esc(edu.major)}">
       <div class="grid grid-cols-2 gap-2"><input data-k="start" data-i="${i}" data-t="education" class="form-input" placeholder="Start Year" value="${esc(edu.start)}"><input data-k="end" data-i="${i}" data-t="education" class="form-input" placeholder="End Year" value="${esc(edu.end)}"></div>
@@ -101,16 +101,16 @@ function renderEducation(){
     `;
     c.appendChild(wrap);
   });
-  if(state.educations.length===0) c.innerHTML='<p class="text-xs text-muted text-center py-2">Belum ada pendidikan.</p>';
+  if(state.educations.length===0) c.innerHTML='<p class="mono text-[11px] text-stone text-center py-2">Belum ada pendidikan — klik + TAMBAH.</p>';
 }
 function renderSkills(){
   const c=document.getElementById('skill-list'); c.innerHTML='';
   state.skills.forEach((s,i)=>{
-    const wrap=el('div','flex gap-2 items-center bg-soft border border-border rounded-xl p-2');
+    const wrap=el('div','flex gap-2 items-center border border-line bg-[#FFFBF5] p-2');
     wrap.innerHTML=`
       <input data-k="name" data-i="${i}" data-t="skill" class="form-input flex-1" placeholder="Skill" value="${esc(s.name)}">
-      <input data-k="level" data-i="${i}" data-t="skill" type="range" min="0" max="100" value="${s.level}" class="range w-24">
-      <span class="text-xs w-8">${s.level}%</span>
+      <input data-k="level" data-i="${i}" data-t="skill" type="range" min="0" max="100" value="${s.level}" class="range w-20">
+      <span class="mono text-[11px] w-8">${s.level}%</span>
       <button data-del="skill" data-i="${i}" class="text-red-600 text-sm px-1">×</button>
     `;
     c.appendChild(wrap);
@@ -118,11 +118,11 @@ function renderSkills(){
 }
 function renderExperiences(){
   const c=document.getElementById('experience-list'); c.innerHTML='';
-  if(state.noExperience){ c.innerHTML='<p class="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-xl p-3">Mode tanpa pengalaman aktif — bagian Experience tidak ditampilkan di preview. Tonjolkan Project & Sertifikat.</p>'; return; }
+  if(state.noExperience){ c.innerHTML='<p class="mono text-[11px] text-amber-800 bg-amber-50 border border-amber-200 p-3">Mode Student aktif — Experience disembunyikan di preview. Fokus ke Project & Sertifikat.</p>'; return; }
   state.experiences.forEach((e,i)=>{
-    const wrap=el('div','border border-border rounded-xl p-3 bg-soft space-y-2');
+    const wrap=el('div','border border-line bg-[#FFFBF5] p-3 space-y-2');
     wrap.innerHTML=`
-      <div class="flex justify-between"><span class="text-xs font-bold text-muted">#${i+1}</span><button data-del="experience" data-i="${i}" class="text-xs text-red-600">Hapus</button></div>
+      <div class="flex justify-between"><span class="mono text-[10px] tracking-[0.08em] text-stone">#${i+1}</span><button data-del="experience" data-i="${i}" class="mono text-[10px] text-red-600">HAPUS</button></div>
       <div class="grid grid-cols-2 gap-2"><input data-k="position" data-i="${i}" data-t="experience" class="form-input" placeholder="Position" value="${esc(e.position)}"><input data-k="company" data-i="${i}" data-t="experience" class="form-input" placeholder="Company" value="${esc(e.company)}"></div>
       <div class="grid grid-cols-3 gap-2"><input data-k="location" data-i="${i}" data-t="experience" class="form-input" placeholder="Location" value="${esc(e.location)}"><input data-k="start" data-i="${i}" data-t="experience" class="form-input" placeholder="Start" value="${esc(e.start)}"><input data-k="end" data-i="${i}" data-t="experience" class="form-input" placeholder="End" value="${esc(e.end)}"></div>
       <textarea data-k="desc" data-i="${i}" data-t="experience" class="form-input" rows="2" placeholder="Description">${esc(e.desc)}</textarea>
@@ -133,9 +133,9 @@ function renderExperiences(){
 function renderProjects(){
   const c=document.getElementById('project-list'); c.innerHTML='';
   state.projects.forEach((p,i)=>{
-    const wrap=el('div','border border-border rounded-xl p-3 bg-soft space-y-2');
+    const wrap=el('div','border border-line bg-[#FFFBF5] p-3 space-y-2');
     wrap.innerHTML=`
-      <div class="flex justify-between"><span class="text-xs font-bold text-muted">#${i+1}</span><button data-del="project" data-i="${i}" class="text-xs text-red-600">Hapus</button></div>
+      <div class="flex justify-between"><span class="mono text-[10px] tracking-[0.08em] text-stone">#${i+1}</span><button data-del="project" data-i="${i}" class="mono text-[10px] text-red-600">HAPUS</button></div>
       <input data-k="name" data-i="${i}" data-t="project" class="form-input" placeholder="Project Name" value="${esc(p.name)}">
       <textarea data-k="desc" data-i="${i}" data-t="project" class="form-input" rows="2" placeholder="Description">${esc(p.desc)}</textarea>
       <input data-k="tech" data-i="${i}" data-t="project" class="form-input" placeholder="Technologies (comma)" value="${esc(p.tech)}">
@@ -147,9 +147,9 @@ function renderProjects(){
 function renderCertificates(){
   const c=document.getElementById('certificate-list'); c.innerHTML='';
   state.certificates.forEach((cert,i)=>{
-    const wrap=el('div','border border-border rounded-xl p-3 bg-soft space-y-2');
+    const wrap=el('div','border border-line bg-[#FFFBF5] p-3 space-y-2');
     wrap.innerHTML=`
-      <div class="flex justify-between"><span class="text-xs font-bold text-muted">#${i+1}</span><button data-del="certificate" data-i="${i}" class="text-xs text-red-600">Hapus</button></div>
+      <div class="flex justify-between"><span class="mono text-[10px] tracking-[0.08em] text-stone">#${i+1}</span><button data-del="certificate" data-i="${i}" class="mono text-[10px] text-red-600">HAPUS</button></div>
       <input data-k="name" data-i="${i}" data-t="certificate" class="form-input" placeholder="Certificate Name" value="${esc(cert.name)}">
       <div class="grid grid-cols-2 gap-2"><input data-k="issuer" data-i="${i}" data-t="certificate" class="form-input" placeholder="Issuer" value="${esc(cert.issuer)}"><input data-k="year" data-i="${i}" data-t="certificate" class="form-input" placeholder="Year" value="${esc(cert.year)}"></div>
       <input data-k="url" data-i="${i}" data-t="certificate" class="form-input" placeholder="Credential URL" value="${esc(cert.url)}">
@@ -160,10 +160,10 @@ function renderCertificates(){
 function renderLanguages(){
   const c=document.getElementById('language-list'); c.innerHTML='';
   state.languages.forEach((l,i)=>{
-    const wrap=el('div','flex gap-2 items-center bg-soft border border-border rounded-xl p-2');
+    const wrap=el('div','flex gap-2 items-center border border-line bg-[#FFFBF5] p-2');
     wrap.innerHTML=`
       <input data-k="name" data-i="${i}" data-t="language" class="form-input flex-1" placeholder="Language" value="${esc(l.name)}">
-      <select data-k="level" data-i="${i}" data-t="language" class="form-input w-36">
+      <select data-k="level" data-i="${i}" data-t="language" class="form-input w-28 mono text-[12px]">
         <option ${l.level==='Native'?'selected':''}>Native</option><option ${l.level==='Fluent'?'selected':''}>Fluent</option><option ${l.level==='Intermediate'?'selected':''}>Intermediate</option><option ${l.level==='Beginner'?'selected':''}>Beginner</option>
       </select>
       <button data-del="language" data-i="${i}" class="text-red-600 px-1">×</button>
@@ -558,14 +558,17 @@ function templateTech(){
 
 function updateTemplateUI(){
   document.querySelectorAll('.template-btn').forEach(b=>{
-    b.classList.toggle('border-primary', b.dataset.template===state.template);
-    b.classList.toggle('border-border', b.dataset.template!==state.template);
-    b.classList.toggle('ring-2', b.dataset.template===state.template);
-    b.classList.toggle('ring-primary/20', b.dataset.template===state.template);
+    const active = b.dataset.template===state.template;
+    b.classList.toggle('border-ink', active);
+    b.classList.toggle('bg-[#FFFBF5]', active);
+    b.classList.toggle('border-line', !active);
+    b.style.boxShadow = active ? 'inset 0 0 0 1px #0A0A0B' : '';
   });
   document.querySelectorAll('.color-btn').forEach(b=>{
-    b.style.outline = b.dataset.color===state.color ? '2px solid '+state.color : 'none';
+    const active = b.dataset.color===state.color;
+    b.style.outline = active ? '2px solid #0A0A0B' : 'none';
     b.style.outlineOffset='2px';
+    b.style.borderColor = active ? '#0A0A0B' : '#E8E0D5';
   });
 }
 
