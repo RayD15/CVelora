@@ -38,16 +38,26 @@ body{background:var(--paper); color:var(--ink)}
 .section-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
 .range{accent-color:#111}
 
-/* cv paper - refined shadow */
+/* cv paper - A4 precise, tidy */
 .cv-paper{
-  width:100%; max-width:800px; min-height:900px; background:#fff;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 24px 48px rgba(0,0,0,0.06), 0 2px 12px rgba(0,0,0,0.04);
+  width:210mm; max-width:100%; min-height:297mm; background:#fff;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 24px 48px rgba(0,0,0,0.08), 0 2px 12px rgba(0,0,0,0.04);
   border:1px solid #E8E0D5; overflow:hidden;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  font-size:11px; line-height:1.6; color:#1a1a1a;
 }
+@media (max-width: 860px){
+  .cv-paper{ width:100%; min-height:auto; }
+}
+.cv-paper *{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.cv-paper p{ orphans:2; widows:2; }
+.cv-section{ break-inside:avoid; }
 
-/* print */
+/* print - single page clean */
 @media print{
+  @page{ size:A4; margin:0; }
   body *{visibility:hidden}
+  html,body{ background:#fff !important; }
   #cv-preview, #cv-preview *{visibility:visible}
   #cv-preview{position:absolute;left:0;top:0;width:210mm;min-height:297mm;margin:0;padding:0;box-shadow:none;border:none}
   .no-print{display:none !important}

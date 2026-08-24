@@ -206,355 +206,360 @@ function renderPreview(){
   root.innerHTML = fn();
 }
 
+/* ---------- helper: tidy primitives ---------- */
+function _contactLine(p, sep=' · '){
+  const parts=[];
+  if(p.email) parts.push(text(p.email));
+  if(p.phone) parts.push(text(p.phone));
+  if(p.location) parts.push(text(p.location));
+  if(p.website) parts.push(text(p.website));
+  return parts.join(sep);
+}
+function _monoLabel(t, color){ return `<div class="mono text-[9.5px] tracking-[0.14em] font-semibold" style="color:${color}">`+t+`</div>`; }
+function _sectionHead(title, color){
+  return `<div class="flex items-center gap-2.5 mt-[22px] mb-[10px]"><div class="h-[1px] w-[18px]" style="background:${color}"></div><div class="mono text-[9.5px] tracking-[0.14em] font-semibold" style="color:${color}">${title}</div><div class="flex-1 h-[1px] bg-[#ece9e3]"></div></div>`;
+}
+function _photoCircle(p, size=68){
+  if(!state.showPhoto) return '';
+  if(p.photo) return `<img src="${p.photo}" class="object-cover border border-white/40 shrink-0" style="width:${size}px;height:${size}px;border-radius:50%">`;
+  return `<div class="flex items-center justify-center font-bold text-white shrink-0" style="width:${size}px;height:${size}px;border-radius:50%;background:${state.color};font-size:${Math.round(size*0.36)}px">${(p.fullName||'?').charAt(0).toUpperCase()}</div>`;
+}
+function _photoSquare(p, size=68, r=10){
+  if(!state.showPhoto) return '';
+  if(p.photo) return `<img src="${p.photo}" class="object-cover border border-white/30 shrink-0" style="width:${size}px;height:${size}px;border-radius:${r}px">`;
+  return `<div class="flex items-center justify-center font-bold text-white shrink-0" style="width:${size}px;height:${size}px;border-radius:${r}px;background:${state.color}">${(p.fullName||'?').charAt(0).toUpperCase()}</div>`;
+}
+
 function templateModern(){
   const p=state.personal;
-  const photoHtml = state.showPhoto && p.photo ? `<img src="${p.photo}" class="w-20 h-20 rounded-full object-cover border-2 border-white/30 mx-auto">` : `<div class="w-20 h-20 rounded-full bg-white/20 mx-auto flex items-center justify-center text-xl font-bold">${(p.fullName||'?').charAt(0).toUpperCase()}</div>`;
-  const skillsHtml = state.skills.map(s=> state.skillBars
-    ? `<div class="mb-2"><div class="flex justify-between text-[11px]"><span>${text(s.name)}</span><span class="opacity-60">${s.level}%</span></div><div class="h-1.5 bg-white/15 rounded-full mt-1"><div class="h-1.5 rounded-full" style="width:${s.level}%;background:${state.color}"></div></div></div>`
-    : `<div class="text-[11px] py-1 border-b border-white/10 last:border-0">• ${text(s.name)}</div>`
-  ).join('');
-  const eduHtml = state.educations.map(e=>`<div class="mb-3"><div class="font-semibold text-[12px]">${text(e.school)}</div><div class="text-[11px] opacity-80">${text(e.major)} • ${text(e.start)} — ${text(e.end)}</div><div class="text-[11px] opacity-70 mt-1">${text(e.desc)}</div></div>`).join('') || '<div class="text-[11px] opacity-60">-</div>';
-  const expHtml = state.noExperience ? '' : state.experiences.map(e=>`
-    <div class="mb-4">
-      <div class="flex justify-between gap-2"><span class="font-semibold text-[12px]">${text(e.position)} — ${text(e.company)}</span><span class="text-[10px] opacity-60 whitespace-nowrap">${text(e.start)} – ${text(e.end)}</span></div>
-      <div class="text-[11px] opacity-60">${text(e.location)}</div>
-      <div class="text-[11px] mt-1 leading-5">${text(e.desc)}</div>
+  const c = state.color;
+  const skills = state.skills.map(s=>{
+    if(state.skillBars){
+      return `<div class="py-[4px]"><div class="flex justify-between mono text-[10px] leading-none"><span class="text-[#2a2a2a]">${text(s.name)}</span><span class="text-[#9a9a9a]">${s.level}%</span></div><div class="h-[3px] bg-[#f0ede8] rounded-full mt-[5px] overflow-hidden"><div class="h-full rounded-full" style="width:${s.level}%;background:${c}"></div></div></div>`;
+    }
+    return `<div class="mono text-[11px] py-[3px] border-b border-white/10 last:border-0 flex gap-2"><span class="opacity-60">·</span><span>${text(s.name)}</span></div>`;
+  }).join('');
+  const edu = state.educations.map(e=>`<div class="cv-section mb-[14px] last:mb-0"><div class="font-semibold text-[11px] leading-tight text-white">${text(e.school)}</div><div class="mono text-[10px] leading-tight mt-[2px] text-white/70">${text(e.major)} · ${text(e.start)} — ${text(e.end)}</div>${e.desc?`<div class="text-[10.5px] leading-[1.5] mt-[4px] text-white/65">${text(e.desc)}</div>`:''}</div>`).join('') || '<div class="mono text-[10px] text-white/50">—</div>';
+  const exp = state.noExperience ? '' : state.experiences.map(e=>`
+    <div class="cv-section mb-[16px] last:mb-0">
+      <div class="flex justify-between items-baseline gap-3"><div class="font-semibold text-[11.5px] leading-tight">${text(e.position)} <span class="font-normal text-[#6b6b6b]">— ${text(e.company)}</span></div><div class="mono text-[10px] text-[#9a9a9a] whitespace-nowrap">${text(e.start)} – ${text(e.end)}</div></div>
+      <div class="mono text-[10px] text-[#9a9a9a] mt-[1px]">${text(e.location)}</div>
+      <div class="text-[10.5px] leading-[1.6] mt-[5px] text-[#2a2a2a]">${text(e.desc)}</div>
     </div>`).join('');
-  const projHtml = state.projects.map(pr=>`
-    <div class="mb-4 border border-slate-200 rounded-xl p-3">
-      <div class="font-semibold text-[12px]">${text(pr.name)}</div>
-      <div class="text-[11px] leading-5 mt-1">${text(pr.desc)}</div>
-      <div class="text-[11px] mt-1"><span class="font-semibold">Tech:</span> ${text(pr.tech)}</div>
-      <div class="text-[10px] mt-1 flex gap-3 opacity-70"><span>${text(pr.url)}</span><span>${text(pr.github)}</span></div>
+  const proj = state.projects.map(pr=>`
+    <div class="cv-section mb-[12px] last:mb-0 border border-[#ece9e3] p-[11px] last:mb-0">
+      <div class="font-semibold text-[11px] leading-tight">${text(pr.name)}</div>
+      <div class="text-[10.5px] leading-[1.6] mt-[4px] text-[#2a2a2a]">${text(pr.desc)}</div>
+      ${pr.tech?`<div class="mono text-[10px] mt-[5px]"><span class="mono text-[9px] tracking-[0.08em] text-[#9a9a9a]">STACK</span> <span style="color:${c}">${text(pr.tech)}</span></div>`:''}
+      ${(pr.url||pr.github)?`<div class="mono text-[9px] mt-[3px] text-[#9a9a9a] flex gap-3">${pr.url?`<span>${text(pr.url)}</span>`:''}${pr.github?`<span>${text(pr.github)}</span>`:''}</div>`:''}
     </div>`).join('');
-  const certHtml = state.certificates.map(c=>`<div class="mb-2 text-[11px]"><span class="font-semibold">${text(c.name)}</span> — ${text(c.issuer)} (${text(c.year)})<br><span class="opacity-60 text-[10px]">${text(c.url)}</span></div>`).join('');
-  const langHtml = state.languages.map(l=>`<div class="text-[11px]">• ${text(l.name)} — <span class="opacity-70">${text(l.level)}</span></div>`).join('');
+  const cert = state.certificates.map(x=>`<div class="cv-section py-[5px] border-b border-[#f2efe9] last:border-0"><div class="font-medium text-[11px] leading-tight">${text(x.name)}</div><div class="mono text-[10px] text-[#7a7a7a]">${text(x.issuer)} · ${text(x.year)}</div>${x.url?`<div class="mono text-[9px] text-[#9a9a9a] truncate">${text(x.url)}</div>`:''}</div>`).join('');
+  const lang = state.languages.map(l=>`<div class="flex justify-between mono text-[10.5px] py-[3px] border-b border-white/10 last:border-0"><span>${text(l.name)}</span><span class="text-white/60">${text(l.level)}</span></div>`).join('');
 
   const left = `
-    <div class="bg-[#0F172A] text-white p-6 sm:p-7 flex flex-col" style="background:${state.layout==='single' ? state.color : '#0F172A'}">
-      ${photoHtml}
-      <h1 class="text-center font-extrabold text-[18px] leading-tight mt-4">${text(p.fullName)||'Nama Lengkap'}</h1>
-      <p class="text-center text-[11px] tracking-widest opacity-70 mt-1 uppercase">${text(p.jobTitle)||'Job Title'}</p>
-      <div class="mt-6 space-y-1.5 text-[11px] opacity-90">
-        ${p.email?`<div>✉ ${text(p.email)}</div>`:''}
-        ${p.phone?`<div>☎ ${text(p.phone)}</div>`:''}
-        ${p.location?`<div>📍 ${text(p.location)}</div>`:''}
-        ${p.website?`<div>🔗 ${text(p.website)}</div>`:''}
-        ${p.linkedin?`<div>in ${text(p.linkedin)}</div>`:''}
-        ${p.github?`<div>gh ${text(p.github)}</div>`:''}
+    <div class="text-white flex flex-col p-[26px] sm:p-[28px]" style="background:#141414">
+      <div class="flex flex-col items-center text-center">
+        ${_photoCircle(p,72)}
+        <h1 class="serif text-[19px] leading-none tracking-[-0.01em] mt-[14px] font-semibold">${text(p.fullName)||'Nama Lengkap'}</h1>
+        <div class="mono text-[10px] tracking-[0.14em] mt-[6px] text-white/60 uppercase">${text(p.jobTitle)||'Job Title'}</div>
+        <div class="w-8 h-[1px] bg-white/20 mt-[14px]"></div>
       </div>
-      <div class="mt-6"><div class="text-[10px] tracking-[0.18em] opacity-60 font-bold">SKILLS</div><div class="mt-2">${skillsHtml || '<div class="text-[11px] opacity-60">-</div>'}</div></div>
-      <div class="mt-6"><div class="text-[10px] tracking-[0.18em] opacity-60 font-bold">EDUCATION</div><div class="mt-2">${eduHtml}</div></div>
-      <div class="mt-6"><div class="text-[10px] tracking-[0.18em] opacity-60 font-bold">LANGUAGES</div><div class="mt-2 space-y-1">${langHtml}</div></div>
+      <div class="mt-[18px] space-y-[4px] mono text-[10px] leading-[1.7] text-white/80 text-center break-words">
+        ${p.email?`<div>${text(p.email)}</div>`:''}
+        ${p.phone?`<div>${text(p.phone)}</div>`:''}
+        ${p.location?`<div>${text(p.location)}</div>`:''}
+        ${p.website?`<div>${text(p.website)}</div>`:''}
+        ${p.linkedin?`<div class="truncate">${text(p.linkedin)}</div>`:''}
+        ${p.github?`<div class="truncate">${text(p.github)}</div>`:''}
+      </div>
+      <div class="mt-[22px]">${_monoLabel('KEAHLIAN','rgba(255,255,255,0.45)')}<div class="mt-[8px]">${skills || '<div class="mono text-[10px] text-white/40">—</div>'}</div></div>
+      <div class="mt-[22px]">${_monoLabel('PENDIDIKAN','rgba(255,255,255,0.45)')}<div class="mt-[8px]">${edu}</div></div>
+      <div class="mt-[22px]">${_monoLabel('BAHASA','rgba(255,255,255,0.45)')}<div class="mt-[8px]">${lang || ''}</div></div>
     </div>`;
 
   const right = `
-    <div class="p-6 sm:p-7 bg-white text-slate-800">
-      <div>
-        <h2 class="text-[12px] font-extrabold tracking-[0.14em] flex items-center gap-2" style="color:${state.color}"><span class="w-6 h-[2px]" style="background:${state.color}"></span> ABOUT ME</h2>
-        <p class="text-[11.5px] leading-6 mt-2 text-slate-600">${text(p.about)||'Tulis deskripsi diri singkat yang profesional.'}</p>
+    <div class="bg-white text-[#1a1a1a] p-[26px] sm:p-[28px]">
+      <div class="cv-section">
+        ${_sectionHead('RINGKASAN', c)}
+        <p class="text-[11px] leading-[1.7] text-[#2a2a2a]">${text(p.about)||'Tulis ringkasan 2–3 kalimat yang menjelaskan keahlian dan fokus kamu.'}</p>
       </div>
-      ${state.noExperience ? '' : `<div class="mt-6"><h2 class="text-[12px] font-extrabold tracking-[0.14em] flex items-center gap-2" style="color:${state.color}"><span class="w-6 h-[2px]" style="background:${state.color}"></span> EXPERIENCE</h2><div class="mt-3">${expHtml || '<div class="text-[11px] text-slate-400">Belum ada pengalaman.</div>'}</div></div>`}
-      <div class="mt-6"><h2 class="text-[12px] font-extrabold tracking-[0.14em] flex items-center gap-2" style="color:${state.color}"><span class="w-6 h-[2px]" style="background:${state.color}"></span> PROJECTS</h2><div class="mt-3">${projHtml || '<div class="text-[11px] text-slate-400">Belum ada project.</div>'}</div></div>
-      <div class="mt-6"><h2 class="text-[12px] font-extrabold tracking-[0.14em] flex items-center gap-2" style="color:${state.color}"><span class="w-6 h-[2px]" style="background:${state.color}"></span> CERTIFICATES</h2><div class="mt-3">${certHtml || '<div class="text-[11px] text-slate-400">-</div>'}</div></div>
+      ${state.noExperience ? '' : `<div class="cv-section">${_sectionHead('PENGALAMAN', c)}<div class="mt-[8px]">${exp || '<div class="mono text-[10px] text-[#9a9a9a]">Belum ada pengalaman.</div>'}</div></div>`}
+      <div class="cv-section">${_sectionHead('PROYEK', c)}<div class="mt-[8px]">${proj || '<div class="mono text-[10px] text-[#9a9a9a]">Belum ada proyek.</div>'}</div></div>
+      <div class="cv-section">${_sectionHead('SERTIFIKAT', c)}<div class="mt-[4px]">${cert || '<div class="mono text-[10px] text-[#9a9a9a]">—</div>'}</div></div>
     </div>`;
 
   if(state.layout==='single'){
-    return `<div class="flex flex-col">${left.replace('flex flex-col','')}${right}</div>`;
+    return `<div class="flex flex-col">${left.replace('p-[26px] sm:p-[28px]','p-[24px] sm:p-[26px]')}${right}</div>`;
   }
-  return `<div class="grid" style="grid-template-columns:260px 1fr; min-height:900px">${left}${right}</div>`;
+  return `<div class="grid" style="grid-template-columns:248px 1fr; min-height:297mm">${left}${right}</div>`;
 }
 
 function templateMinimal(){
   const p=state.personal;
-  const skillsInline = state.skills.map(s=>s.name).join(' • ');
+  const c = state.color;
+  const skills = state.skills.map(s=>`<span class="inline-flex items-center gap-1.5 mono text-[10.5px] border border-[#ece9e3] px-[8px] py-[3px] mr-[6px] mb-[6px]">${text(s.name)}</span>`).join('');
   return `
-  <div class="p-8 sm:p-10 bg-white text-slate-800">
-    <div class="text-center border-b-2 pb-6" style="border-color:${state.color}">
-      <h1 class="text-[26px] font-extrabold tracking-tight">${text(p.fullName)||'Nama Lengkap'}</h1>
-      <p class="text-[13px] tracking-widest uppercase mt-1" style="color:${state.color}">${text(p.jobTitle)||'Job Title'}</p>
-      <div class="flex flex-wrap justify-center gap-3 mt-3 text-[11px] text-slate-600">
+  <div class="bg-white text-[#1a1a1a] p-[32px] sm:p-[36px]">
+    <!-- header centered, generous air -->
+    <div class="text-center">
+      <h1 class="serif text-[28px] leading-none tracking-[-0.02em] font-semibold">${text(p.fullName)||'Nama Lengkap'}</h1>
+      <div class="mono text-[10.5px] tracking-[0.16em] mt-[7px] uppercase" style="color:${c}">${text(p.jobTitle)||'Job Title'}</div>
+      <div class="mono text-[10px] leading-[1.6] mt-[10px] text-[#6b6b6b] flex flex-wrap justify-center gap-x-[10px] gap-y-1">
         ${p.email?`<span>${text(p.email)}</span>`:''}
-        ${p.phone?`<span>• ${text(p.phone)}</span>`:''}
-        ${p.location?`<span>• ${text(p.location)}</span>`:''}
-        ${p.website?`<span>• ${text(p.website)}</span>`:''}
-        ${p.linkedin?`<span>• ${text(p.linkedin)}</span>`:''}
-        ${p.github?`<span>• ${text(p.github)}</span>`:''}
+        ${p.phone?`<span class="text-[#d6d0c2]">·</span><span>${text(p.phone)}</span>`:''}
+        ${p.location?`<span class="text-[#d6d0c2]">·</span><span>${text(p.location)}</span>`:''}
+        ${p.website?`<span class="text-[#d6d0c2]">·</span><span>${text(p.website)}</span>`:''}
+        ${p.linkedin?`<span class="text-[#d6d0c2]">·</span><span>${text(p.linkedin)}</span>`:''}
+        ${p.github?`<span class="text-[#d6d0c2]">·</span><span>${text(p.github)}</span>`:''}
+      </div>
+      <div class="h-[1px] bg-[#ece9e3] mt-[18px]"></div>
+      <div class="h-[2px] w-[28px] mx-auto -mt-[1px]" style="background:${c}"></div>
+    </div>
+    ${state.showPhoto && p.photo ? `<div class="flex justify-center mt-[18px]"><img src="${p.photo}" class="w-[72px] h-[72px] rounded-full object-cover border border-[#ece9e3]"></div>`:''}
+    <div class="cv-section mt-[20px]">
+      ${_monoLabel('RINGKASAN', c)}
+      <p class="text-[11px] leading-[1.7] mt-[6px] text-[#2a2a2a]">${text(p.about)||'—'}</p>
+    </div>
+    <div class="grid sm:grid-cols-[1.15fr_0.85fr] gap-[28px] mt-[8px]">
+      <div class="cv-section">
+        ${_monoLabel('PENDIDIKAN', c)}
+        <div class="mt-[10px] space-y-[14px]">${state.educations.map(e=>`<div><div class="font-semibold text-[11px] leading-tight">${text(e.school)}</div><div class="mono text-[10px] text-[#6b6b6b] mt-[2px]">${text(e.major)} · ${text(e.start)} — ${text(e.end)}</div>${e.desc?`<div class="text-[10.5px] leading-[1.6] mt-[4px] text-[#2a2a2a]">${text(e.desc)}</div>`:''}</div>`).join('')||'<span class="mono text-[10px] text-[#9a9a9a]">—</span>'}</div>
+        ${state.noExperience?'':`
+        <div class="mt-[18px]">${_monoLabel('PENGALAMAN', c)}<div class="mt-[10px] space-y-[14px]">${state.experiences.map(e=>`<div><div class="flex justify-between gap-2 items-baseline"><span class="font-semibold text-[11px] leading-tight">${text(e.position)}<span class="font-normal text-[#6b6b6b]"> — ${text(e.company)}</span></span><span class="mono text-[10px] text-[#9a9a9a] whitespace-nowrap">${text(e.start)} – ${text(e.end)}</span></div><div class="mono text-[10px] text-[#9a9a9a]">${text(e.location)}</div><div class="text-[10.5px] leading-[1.6] mt-[4px]">${text(e.desc)}</div></div>`).join('')}</div></div>`}
+      </div>
+      <div class="cv-section">
+        ${_monoLabel('KEAHLIAN', c)}
+        <div class="mt-[8px] leading-[1.7]">${skills || '<span class="mono text-[10px] text-[#9a9a9a]">—</span>'}</div>
+        <div class="mt-[16px]">${_monoLabel('BAHASA', c)}<div class="mt-[8px] space-y-[4px]">${state.languages.map(l=>`<div class="flex justify-between mono text-[10.5px]"><span>${text(l.name)}</span><span class="text-[#6b6b6b]">${text(l.level)}</span></div>`).join('')}</div></div>
+        <div class="mt-[16px]">${_monoLabel('SERTIFIKAT', c)}<div class="mt-[8px] space-y-[6px]">${state.certificates.map(x=>`<div class="text-[11px] leading-tight"><span class="font-medium">${text(x.name)}</span><div class="mono text-[10px] text-[#6b6b6b]">${text(x.issuer)} · ${text(x.year)}</div></div>`).join('')||'<span class="mono text-[10px]">—</span>'}</div></div>
       </div>
     </div>
-    ${state.showPhoto && p.photo ? `<div class="flex justify-center mt-6"><img src="${p.photo}" class="w-20 h-20 rounded-full object-cover border"></div>`:''}
-    <div class="mt-6">
-      <h2 class="text-[11px] font-extrabold tracking-[0.16em] border-b pb-1" style="color:${state.color}; border-color:${state.color}20">ABOUT ME</h2>
-      <p class="text-[11.5px] leading-6 mt-2 text-slate-600">${text(p.about)||'-'}</p>
+    <div class="cv-section mt-[18px]">
+      ${_monoLabel('PROYEK', c)}
+      <div class="mt-[10px] grid sm:grid-cols-2 gap-[10px]">${state.projects.map(pr=>`<div class="border border-[#ece9e3] p-[10px]"><div class="font-semibold text-[11px] leading-tight">${text(pr.name)}</div><div class="text-[10.5px] leading-[1.6] mt-[4px] text-[#2a2a2a]">${text(pr.desc)}</div>${pr.tech?`<div class="mono text-[9.5px] mt-[6px] tracking-[0.04em] text-[#6b6b6b]">${text(pr.tech)}</div>`:''}</div>`).join('')||'<span class="mono text-[10px]">—</span>'}</div>
     </div>
-    <div class="mt-6 grid sm:grid-cols-2 gap-6">
-      <div>
-        <h2 class="text-[11px] font-extrabold tracking-[0.16em] border-b pb-1" style="color:${state.color}; border-color:${state.color}20">EDUCATION</h2>
-        <div class="mt-3 space-y-3">${state.educations.map(e=>`<div><div class="font-semibold text-[12px]">${text(e.school)}</div><div class="text-[11px] text-slate-500">${text(e.major)} • ${text(e.start)} — ${text(e.end)}</div><div class="text-[11px] mt-1">${text(e.desc)}</div></div>`).join('')||'<span class="text-[11px] text-slate-400">-</span>'}</div>
-      </div>
-      <div>
-        <h2 class="text-[11px] font-extrabold tracking-[0.16em] border-b pb-1" style="color:${state.color}; border-color:${state.color}20">SKILLS</h2>
-        <div class="mt-3 text-[11px] leading-6">${text(skillsInline)||'-'}</div>
-        <h2 class="text-[11px] font-extrabold tracking-[0.16em] border-b pb-1 mt-5" style="color:${state.color}; border-color:${state.color}20">LANGUAGES</h2>
-        <div class="mt-3 text-[11px] space-y-1">${state.languages.map(l=>`<div>${text(l.name)} — ${text(l.level)}</div>`).join('')}</div>
-      </div>
-    </div>
-    ${state.noExperience ? '' : `<div class="mt-6"><h2 class="text-[11px] font-extrabold tracking-[0.16em] border-b pb-1" style="color:${state.color}; border-color:${state.color}20">EXPERIENCE</h2><div class="mt-3 space-y-4">${state.experiences.map(e=>`<div><div class="flex justify-between"><span class="font-semibold text-[12px]">${text(e.position)} — ${text(e.company)}</span><span class="text-[10px] text-slate-500">${text(e.start)} – ${text(e.end)}</span></div><div class="text-[11px] text-slate-500">${text(e.location)}</div><div class="text-[11px] mt-1">${text(e.desc)}</div></div>`).join('')}</div></div>`}
-    <div class="mt-6"><h2 class="text-[11px] font-extrabold tracking-[0.16em] border-b pb-1" style="color:${state.color}; border-color:${state.color}20">PROJECTS</h2><div class="mt-3 grid sm:grid-cols-2 gap-3">${state.projects.map(pr=>`<div class="border rounded-xl p-3"><div class="font-semibold text-[12px]">${text(pr.name)}</div><div class="text-[11px] mt-1">${text(pr.desc)}</div><div class="text-[10px] mt-1 text-slate-500">${text(pr.tech)}</div></div>`).join('')||'<span class="text-[11px]">-</span>'}</div></div>
-    <div class="mt-6"><h2 class="text-[11px] font-extrabold tracking-[0.16em] border-b pb-1" style="color:${state.color}; border-color:${state.color}20">CERTIFICATES</h2><div class="mt-3 space-y-2 text-[11px]">${state.certificates.map(c=>`<div><span class="font-semibold">${text(c.name)}</span> — ${text(c.issuer)} (${text(c.year)})</div>`).join('')||'-'}</div></div>
   </div>`;
 }
 
 function templateCreative(){
   const p=state.personal;
+  const c = state.color;
   return `
-  <div class="bg-white text-slate-800 overflow-hidden">
-    <div class="p-7 sm:p-8 text-white flex gap-5 items-center" style="background:${state.color}">
-      ${state.showPhoto ? (p.photo ? `<img src="${p.photo}" class="w-20 h-20 rounded-2xl object-cover border-2 border-white/40 shrink-0">` : `<div class="w-20 h-20 rounded-2xl bg-white/20 flex items-center justify-center text-xl font-bold shrink-0">${(p.fullName||'?').charAt(0)}</div>`) : ''}
-      <div>
-        <h1 class="text-[22px] font-extrabold leading-none">${text(p.fullName)||'Nama Lengkap'}</h1>
-        <p class="text-[12px] opacity-90 mt-1 tracking-wide">${text(p.jobTitle)||'Job Title'}</p>
-        <div class="flex flex-wrap gap-2 mt-2 text-[10px] opacity-90">
-          ${p.email?`<span class="bg-white/15 px-2 py-1 rounded-full">${text(p.email)}</span>`:''}
-          ${p.phone?`<span class="bg-white/15 px-2 py-1 rounded-full">${text(p.phone)}</span>`:''}
-          ${p.location?`<span class="bg-white/15 px-2 py-1 rounded-full">${text(p.location)}</span>`:''}
+  <div class="bg-white text-[#1a1a1a] overflow-hidden">
+    <div class="px-[28px] sm:px-[32px] pt-[22px] pb-[18px] text-white flex gap-[18px] items-center" style="background:${c}">
+      ${_photoSquare(p,64,12)}
+      <div class="min-w-0">
+        <h1 class="serif text-[22px] leading-none tracking-[-0.01em] font-semibold truncate">${text(p.fullName)||'Nama Lengkap'}</h1>
+        <div class="mono text-[10.5px] tracking-[0.08em] mt-[4px] text-white/85 uppercase">${text(p.jobTitle)||'Job Title'}</div>
+        <div class="mono text-[10px] mt-[8px] flex flex-wrap gap-1.5">
+          ${p.email?`<span class="bg-white/15 border border-white/15 px-[7px] py-[2px] rounded-full">${text(p.email)}</span>`:''}
+          ${p.phone?`<span class="bg-white/15 border border-white/15 px-[7px] py-[2px] rounded-full">${text(p.phone)}</span>`:''}
+          ${p.location?`<span class="bg-white/15 border border-white/15 px-[7px] py-[2px] rounded-full">${text(p.location)}</span>`:''}
         </div>
       </div>
     </div>
-    <div class="p-6 sm:p-7">
-      <div class="grid sm:grid-cols-3 gap-6">
-        <div class="sm:col-span-2">
-          <h2 class="text-[11px] font-extrabold tracking-[0.16em]" style="color:${state.color}">ABOUT ME</h2><p class="text-[11.5px] leading-6 mt-2 text-slate-600">${text(p.about)||'-'}</p>
-          ${state.noExperience ? '' : `<h2 class="text-[11px] font-extrabold tracking-[0.16em] mt-6" style="color:${state.color}">EXPERIENCE</h2><div class="mt-3 space-y-3">${state.experiences.map(e=>`<div class="border-l-2 pl-3" style="border-color:${state.color}"><div class="font-semibold text-[12px]">${text(e.position)} @ ${text(e.company)}</div><div class="text-[10px] text-slate-500">${text(e.start)} – ${text(e.end)} • ${text(e.location)}</div><div class="text-[11px] mt-1">${text(e.desc)}</div></div>`).join('')}</div>`}
-          <h2 class="text-[11px] font-extrabold tracking-[0.16em] mt-6" style="color:${state.color}">PROJECTS</h2>
-          <div class="mt-3 space-y-3">${state.projects.map(pr=>`<div class="rounded-xl p-3 border" style="border-color:${state.color}20; background:${state.color}08"><div class="font-semibold text-[12px]">${text(pr.name)}</div><div class="text-[11px] mt-1">${text(pr.desc)}</div><div class="text-[10px] mt-1 font-medium" style="color:${state.color}">${text(pr.tech)}</div></div>`).join('')||'<span class="text-[11px]">-</span>'}</div>
+    <div class="p-[26px] sm:p-[28px]">
+      <div class="grid sm:grid-cols-[1.65fr_0.9fr] gap-[24px]">
+        <div>
+          <div class="cv-section">${_monoLabel('RINGKASAN', c)}<p class="text-[11px] leading-[1.7] mt-[6px] text-[#2a2a2a]">${text(p.about)||'—'}</p></div>
+          ${state.noExperience ? '' : `<div class="cv-section">${_monoLabel('PENGALAMAN', c)}<div class="mt-[8px] space-y-[12px]">${state.experiences.map(e=>`<div class="border-l-[2px] pl-[10px]" style="border-color:${c}"><div class="font-semibold text-[11px] leading-tight">${text(e.position)} <span class="font-normal text-[#6b6b6b]">@ ${text(e.company)}</span></div><div class="mono text-[10px] text-[#6b6b6b]">${text(e.start)} – ${text(e.end)} · ${text(e.location)}</div><div class="text-[10.5px] leading-[1.6] mt-[4px]">${text(e.desc)}</div></div>`).join('')}</div></div>`}
+          <div class="cv-section">${_monoLabel('PROYEK', c)}<div class="mt-[8px] space-y-[10px]">${state.projects.map(pr=>`<div class="border border-[#ece9e3] p-[11px]"><div class="font-semibold text-[11px] leading-tight">${text(pr.name)}</div><div class="text-[10.5px] leading-[1.6] mt-[4px]">${text(pr.desc)}</div>${pr.tech?`<div class="mono text-[9.5px] mt-[5px] font-medium" style="color:${c}">${text(pr.tech)}</div>`:''}</div>`).join('')||'<span class="mono text-[10px] text-[#9a9a9a]">—</span>'}</div></div>
         </div>
-        <div class="space-y-6">
-          <div>
-            <h2 class="text-[11px] font-extrabold tracking-[0.16em]" style="color:${state.color}">CONTACT</h2>
-            <div class="text-[11px] mt-2 space-y-1 text-slate-600">
-              ${p.website?`<div>🌐 ${text(p.website)}</div>`:''}
-              ${p.linkedin?`<div>🔗 ${text(p.linkedin)}</div>`:''}
-              ${p.github?`<div>💻 ${text(p.github)}</div>`:''}
+        <div class="space-y-[18px]">
+          <div class="cv-section bg-[#fcfaf7] border border-[#ece9e3] p-[12px]">
+            ${_monoLabel('KONTAK', c)}
+            <div class="mono text-[10.5px] mt-[6px] space-y-[3px] text-[#2a2a2a] break-words">
+              ${p.website?`<div>${text(p.website)}</div>`:''}
+              ${p.linkedin?`<div>${text(p.linkedin)}</div>`:''}
+              ${p.github?`<div>${text(p.github)}</div>`:''}
+              ${!p.website&&!p.linkedin&&!p.github?'<span class="text-[#9a9a9a]">—</span>':''}
             </div>
           </div>
-          <div>
-            <h2 class="text-[11px] font-extrabold tracking-[0.16em]" style="color:${state.color}">SKILLS</h2>
-            <div class="flex flex-wrap gap-1.5 mt-2">${state.skills.map(s=>`<span class="px-2.5 py-1 rounded-full text-[11px] text-white" style="background:${state.color}">${text(s.name)}</span>`).join('')}</div>
-          </div>
-          <div>
-            <h2 class="text-[11px] font-extrabold tracking-[0.16em]" style="color:${state.color}">EDUCATION</h2>
-            <div class="mt-2 space-y-3">${state.educations.map(e=>`<div class="text-[11px]"><div class="font-semibold">${text(e.school)}</div><div class="text-slate-500">${text(e.major)}</div><div class="text-slate-500">${text(e.start)} — ${text(e.end)}</div></div>`).join('')}</div>
-          </div>
-          <div>
-            <h2 class="text-[11px] font-extrabold tracking-[0.16em]" style="color:${state.color}">CERTIFICATES</h2>
-            <div class="mt-2 space-y-2 text-[11px]">${state.certificates.map(c=>`<div><span class="font-semibold">${text(c.name)}</span><br><span class="text-slate-500">${text(c.issuer)} • ${text(c.year)}</span></div>`).join('')}</div>
-          </div>
-          <div>
-            <h2 class="text-[11px] font-extrabold tracking-[0.16em]" style="color:${state.color}">LANGUAGES</h2>
-            <div class="mt-2 text-[11px] space-y-1">${state.languages.map(l=>`<div>${text(l.name)} — ${text(l.level)}</div>`).join('')}</div>
-          </div>
+          <div class="cv-section">${_monoLabel('KEAHLIAN', c)}<div class="mt-[8px] flex flex-wrap gap-[6px]">${state.skills.map(s=>`<span class="mono text-[10px] px-[8px] py-[3px] border" style="border-color:${c}; color:${c}">${text(s.name)}</span>`).join('')}</div></div>
+          <div class="cv-section">${_monoLabel('PENDIDIKAN', c)}<div class="mt-[8px] space-y-[10px]">${state.educations.map(e=>`<div><div class="font-semibold text-[11px] leading-tight">${text(e.school)}</div><div class="mono text-[10px] text-[#6b6b6b]">${text(e.major)}</div><div class="mono text-[10px] text-[#9a9a9a]">${text(e.start)} — ${text(e.end)}</div>${e.desc?`<div class="text-[10.5px] leading-[1.5] mt-[3px]">${text(e.desc)}</div>`:''}</div>`).join('')}</div></div>
+          <div class="cv-section">${_monoLabel('SERTIFIKAT', c)}<div class="mt-[8px] space-y-[8px]">${state.certificates.map(x=>`<div><div class="font-medium text-[11px] leading-tight">${text(x.name)}</div><div class="mono text-[10px] text-[#6b6b6b]">${text(x.issuer)} · ${text(x.year)}</div></div>`).join('')}</div></div>
+          <div class="cv-section">${_monoLabel('BAHASA', c)}<div class="mt-[8px] space-y-[3px] mono text-[10.5px]">${state.languages.map(l=>`<div class="flex justify-between"><span>${text(l.name)}</span><span class="text-[#6b6b6b]">${text(l.level)}</span></div>`).join('')}</div></div>
         </div>
       </div>
     </div>
   </div>`;
 }
 
-/* ========== NEW TEMPLATES ========== */
+/* ========== POLISHED TEMPLATES 04-09 ========== */
 function templateExecutive(){
-  const p=state.personal;
-  const photo = state.showPhoto ? (p.photo ? `<img src="${p.photo}" class="w-[72px] h-[72px] rounded-full object-cover border-2 border-white shadow">` : `<div class="w-[72px] h-[72px] rounded-full bg-[#0F172A] text-white flex items-center justify-center font-bold text-lg">${(p.fullName||'?')[0]}</div>`) : '';
-  const skills = state.skills.map(s=> state.skillBars ? `<div class="flex items-center gap-2 text-[11px]"><span class="w-20 truncate">${text(s.name)}</span><div class="flex-1 h-1.5 bg-slate-200 rounded-full"><div class="h-1.5 rounded-full" style="width:${s.level}%;background:${state.color}"></div></div></div>` : `<span class="px-2 py-0.5 border rounded-full text-[10px]">${text(s.name)}</span>` ).join(state.skillBars?'':' ');
-  return `<div class="bg-white text-slate-800">
-    <div class="h-2" style="background:${state.color}"></div>
-    <div class="p-7 sm:p-8">
-      <div class="flex gap-5 items-start border-b pb-6" style="border-color:#e2e8f0">
-        ${photo}
-        <div class="flex-1">
-          <h1 class="text-[24px] font-extrabold tracking-tight leading-none">${text(p.fullName)||'Nama Lengkap'}</h1>
-          <p class="text-[11px] tracking-[0.18em] font-bold mt-1" style="color:${state.color}">${text(p.jobTitle)||'Job Title'}</p>
-          <div class="flex flex-wrap gap-2 mt-3 text-[10px] text-slate-600">${p.email?`<span>✉ ${text(p.email)}</span>`:''}${p.phone?`<span>• ${text(p.phone)}</span>`:''}${p.location?`<span>• ${text(p.location)}</span>`:''}${p.website?`<span>• ${text(p.website)}</span>`:''}${p.linkedin?`<span>• ${text(p.linkedin)}</span>`:''}${p.github?`<span>• ${text(p.github)}</span>`:''}</div>
-        </div>
+  const p=state.personal; const c=state.color;
+  const photo = state.showPhoto ? (p.photo ? `<img src="${p.photo}" class="w-[64px] h-[64px] rounded-full object-cover border border-[#ece9e3]">` : `<div class="w-[64px] h-[64px] rounded-full flex items-center justify-center font-bold text-white" style="background:${c}">${(p.fullName||'?')[0]}</div>`) : '';
+  return `<div class="bg-white text-[#1a1a1a] p-[30px] sm:p-[34px]">
+    <div class="h-[3px] -mx-[30px] sm:-mx-[34px] -mt-[30px] sm:-mt-[34px] mb-[20px]" style="background:${c}"></div>
+    <div class="flex gap-[18px] items-start">
+      ${photo}
+      <div class="flex-1 min-w-0">
+        <h1 class="serif text-[24px] leading-none tracking-[-0.02em] font-semibold">${text(p.fullName)||'Nama Lengkap'}</h1>
+        <div class="mono text-[10px] tracking-[0.14em] mt-[5px] uppercase" style="color:${c}">${text(p.jobTitle)||'Job Title'}</div>
+        <div class="mono text-[10px] leading-[1.6] mt-[8px] text-[#6b6b6b] flex flex-wrap gap-x-[10px]">${p.email?`<span>${text(p.email)}</span>`:''}${p.phone?`<span>· ${text(p.phone)}</span>`:''}${p.location?`<span>· ${text(p.location)}</span>`:''}${p.website?`<span>· ${text(p.website)}</span>`:''}</div>
       </div>
-      <div class="grid sm:grid-cols-[1fr_220px] gap-7 mt-6">
-        <div>
-          <h2 class="text-[10px] font-extrabold tracking-[0.2em] pb-1 border-b-2 inline-block pr-6" style="color:${state.color};border-color:${state.color}">ABOUT</h2>
-          <p class="text-[11.5px] leading-6 mt-2 text-slate-600">${text(p.about)||'-'}</p>
-          ${state.noExperience?'':`<h2 class="text-[10px] font-extrabold tracking-[0.2em] pb-1 border-b-2 inline-block pr-6 mt-6" style="color:${state.color};border-color:${state.color}">EXPERIENCE</h2><div class="mt-3 space-y-3">${state.experiences.map(e=>`<div class="flex gap-3"><div class="w-1.5 h-1.5 rounded-full mt-2 shrink-0" style="background:${state.color}"></div><div><div class="font-bold text-[12px]">${text(e.position)} <span class="font-normal text-slate-500">· ${text(e.company)}</span></div><div class="text-[10px] text-slate-500">${text(e.start)} – ${text(e.end)} • ${text(e.location)}</div><div class="text-[11px] mt-1">${text(e.desc)}</div></div></div>`).join('')}</div>`}
-          <h2 class="text-[10px] font-extrabold tracking-[0.2em] pb-1 border-b-2 inline-block pr-6 mt-6" style="color:${state.color};border-color:${state.color}">PROJECTS</h2>
-          <div class="mt-3 space-y-2">${state.projects.map(pr=>`<div class="p-3 bg-slate-50 rounded-xl border"><div class="font-bold text-[12px]">${text(pr.name)}</div><div class="text-[11px] mt-1 text-slate-600">${text(pr.desc)}</div><div class="text-[10px] mt-1" style="color:${state.color}">${text(pr.tech)}</div></div>`).join('')||'<span class="text-[11px]">-</span>'}</div>
-        </div>
-        <div class="space-y-5">
-          <div><h2 class="text-[10px] font-extrabold tracking-[0.2em]" style="color:${state.color}">EDUCATION</h2><div class="mt-2 space-y-3">${state.educations.map(e=>`<div><div class="font-bold text-[11px]">${text(e.school)}</div><div class="text-[10px] text-slate-500">${text(e.major)}</div><div class="text-[10px] text-slate-500">${text(e.start)} — ${text(e.end)}</div><div class="text-[11px] mt-1">${text(e.desc)}</div></div>`).join('')}</div></div>
-          <div><h2 class="text-[10px] font-extrabold tracking-[0.2em]" style="color:${state.color}">SKILLS</h2><div class="mt-2 ${state.skillBars?'space-y-2':'flex flex-wrap gap-1'}">${skills}</div></div>
-          <div><h2 class="text-[10px] font-extrabold tracking-[0.2em]" style="color:${state.color}">CERTIFICATES</h2><div class="mt-2 space-y-2 text-[11px]">${state.certificates.map(c=>`<div><span class="font-semibold">${text(c.name)}</span><div class="text-[10px] text-slate-500">${text(c.issuer)} • ${text(c.year)}</div></div>`).join('')}</div></div>
-          <div><h2 class="text-[10px] font-extrabold tracking-[0.2em]" style="color:${state.color}">LANGUAGES</h2><div class="mt-2 text-[11px] space-y-1">${state.languages.map(l=>`<div class="flex justify-between"><span>${text(l.name)}</span><span class="text-slate-500">${text(l.level)}</span></div>`).join('')}</div></div>
-        </div>
+    </div>
+    <div class="h-[1px] bg-[#ece9e3] my-[18px]"></div>
+    <div class="grid sm:grid-cols-[1.55fr_0.9fr] gap-[26px]">
+      <div>
+        <div class="cv-section">${_monoLabel('RINGKASAN', c)}<p class="text-[11px] leading-[1.7] mt-[6px] text-[#2a2a2a]">${text(p.about)||'—'}</p></div>
+        ${state.noExperience?'':`<div class="cv-section">${_monoLabel('PENGALAMAN', c)}<div class="mt-[10px] space-y-[14px]">${state.experiences.map(e=>`<div class="flex gap-[10px]"><div class="w-[6px] h-[6px] rounded-full mt-[6px] shrink-0" style="background:${c}"></div><div><div class="font-semibold text-[11px] leading-tight">${text(e.position)}<span class="font-normal text-[#6b6b6b]"> · ${text(e.company)}</span></div><div class="mono text-[10px] text-[#9a9a9a]">${text(e.start)} – ${text(e.end)} · ${text(e.location)}</div><div class="text-[10.5px] leading-[1.6] mt-[4px]">${text(e.desc)}</div></div></div>`).join('')}</div></div>`}
+        <div class="cv-section">${_monoLabel('PROYEK', c)}<div class="mt-[10px] space-y-[10px]">${state.projects.map(pr=>`<div class="border border-[#ece9e3] p-[11px]"><div class="font-semibold text-[11px] leading-tight">${text(pr.name)}</div><div class="text-[10.5px] leading-[1.6] mt-[4px]">${text(pr.desc)}</div>${pr.tech?`<div class="mono text-[9.5px] mt-[5px] tracking-[0.04em]" style="color:${c}">${text(pr.tech)}</div>`:''}</div>`).join('')||'<span class="mono text-[10px] text-[#9a9a9a]">—</span>'}</div></div>
+      </div>
+      <div class="space-y-[18px]">
+        <div class="cv-section">${_monoLabel('PENDIDIKAN', c)}<div class="mt-[8px] space-y-[10px]">${state.educations.map(e=>`<div><div class="font-semibold text-[11px] leading-tight">${text(e.school)}</div><div class="mono text-[10px] text-[#6b6b6b]">${text(e.major)}</div><div class="mono text-[10px] text-[#9a9a9a]">${text(e.start)} — ${text(e.end)}</div>${e.desc?`<div class="text-[10.5px] leading-[1.5] mt-[3px]">${text(e.desc)}</div>`:''}</div>`).join('')}</div></div>
+        <div class="cv-section">${_monoLabel('KEAHLIAN', c)}<div class="mt-[8px] space-y-[6px]">${state.skills.map(s=> state.skillBars ? `<div class="flex items-center gap-[8px] mono text-[10.5px]"><span class="w-[72px] truncate">${text(s.name)}</span><div class="flex-1 h-[3px] bg-[#ece9e3] rounded-full overflow-hidden"><div class="h-full rounded-full" style="width:${s.level}%;background:${c}"></div></div></div>` : `<span class="mono text-[10px] border border-[#ece9e3] px-[7px] py-[2px] mr-[4px] mb-[4px] inline-block">${text(s.name)}</span>`).join(state.skillBars?'':'')}</div></div>
+        <div class="cv-section">${_monoLabel('SERTIFIKAT', c)}<div class="mt-[8px] space-y-[7px]">${state.certificates.map(x=>`<div><div class="font-medium text-[11px] leading-tight">${text(x.name)}</div><div class="mono text-[10px] text-[#6b6b6b]">${text(x.issuer)} · ${text(x.year)}</div></div>`).join('')}</div></div>
+        <div class="cv-section">${_monoLabel('BAHASA', c)}<div class="mt-[8px] space-y-[3px]">${state.languages.map(l=>`<div class="flex justify-between mono text-[10.5px]"><span>${text(l.name)}</span><span class="text-[#6b6b6b]">${text(l.level)}</span></div>`).join('')}</div></div>
       </div>
     </div>
   </div>`;
 }
-
 function templateSwiss(){
-  const p=state.personal;
-  return `<div class="bg-white text-slate-900">
-    <div class="grid grid-cols-[56px_1fr] gap-0">
-      <div class="flex flex-col items-center py-6 gap-3" style="background:${state.color}">
-        <div class="w-8 h-8 bg-white text-slate-900 flex items-center justify-center font-black text-xs -rotate-90 tracking-widest" style="writing-mode:vertical-lr">CVFORGE</div>
-        ${state.showPhoto && p.photo ? `<img src="${p.photo}" class="w-10 h-10 rounded object-cover border border-white/30">` : `<div class="w-10 h-10 bg-white/20 flex items-center justify-center text-white font-bold">${(p.fullName||'?')[0]}</div>`}
+  const p=state.personal; const c=state.color;
+  return `<div class="bg-white text-[#1a1a1a] grid" style="grid-template-columns:52px 1fr; min-height:297mm">
+      <div class="flex flex-col items-center py-[18px] gap-[14px]" style="background:${c}">
+        <div class="mono text-[9px] tracking-[0.18em] font-semibold text-white" style="writing-mode:vertical-rl; transform:rotate(180deg)">CVFORGE — 2026</div>
+        <div class="w-[1px] h-[24px] bg-white/30"></div>
+        ${state.showPhoto && p.photo ? `<img src="${p.photo}" class="w-[36px] h-[36px] rounded-full object-cover border border-white/40">` : `<div class="w-[36px] h-[36px] rounded-full bg-white/20 flex items-center justify-center text-white font-bold text-[13px]">${(p.fullName||'?')[0]}</div>`}
       </div>
-      <div class="p-6 sm:p-7">
-        <div class="flex justify-between items-start gap-4">
-          <div><h1 class="text-[28px] font-black leading-none tracking-tight uppercase">${text(p.fullName)||'Nama Lengkap'}</h1><p class="text-[12px] font-bold mt-1 tracking-widest" style="color:${state.color}">${text(p.jobTitle)||'Job Title'}</p></div>
-          <div class="text-right text-[10px] leading-4 text-slate-500 hidden sm:block">${p.email?`<div>${text(p.email)}</div>`:''}${p.phone?`<div>${text(p.phone)}</div>`:''}${p.location?`<div>${text(p.location)}</div>`:''}</div>
+      <div class="p-[28px] sm:p-[32px]">
+        <div class="flex justify-between gap-[16px] items-start">
+          <div><h1 class="serif text-[26px] leading-none tracking-[-0.02em] font-semibold uppercase">${text(p.fullName)||'Nama Lengkap'}</h1><div class="mono text-[10px] tracking-[0.14em] mt-[5px] font-semibold" style="color:${c}">${text(p.jobTitle)||'Job Title'}</div></div>
+          <div class="mono text-[10px] leading-[1.6] text-[#6b6b6b] text-right hidden sm:block">${p.email?`<div>${text(p.email)}</div>`:''}${p.phone?`<div>${text(p.phone)}</div>`:''}${p.location?`<div>${text(p.location)}</div>`:''}</div>
         </div>
-        <div class="grid grid-cols-3 gap-2 mt-4 text-[10px] sm:hidden text-slate-500"><span>${text(p.email)}</span><span>${text(p.phone)}</span><span>${text(p.location)}</span></div>
-        <div class="h-1 mt-4" style="background:${state.color}"></div>
-        <div class="grid sm:grid-cols-2 gap-6 mt-5">
-          <div>
-            <div class="text-[10px] font-black tracking-[0.2em] px-2 py-1 inline-block text-white" style="background:${state.color}">ABOUT</div>
-            <p class="text-[11px] leading-5 mt-2">${text(p.about)||'-'}</p>
-            <div class="text-[10px] font-black tracking-[0.2em] px-2 py-1 inline-block text-white mt-5" style="background:#0F172A">EXPERIENCE</div>
-            ${state.noExperience?'<div class="text-[11px] mt-2 text-slate-500">Student — fokus Project</div>':`<div class="mt-2 space-y-3">${state.experiences.map(e=>`<div class="border-l-2 pl-3" style="border-color:${state.color}"><div class="font-black text-[11px] uppercase">${text(e.position)}</div><div class="text-[10px] font-bold" style="color:${state.color}">${text(e.company)} • ${text(e.start)} – ${text(e.end)}</div><div class="text-[11px] mt-1">${text(e.desc)}</div></div>`).join('')}</div>`}
+        <div class="h-[2px] mt-[14px]" style="background:${c}"></div>
+        <div class="grid sm:grid-cols-2 gap-[24px] mt-[18px]">
+          <div class="space-y-[16px]">
+            <div class="cv-section"><div class="inline-flex items-center gap-[6px]"><span class="w-[3px] h-[10px]" style="background:${c}"></span><span class="mono text-[9.5px] tracking-[0.14em] font-semibold">RINGKASAN</span></div><p class="text-[11px] leading-[1.7] mt-[6px] text-[#2a2a2a]">${text(p.about)||'—'}</p></div>
+            ${state.noExperience?'':`<div class="cv-section"><div class="inline-flex items-center gap-[6px]"><span class="w-[3px] h-[10px]" style="background:${c}"></span><span class="mono text-[9.5px] tracking-[0.14em] font-semibold">PENGALAMAN</span></div><div class="mt-[8px] space-y-[12px]">${state.experiences.map(e=>`<div class="border-l-[2px] pl-[10px]" style="border-color:${c}"><div class="font-semibold text-[11px] leading-tight uppercase tracking-[0.02em]">${text(e.position)}</div><div class="mono text-[10px] font-semibold" style="color:${c}">${text(e.company)} · ${text(e.start)} – ${text(e.end)}</div><div class="text-[10.5px] leading-[1.6] mt-[3px]">${text(e.desc)}</div></div>`).join('')}</div></div>`}
+            <div class="cv-section"><div class="inline-flex items-center gap-[6px]"><span class="w-[3px] h-[10px]" style="background:${c}"></span><span class="mono text-[9.5px] tracking-[0.14em] font-semibold">PROYEK</span></div><div class="mt-[8px] space-y-[10px]">${state.projects.map(pr=>`<div class="border border-[#ece9e3] p-[10px]"><div class="font-semibold text-[11px] leading-tight">${text(pr.name)}</div><div class="text-[10.5px] leading-[1.6] mt-[3px]">${text(pr.desc)}</div>${pr.tech?`<div class="mono text-[9.5px] mt-[4px] tracking-[0.04em]" style="color:${c}">${text(pr.tech)}</div>`:''}</div>`).join('')}</div></div>
           </div>
-          <div class="space-y-5">
-            <div><div class="text-[10px] font-black tracking-[0.2em] border-b-2 pb-1" style="border-color:${state.color}">EDUCATION</div><div class="mt-2 space-y-2">${state.educations.map(e=>`<div class="bg-slate-50 p-2.5 rounded"><div class="font-black text-[11px]">${text(e.school)}</div><div class="text-[10px]">${text(e.major)} • ${text(e.start)}–${text(e.end)}</div></div>`).join('')}</div></div>
-            <div><div class="text-[10px] font-black tracking-[0.2em] border-b-2 pb-1" style="border-color:${state.color}">SKILLS</div><div class="mt-2 flex flex-wrap gap-1">${state.skills.map(s=>`<span class="text-[10px] font-bold border px-2 py-1" style="border-color:${state.color}; color:${state.color}">${text(s.name)}</span>`).join('')}</div></div>
-            <div><div class="text-[10px] font-black tracking-[0.2em] border-b-2 pb-1" style="border-color:${state.color}">PROJECTS</div><div class="mt-2 space-y-2">${state.projects.map(pr=>`<div class="text-[11px]"><span class="font-black">${text(pr.name)}</span> — ${text(pr.desc)}<div class="text-[10px] font-bold" style="color:${state.color}">${text(pr.tech)}</div></div>`).join('')}</div></div>
-            <div><div class="text-[10px] font-black tracking-[0.2em] border-b-2 pb-1" style="border-color:${state.color}">CERTS & LANG</div><div class="mt-2 text-[11px] space-y-1">${state.certificates.map(c=>`<div>▸ ${text(c.name)} (${text(c.year)})</div>`).join('')}${state.languages.map(l=>`<div>▸ ${text(l.name)} — ${text(l.level)}</div>`).join('')}</div></div>
+          <div class="space-y-[16px]">
+            <div class="cv-section"><div class="mono text-[9.5px] tracking-[0.14em] font-semibold border-b border-[#ece9e3] pb-[5px]">PENDIDIKAN</div><div class="mt-[8px] space-y-[8px]">${state.educations.map(e=>`<div class="bg-[#fcfaf7] border border-[#ece9e3] p-[9px]"><div class="font-semibold text-[11px] leading-tight">${text(e.school)}</div><div class="mono text-[10px] text-[#6b6b6b]">${text(e.major)} · ${text(e.start)}–${text(e.end)}</div></div>`).join('')}</div></div>
+            <div class="cv-section"><div class="mono text-[9.5px] tracking-[0.14em] font-semibold border-b border-[#ece9e3] pb-[5px]">KEAHLIAN</div><div class="mt-[8px] flex flex-wrap gap-[6px]">${state.skills.map(s=>`<span class="mono text-[10px] border px-[7px] py-[2px]" style="border-color:${c}; color:${c}">${text(s.name)}</span>`).join('')}</div></div>
+            <div class="cv-section"><div class="mono text-[9.5px] tracking-[0.14em] font-semibold border-b border-[#ece9e3] pb-[5px]">SERTIFIKAT & BAHASA</div><div class="mt-[8px] mono text-[10.5px] space-y-[4px]">${state.certificates.map(x=>`<div>· ${text(x.name)} — <span class="text-[#6b6b6b]">${text(x.issuer)} (${text(x.year)})</span></div>`).join('')}${state.languages.map(l=>`<div>· ${text(l.name)} — <span class="text-[#6b6b6b]">${text(l.level)}</span></div>`).join('')}</div></div>
           </div>
         </div>
       </div>
-    </div>
-  </div>`;
+    </div>`;
 }
-
 function templateProfessional(){
-  const p=state.personal;
-  const photo = state.showPhoto ? (p.photo ? `<img src="${p.photo}" class="w-20 h-20 rounded-xl object-cover border shadow-sm">` : `<div class="w-20 h-20 rounded-xl flex items-center justify-center font-bold text-white" style="background:${state.color}">${(p.fullName||'?')[0]}</div>`) : '';
-  return `<div class="bg-white text-slate-800">
-    <div class="grid" style="grid-template-columns:230px 1fr">
-      <div class="p-6" style="background:#f1f5f9; border-right:1px solid #e2e8f0">
+  const p=state.personal; const c=state.color;
+  const photo = state.showPhoto ? (p.photo ? `<img src="${p.photo}" class="w-[72px] h-[72px] rounded-[10px] object-cover border border-[#ece9e3]">` : `<div class="w-[72px] h-[72px] rounded-[10px] flex items-center justify-center font-bold text-white" style="background:${c}">${(p.fullName||'?')[0]}</div>`) : '';
+  return `<div class="bg-white text-[#1a1a1a] grid" style="grid-template-columns:228px 1fr; min-height:297mm">
+      <div class="p-[22px] border-r border-[#ece9e3]" style="background:#fcfaf7">
         <div class="flex flex-col items-center text-center">
           ${photo}
-          <h2 class="font-extrabold text-[14px] mt-3 leading-tight">${text(p.fullName)||'Nama Lengkap'}</h2>
-          <p class="text-[11px] font-semibold mt-1" style="color:${state.color}">${text(p.jobTitle)||'Job Title'}</p>
+          <h2 class="serif text-[15px] leading-tight font-semibold mt-[12px]">${text(p.fullName)||'Nama Lengkap'}</h2>
+          <div class="mono text-[10px] tracking-[0.1em] mt-[4px] uppercase" style="color:${c}">${text(p.jobTitle)||'Job Title'}</div>
         </div>
-        <div class="mt-6 space-y-2 text-[11px]">
-          ${p.email?`<div class="flex gap-2"><span>✉</span><span class="break-all">${text(p.email)}</span></div>`:''}
-          ${p.phone?`<div class="flex gap-2"><span>☎</span><span>${text(p.phone)}</span></div>`:''}
-          ${p.location?`<div class="flex gap-2"><span>📍</span><span>${text(p.location)}</span></div>`:''}
-          ${p.website?`<div class="flex gap-2"><span>🌐</span><span>${text(p.website)}</span></div>`:''}
-          ${p.linkedin?`<div class="flex gap-2"><span>in</span><span class="break-all">${text(p.linkedin)}</span></div>`:''}
-          ${p.github?`<div class="flex gap-2"><span>gh</span><span class="break-all">${text(p.github)}</span></div>`:''}
+        <div class="mono text-[10px] leading-[1.7] mt-[16px] space-y-[3px] text-[#2a2a2a] break-words text-center">
+          ${p.email?`<div>${text(p.email)}</div>`:''}
+          ${p.phone?`<div>${text(p.phone)}</div>`:''}
+          ${p.location?`<div>${text(p.location)}</div>`:''}
+          ${p.website?`<div>${text(p.website)}</div>`:''}
+          ${p.linkedin?`<div class="truncate">${text(p.linkedin)}</div>`:''}
+          ${p.github?`<div class="truncate">${text(p.github)}</div>`:''}
         </div>
-        <div class="mt-6"><h3 class="text-[10px] font-extrabold tracking-[0.16em] pb-1 border-b" style="color:${state.color};border-color:${state.color}40">SKILLS</h3><div class="mt-2 space-y-1.5">${state.skills.map(s=>`<div class="text-[11px] flex justify-between"><span>${text(s.name)}</span><span class="text-[10px] px-1.5 py-0.5 rounded text-white" style="background:${state.color}">${s.level}%</span></div>`).join('')}</div></div>
-        <div class="mt-6"><h3 class="text-[10px] font-extrabold tracking-[0.16em] pb-1 border-b" style="color:${state.color};border-color:${state.color}40">LANGUAGES</h3><div class="mt-2 text-[11px] space-y-1">${state.languages.map(l=>`<div class="flex justify-between"><span>${text(l.name)}</span><span class="text-slate-500">${text(l.level)}</span></div>`).join('')}</div></div>
-        <div class="mt-6"><h3 class="text-[10px] font-extrabold tracking-[0.16em] pb-1 border-b" style="color:${state.color};border-color:${state.color}40">CERTIFICATES</h3><div class="mt-2 text-[11px] space-y-2">${state.certificates.map(c=>`<div><div class="font-semibold">${text(c.name)}</div><div class="text-[10px] text-slate-500">${text(c.issuer)} • ${text(c.year)}</div></div>`).join('')}</div></div>
+        <div class="h-[1px] bg-[#ece9e3] my-[14px]"></div>
+        <div class="cv-section">${_monoLabel('KEAHLIAN', c)}<div class="mt-[8px] space-y-[5px]">${state.skills.map(s=>`<div class="flex justify-between items-center mono text-[10.5px]"><span>${text(s.name)}</span><span class="mono text-[9px] px-[5px] py-[1px] rounded text-white" style="background:${c}">${s.level}%</span></div>`).join('')}</div></div>
+        <div class="cv-section mt-[16px]">${_monoLabel('BAHASA', c)}<div class="mt-[6px] space-y-[3px]">${state.languages.map(l=>`<div class="flex justify-between mono text-[10.5px]"><span>${text(l.name)}</span><span class="text-[#6b6b6b]">${text(l.level)}</span></div>`).join('')}</div></div>
+        <div class="cv-section mt-[16px]">${_monoLabel('SERTIFIKAT', c)}<div class="mt-[6px] space-y-[7px]">${state.certificates.map(x=>`<div><div class="font-medium text-[11px] leading-tight">${text(x.name)}</div><div class="mono text-[10px] text-[#6b6b6b]">${text(x.issuer)} · ${text(x.year)}</div></div>`).join('')}</div></div>
       </div>
-      <div class="p-6 sm:p-7">
-        <div>
-          <h2 class="text-[11px] font-extrabold tracking-[0.16em] flex items-center gap-2" style="color:${state.color}"><span class="w-8 h-0.5" style="background:${state.color}"></span> PROFIL</h2>
-          <p class="text-[11.5px] leading-6 mt-2 text-slate-600">${text(p.about)||'-'}</p>
-        </div>
-        <div class="mt-6"><h2 class="text-[11px] font-extrabold tracking-[0.16em] flex items-center gap-2" style="color:${state.color}"><span class="w-8 h-0.5" style="background:${state.color}"></span> EDUCATION</h2><div class="mt-3 space-y-3">${state.educations.map(e=>`<div class="flex gap-3"><div class="text-[10px] font-bold px-2 py-1 rounded h-fit text-white" style="background:${state.color}">${text(e.start)}–${text(e.end)}</div><div><div class="font-bold text-[12px]">${text(e.school)}</div><div class="text-[11px] text-slate-500">${text(e.major)}</div><div class="text-[11px] mt-1">${text(e.desc)}</div></div></div>`).join('')}</div></div>
-        ${state.noExperience?'':`<div class="mt-6"><h2 class="text-[11px] font-extrabold tracking-[0.16em] flex items-center gap-2" style="color:${state.color}"><span class="w-8 h-0.5" style="background:${state.color}"></span> EXPERIENCE</h2><div class="mt-3 space-y-3">${state.experiences.map(e=>`<div><div class="font-bold text-[12px]">${text(e.position)} — <span class="font-normal" style="color:${state.color}">${text(e.company)}</span></div><div class="text-[10px] text-slate-500">${text(e.location)} • ${text(e.start)} – ${text(e.end)}</div><div class="text-[11px] mt-1">${text(e.desc)}</div></div>`).join('')}</div></div>`}
-        <div class="mt-6"><h2 class="text-[11px] font-extrabold tracking-[0.16em] flex items-center gap-2" style="color:${state.color}"><span class="w-8 h-0.5" style="background:${state.color}"></span> PROJECTS</h2><div class="mt-3 grid gap-3">${state.projects.map(pr=>`<div class="border rounded-xl p-3 flex gap-3"><div class="w-1 rounded-full shrink-0" style="background:${state.color}"></div><div><div class="font-bold text-[12px]">${text(pr.name)}</div><div class="text-[11px] text-slate-600">${text(pr.desc)}</div><div class="text-[10px] mt-1 font-medium" style="color:${state.color}">${text(pr.tech)}</div></div></div>`).join('')}</div></div>
+      <div class="p-[26px] sm:p-[28px]">
+        <div class="cv-section">${_sectionHead('RINGKASAN', c)}<p class="text-[11px] leading-[1.7] text-[#2a2a2a]">${text(p.about)||'—'}</p></div>
+        <div class="cv-section">${_sectionHead('PENDIDIKAN', c)}<div class="mt-[8px] space-y-[12px]">${state.educations.map(e=>`<div class="flex gap-[10px]"><div class="mono text-[9px] px-[6px] py-[2px] h-fit rounded text-white font-semibold mt-[1px]" style="background:${c}">${text(e.start)}–${text(e.end)}</div><div><div class="font-semibold text-[11px] leading-tight">${text(e.school)}</div><div class="mono text-[10px] text-[#6b6b6b]">${text(e.major)}</div>${e.desc?`<div class="text-[10.5px] leading-[1.6] mt-[3px]">${text(e.desc)}</div>`:''}</div></div>`).join('')}</div></div>
+        ${state.noExperience?'':`<div class="cv-section">${_sectionHead('PENGALAMAN', c)}<div class="mt-[8px] space-y-[12px]">${state.experiences.map(e=>`<div><div class="font-semibold text-[11px] leading-tight">${text(e.position)} <span class="font-normal" style="color:${c}">— ${text(e.company)}</span></div><div class="mono text-[10px] text-[#9a9a9a]">${text(e.location)} · ${text(e.start)} – ${text(e.end)}</div><div class="text-[10.5px] leading-[1.6] mt-[4px]">${text(e.desc)}</div></div>`).join('')}</div></div>`}
+        <div class="cv-section">${_sectionHead('PROYEK', c)}<div class="mt-[8px] space-y-[10px]">${state.projects.map(pr=>`<div class="border-l-[2px] pl-[10px]" style="border-color:${c}"><div class="font-semibold text-[11px] leading-tight">${text(pr.name)}</div><div class="text-[10.5px] leading-[1.6] mt-[3px]">${text(pr.desc)}</div>${pr.tech?`<div class="mono text-[9.5px] mt-[4px]" style="color:${c}">${text(pr.tech)}</div>`:''}</div>`).join('')}</div></div>
       </div>
-    </div>
-  </div>`;
+    </div>`;
 }
-
 function templateCompact(){
-  const p=state.personal;
-  return `<div class="p-6 sm:p-7 bg-white text-slate-800 text-[11px] leading-5">
-    <div class="flex justify-between gap-4 border-b-2 pb-4" style="border-color:${state.color}">
-      <div>
-        <h1 class="text-[20px] font-black leading-none">${text(p.fullName)||'Nama Lengkap'} <span class="font-normal text-[11px] ml-2" style="color:${state.color}">${text(p.jobTitle)||'Job Title'}</span></h1>
-        <div class="flex flex-wrap gap-x-3 gap-y-1 mt-2 text-[10px] text-slate-500">${p.email?`<span>${text(p.email)}</span>`:''}${p.phone?`<span>• ${text(p.phone)}</span>`:''}${p.location?`<span>• ${text(p.location)}</span>`:''}${p.website?`<span>• ${text(p.website)}</span>`:''}${p.linkedin?`<span>• ${text(p.linkedin)}</span>`:''}</div>
+  const p=state.personal; const c=state.color;
+  return `<div class="bg-white text-[#1a1a1a] p-[26px] sm:p-[28px]">
+    <div class="flex justify-between gap-[16px] items-start border-b-[2px] pb-[14px]" style="border-color:${c}">
+      <div class="min-w-0">
+        <h1 class="serif text-[20px] leading-none tracking-[-0.01em] font-semibold">${text(p.fullName)||'Nama Lengkap'} <span class="mono text-[10px] tracking-[0.08em] font-normal ml-[8px] align-middle" style="color:${c}">${text(p.jobTitle)||'Job Title'}</span></h1>
+        <div class="mono text-[10px] leading-[1.6] mt-[6px] text-[#6b6b6b] flex flex-wrap gap-x-[8px]">${p.email?`<span>${text(p.email)}</span>`:''}${p.phone?`<span>· ${text(p.phone)}</span>`:''}${p.location?`<span>· ${text(p.location)}</span>`:''}${p.website?`<span>· ${text(p.website)}</span>`:''}${p.linkedin?`<span>· ${text(p.linkedin)}</span>`:''}</div>
       </div>
-      ${state.showPhoto && p.photo ? `<img src="${p.photo}" class="w-14 h-14 rounded object-cover border shrink-0">` : ''}
+      ${state.showPhoto && p.photo ? `<img src="${p.photo}" class="w-[52px] h-[52px] rounded-[6px] object-cover border border-[#ece9e3] shrink-0">` : ''}
     </div>
-    <div class="grid sm:grid-cols-2 gap-4 mt-4">
-      <div class="sm:col-span-2"><span class="font-black text-[10px] tracking-[0.16em] px-2 py-1 text-white" style="background:${state.color}">ABOUT</span><span class="ml-2">${text(p.about)||'-'}</span></div>
-      <div>
-        <h2 class="font-black text-[10px] tracking-[0.16em] border-b pb-1" style="color:${state.color};border-color:${state.color}">EDUCATION</h2>
-        <div class="mt-2 space-y-2">${state.educations.map(e=>`<div><span class="font-bold">${text(e.school)}</span> — ${text(e.major)} <span class="text-slate-500">(${text(e.start)}–${text(e.end)})</span><div class="text-slate-600">${text(e.desc)}</div></div>`).join('')}</div>
-        <h2 class="font-black text-[10px] tracking-[0.16em] border-b pb-1 mt-4" style="color:${state.color};border-color:${state.color}">SKILLS • LANGUAGES</h2>
-        <div class="mt-2">${state.skills.map(s=>`<span class="inline-block border px-1.5 py-0.5 rounded text-[10px] mr-1 mb-1">${text(s.name)}</span>`).join('')}<div class="mt-1 text-slate-500">${state.languages.map(l=>`${text(l.name)} (${text(l.level)})`).join(' • ')}</div></div>
+    <div class="mono text-[10.5px] leading-[1.6] mt-[12px] bg-[#fcfaf7] border border-[#ece9e3] p-[10px]"><span class="mono text-[9px] tracking-[0.1em] font-semibold" style="color:${c}">RINGKASAN — </span>${text(p.about)||'—'}</div>
+    <div class="grid sm:grid-cols-2 gap-[20px] mt-[14px]">
+      <div class="space-y-[14px]">
+        <div class="cv-section"><div class="mono text-[9.5px] tracking-[0.1em] font-semibold border-b border-[#ece9e3] pb-[4px]" style="color:${c}">PENDIDIKAN</div><div class="mt-[8px] space-y-[10px]">${state.educations.map(e=>`<div><div class="font-semibold text-[11px] leading-tight">${text(e.school)}<span class="font-normal text-[#6b6b6b]"> — ${text(e.major)}</span> <span class="mono text-[10px] text-[#9a9a9a]">(${text(e.start)}–${text(e.end)})</span></div>${e.desc?`<div class="text-[10.5px] leading-[1.5] mt-[2px] text-[#2a2a2a]">${text(e.desc)}</div>`:''}</div>`).join('')}</div></div>
+        <div class="cv-section"><div class="mono text-[9.5px] tracking-[0.1em] font-semibold border-b border-[#ece9e3] pb-[4px]" style="color:${c}">KEAHLIAN · BAHASA</div><div class="mt-[8px] flex flex-wrap gap-[5px]">${state.skills.map(s=>`<span class="mono text-[10px] border border-[#ece9e3] px-[6px] py-[1px]">${text(s.name)}</span>`).join('')}</div><div class="mono text-[10px] mt-[6px] text-[#6b6b6b]">${state.languages.map(l=>`${text(l.name)} (${text(l.level)})`).join(' · ')}</div></div>
+        <div class="cv-section"><div class="mono text-[9.5px] tracking-[0.1em] font-semibold border-b border-[#ece9e3] pb-[4px]" style="color:${c}">SERTIFIKAT</div><div class="mt-[8px] space-y-[4px] mono text-[10.5px]">${state.certificates.map(x=>`<div>· ${text(x.name)} — <span class="text-[#6b6b6b]">${text(x.issuer)} (${text(x.year)})</span></div>`).join('')}</div></div>
       </div>
-      <div>
-        ${state.noExperience?'':`<h2 class="font-black text-[10px] tracking-[0.16em] border-b pb-1" style="color:${state.color};border-color:${state.color}">EXPERIENCE</h2><div class="mt-2 space-y-2">${state.experiences.map(e=>`<div><span class="font-bold">${text(e.position)}</span> @ ${text(e.company)} <span class="text-slate-500">• ${text(e.start)}–${text(e.end)}</span><div>${text(e.desc)}</div></div>`).join('')}</div>`}
-        <h2 class="font-black text-[10px] tracking-[0.16em] border-b pb-1 ${state.noExperience?'':'mt-4'}" style="color:${state.color};border-color:${state.color}">PROJECTS</h2>
-        <div class="mt-2 space-y-2">${state.projects.map(pr=>`<div><span class="font-bold">${text(pr.name)}</span> — ${text(pr.desc)} <span class="font-medium" style="color:${state.color}">[${text(pr.tech)}]</span></div>`).join('')}</div>
-        <h2 class="font-black text-[10px] tracking-[0.16em] border-b pb-1 mt-4" style="color:${state.color};border-color:${state.color}">CERTIFICATES</h2>
-        <div class="mt-2 space-y-1">${state.certificates.map(c=>`<div>• ${text(c.name)} — ${text(c.issuer)} (${text(c.year)})</div>`).join('')}</div>
+      <div class="space-y-[14px]">
+        ${state.noExperience?'':`<div class="cv-section"><div class="mono text-[9.5px] tracking-[0.1em] font-semibold border-b border-[#ece9e3] pb-[4px]" style="color:${c}">PENGALAMAN</div><div class="mt-[8px] space-y-[10px]">${state.experiences.map(e=>`<div><div class="font-semibold text-[11px] leading-tight">${text(e.position)}<span class="font-normal text-[#6b6b6b]"> @ ${text(e.company)}</span> <span class="mono text-[10px] text-[#9a9a9a]">· ${text(e.start)}–${text(e.end)}</span></div><div class="text-[10.5px] leading-[1.6] mt-[2px]">${text(e.desc)}</div></div>`).join('')}</div></div>`}
+        <div class="cv-section"><div class="mono text-[9.5px] tracking-[0.1em] font-semibold border-b border-[#ece9e3] pb-[4px]" style="color:${c}">PROYEK</div><div class="mt-[8px] space-y-[8px]">${state.projects.map(pr=>`<div class="text-[10.5px] leading-[1.5]"><span class="font-semibold">${text(pr.name)}</span> — ${text(pr.desc)} <span class="mono text-[9.5px]" style="color:${c}">[${text(pr.tech)}]</span></div>`).join('')}</div></div>
       </div>
     </div>
-    <div class="mt-4 text-center text-[9px] tracking-widest text-slate-400 border-t pt-2">CVForge • Compact — 1 page optimized</div>
+    <div class="mono text-[8.5px] tracking-[0.08em] text-[#9a9a9a] text-center border-t border-[#ece9e3] mt-[16px] pt-[8px]">CVForge · Compact — dirancang untuk 1 halaman A4</div>
   </div>`;
 }
-
 function templateElegant(){
-  const p=state.personal;
-  return `<div class="bg-white text-slate-800">
-    <div class="text-center pt-8 pb-6 px-8" style="border-bottom:1px solid ${state.color}40">
-      <div class="text-[10px] tracking-[0.4em] font-semibold" style="color:${state.color}">CURRICULUM VITAE</div>
-      <h1 class="text-[30px] font-serif font-light tracking-wide mt-2" style="font-family:'Playfair Display',serif">${text(p.fullName)||'Nama Lengkap'}</h1>
-      <div class="w-12 h-0.5 mx-auto mt-3" style="background:${state.color}"></div>
-      <p class="text-[11px] tracking-[0.2em] uppercase mt-3 text-slate-500">${text(p.jobTitle)||'Job Title'}</p>
-      <div class="flex justify-center gap-3 mt-3 text-[10px] text-slate-500 flex-wrap">${p.email?`<span>${text(p.email)}</span>`:''}${p.phone?`<span>· ${text(p.phone)}</span>`:''}${p.location?`<span>· ${text(p.location)}</span>`:''}${p.website?`<span>· ${text(p.website)}</span>`:''}</div>
-      ${state.showPhoto && p.photo ? `<img src="${p.photo}" class="w-20 h-20 rounded-full object-cover mx-auto mt-4 border-2" style="border-color:${state.color}40">` : ''}
+  const p=state.personal; const c=state.color;
+  return `<div class="bg-white text-[#1a1a1a] p-[30px] sm:p-[36px]">
+    <div class="text-center">
+      <div class="mono text-[9px] tracking-[0.28em] font-semibold" style="color:${c}">CURRICULUM VITAE</div>
+      <h1 class="serif text-[30px] leading-none tracking-[-0.01em] mt-[8px] font-light">${text(p.fullName)||'Nama Lengkap'}</h1>
+      <div class="w-[28px] h-[1px] mx-auto mt-[10px]" style="background:${c}"></div>
+      <div class="mono text-[10px] tracking-[0.16em] mt-[8px] uppercase text-[#6b6b6b]">${text(p.jobTitle)||'Job Title'}</div>
+      <div class="mono text-[10px] leading-[1.6] mt-[8px] text-[#6b6b6b] flex flex-wrap justify-center gap-x-[10px]">${p.email?`<span>${text(p.email)}</span>`:''}${p.phone?`<span>· ${text(p.phone)}</span>`:''}${p.location?`<span>· ${text(p.location)}</span>`:''}${p.website?`<span>· ${text(p.website)}</span>`:''}</div>
+      ${state.showPhoto && p.photo ? `<img src="${p.photo}" class="w-[72px] h-[72px] rounded-full object-cover mx-auto mt-[14px] border" style="border-color:${c}30">` : ''}
+      <div class="h-[1px] bg-[#ece9e3] mt-[18px]"></div>
     </div>
-    <div class="px-8 py-6">
-      <div class="text-center max-w-[520px] mx-auto"><p class="text-[11.5px] leading-6 italic text-slate-600">“${text(p.about)||'-'}”</p></div>
-      <div class="grid sm:grid-cols-2 gap-8 mt-8">
-        <div>
-          ${state.noExperience?'':`<div><h2 class="text-[10px] tracking-[0.24em] font-bold text-center pb-2 border-b" style="color:${state.color};border-color:${state.color}30">EXPERIENCE</h2><div class="mt-3 space-y-4 text-center">${state.experiences.map(e=>`<div><div class="font-serif font-semibold text-[12px]">${text(e.position)}</div><div class="text-[10px] tracking-widest" style="color:${state.color}">${text(e.company)} — ${text(e.start)} to ${text(e.end)}</div><div class="text-[11px] mt-1">${text(e.desc)}</div></div>`).join('')}</div></div>`}
-          <div class="${state.noExperience?'':'mt-6'}"><h2 class="text-[10px] tracking-[0.24em] font-bold text-center pb-2 border-b" style="color:${state.color};border-color:${state.color}30">EDUCATION</h2><div class="mt-3 space-y-3 text-center">${state.educations.map(e=>`<div><div class="font-semibold text-[11px]">${text(e.school)}</div><div class="text-[11px] italic text-slate-500">${text(e.major)}</div><div class="text-[10px] tracking-widest" style="color:${state.color}">${text(e.start)} — ${text(e.end)}</div></div>`).join('')}</div></div>
-        </div>
-        <div>
-          <div><h2 class="text-[10px] tracking-[0.24em] font-bold text-center pb-2 border-b" style="color:${state.color};border-color:${state.color}30">EXPERTISE</h2><div class="mt-3 flex flex-wrap justify-center gap-1.5">${state.skills.map(s=>`<span class="w-px h-3 self-center" style="background:${state.color}40"></span><span class="text-[11px] px-1">${text(s.name)}</span>`).join('').replace(/^.*?<span class="w-px/,'<span class="text-[11px] px-1">'+state.skills[0]?.name+'</span><span class="w-px')}</div><div class="flex flex-wrap justify-center gap-1.5 mt-2">${state.skills.map(s=>`<span class="text-[11px]">${text(s.name)}</span>`).join(' • ')}</div></div>
-          <div class="mt-6"><h2 class="text-[10px] tracking-[0.24em] font-bold text-center pb-2 border-b" style="color:${state.color};border-color:${state.color}30">PROJECTS</h2><div class="mt-3 space-y-3 text-center">${state.projects.map(pr=>`<div><div class="font-serif font-semibold text-[12px]">${text(pr.name)}</div><div class="text-[10px] tracking-wide" style="color:${state.color}">${text(pr.tech)}</div><div class="text-[11px] mt-1">${text(pr.desc)}</div></div>`).join('')}</div></div>
-          <div class="mt-6"><h2 class="text-[10px] tracking-[0.24em] font-bold text-center pb-2 border-b" style="color:${state.color};border-color:${state.color}30">CERTIFICATES & LANGUAGES</h2><div class="mt-3 text-[11px] text-center space-y-1">${state.certificates.map(c=>`<div>${text(c.name)} · ${text(c.issuer)} (${text(c.year)})</div>`).join('')}<div class="pt-2 flex flex-wrap justify-center gap-2 text-[10px] tracking-wide" style="color:${state.color}">${state.languages.map(l=>`<span>${text(l.name)} — ${text(l.level)}</span>`).join(' · ')}</div></div></div>
-        </div>
+    <div class="text-center max-w-[520px] mx-auto mt-[14px]"><p class="serif text-[12px] leading-[1.7] italic text-[#2a2a2a]">“${text(p.about)||'—'}”</p></div>
+    <div class="grid sm:grid-cols-2 gap-[28px] mt-[20px]">
+      <div class="space-y-[16px]">
+        ${state.noExperience?'':`<div class="cv-section"><div class="mono text-[9.5px] tracking-[0.16em] font-semibold text-center pb-[6px] border-b" style="color:${c}; border-color:${c}20">PENGALAMAN</div><div class="mt-[10px] space-y-[12px] text-center">${state.experiences.map(e=>`<div><div class="serif text-[11.5px] font-semibold leading-tight">${text(e.position)}</div><div class="mono text-[9.5px] tracking-[0.08em] mt-[2px]" style="color:${c}">${text(e.company)} · ${text(e.start)} – ${text(e.end)}</div><div class="text-[10.5px] leading-[1.6] mt-[4px]">${text(e.desc)}</div></div>`).join('')}</div></div>`}
+        <div class="cv-section"><div class="mono text-[9.5px] tracking-[0.16em] font-semibold text-center pb-[6px] border-b" style="color:${c}; border-color:${c}20">PENDIDIKAN</div><div class="mt-[10px] space-y-[10px] text-center">${state.educations.map(e=>`<div><div class="font-semibold text-[11px] leading-tight">${text(e.school)}</div><div class="serif text-[11px] italic text-[#6b6b6b]">${text(e.major)}</div><div class="mono text-[9.5px] tracking-[0.08em]" style="color:${c}">${text(e.start)} — ${text(e.end)}</div></div>`).join('')}</div></div>
+      </div>
+      <div class="space-y-[16px]">
+        <div class="cv-section"><div class="mono text-[9.5px] tracking-[0.16em] font-semibold text-center pb-[6px] border-b" style="color:${c}; border-color:${c}20">KEAHLIAN</div><div class="mt-[8px] flex flex-wrap justify-center gap-[6px]">${state.skills.map(s=>`<span class="mono text-[10px] border border-[#ece9e3] px-[7px] py-[2px]">${text(s.name)}</span>`).join('')}</div></div>
+        <div class="cv-section"><div class="mono text-[9.5px] tracking-[0.16em] font-semibold text-center pb-[6px] border-b" style="color:${c}; border-color:${c}20">PROYEK</div><div class="mt-[10px] space-y-[10px] text-center">${state.projects.map(pr=>`<div><div class="serif text-[11.5px] font-semibold leading-tight">${text(pr.name)}</div><div class="mono text-[9.5px] tracking-[0.04em]" style="color:${c}">${text(pr.tech)}</div><div class="text-[10.5px] leading-[1.6] mt-[3px]">${text(pr.desc)}</div></div>`).join('')}</div></div>
+        <div class="cv-section"><div class="mono text-[9.5px] tracking-[0.16em] font-semibold text-center pb-[6px] border-b" style="color:${c}; border-color:${c}20">SERTIFIKAT & BAHASA</div><div class="mt-[8px] mono text-[10.5px] text-center space-y-[3px]">${state.certificates.map(x=>`<div>${text(x.name)} · <span class="text-[#6b6b6b]">${text(x.issuer)} (${text(x.year)})</span></div>`).join('')}<div class="mono text-[9.5px] tracking-[0.04em] mt-[6px]" style="color:${c}">${state.languages.map(l=>`${text(l.name)} — ${text(l.level)}`).join(' · ')}</div></div></div>
+      </div>
+    </div>
+  </div>`;
+}
+function templateTech(){
+  const p=state.personal; const c=state.color;
+  return `<div class="bg-[#0B1220] text-[#d6dde8] p-[0]">
+    <div class="px-[24px] sm:px-[28px] py-[18px] flex gap-[16px] items-center border-b border-white/10">
+      ${state.showPhoto ? (p.photo ? `<img src="${p.photo}" class="w-[52px] h-[52px] rounded-[8px] object-cover border border-white/15">` : `<div class="w-[52px] h-[52px] rounded-[8px] flex items-center justify-center mono font-bold text-[13px] border border-white/15" style="background:${c}18;color:${c}">&lt;/&gt;</div>`) : ''}
+      <div class="flex-1 min-w-0">
+        <div class="mono text-[10px] tracking-[0.08em] text-white/50">~/cv/${text(p.fullName).toLowerCase().replace(/\s+/g,'-') || 'rayhand'} — ${text(p.jobTitle).toLowerCase() || 'student'}</div>
+        <h1 class="mono text-[16px] leading-none font-bold mt-[4px] tracking-[-0.01em] text-white"><span style="color:${c}">❯</span> ${text(p.fullName)||'Nama Lengkap'}<span class="opacity-40">_</span></h1>
+        <div class="mono text-[10px] mt-[4px] text-white/40">${p.email?text(p.email):''} ${p.github?`· ${text(p.github)}`:''}</div>
+      </div>
+      <div class="hidden sm:block mono text-[10px] leading-[1.6] text-white/40 text-right">${p.location?`<div>${text(p.location)}</div>`:''}${p.phone?`<div>${text(p.phone)}</div>`:''}</div>
+    </div>
+    <div class="grid sm:grid-cols-[190px_1fr] gap-0">
+      <div class="p-[18px] border-r border-white/10 bg-white/[0.03]">
+        <div class="mono text-[9.5px] tracking-[0.1em] font-semibold" style="color:${c}">$ cat skills.json</div>
+        <div class="mt-[8px] mono text-[10.5px] leading-[1.7]">${state.skills.map(s=>`<div><span class="text-white/35">"${text(s.name)}"</span><span class="text-white/20">:</span> <span style="color:${c}">${s.level}</span></div>`).join('')}</div>
+        <div class="mono text-[9.5px] tracking-[0.1em] font-semibold mt-[16px]" style="color:${c}">$ cat contact</div>
+        <div class="mt-[6px] mono text-[10px] leading-[1.6] break-all text-white/70">${p.website?`<div>${text(p.website)}</div>`:''}${p.linkedin?`<div>${text(p.linkedin)}</div>`:''}</div>
+        <div class="mono text-[9.5px] tracking-[0.1em] font-semibold mt-[16px]" style="color:${c}">$ cat lang</div>
+        <div class="mt-[6px] mono text-[10.5px] leading-[1.6]">${state.languages.map(l=>`<div>${text(l.name)}<span class="text-white/30"> — ${text(l.level)}</span></div>`).join('')}</div>
+        <div class="mono text-[9.5px] tracking-[0.1em] font-semibold mt-[16px]" style="color:${c}">$ cat edu</div>
+        <div class="mt-[6px] space-y-[8px] mono text-[10.5px] leading-[1.5]">${state.educations.map(e=>`<div><div class="font-semibold text-white">${text(e.school)}</div><div class="text-white/40">${text(e.major)} · ${text(e.start)}–${text(e.end)}</div></div>`).join('')}</div>
+      </div>
+      <div class="p-[20px] sm:p-[24px]">
+        <div class="mono text-[10px] tracking-[0.08em] font-semibold" style="color:${c}">/** RINGKASAN */</div><p class="text-[11px] leading-[1.7] mt-[6px] text-[#d6dde8] border-l-[2px] pl-[10px]" style="border-color:${c}40">${text(p.about)||'—'}</p>
+        ${state.noExperience?'':`<div class="mt-[18px]"><div class="mono text-[9.5px] tracking-[0.1em] font-semibold flex items-center gap-[8px]" style="color:${c}"><span>── PENGALAMAN</span><span class="flex-1 h-[1px] bg-white/10"></span></div><div class="mt-[10px] space-y-[10px]">${state.experiences.map(e=>`<div class="border border-white/10 rounded-[6px] p-[10px] bg-white/[0.04]"><div class="mono text-[11px] font-semibold text-white">${text(e.position)} <span class="font-normal" style="color:${c}">@ ${text(e.company)}</span></div><div class="mono text-[10px] text-white/40">${text(e.start)} → ${text(e.end)} · ${text(e.location)}</div><div class="text-[10.5px] leading-[1.6] mt-[4px] text-white/80">${text(e.desc)}</div></div>`).join('')}</div></div>`}
+        <div class="mt-[18px]"><div class="mono text-[9.5px] tracking-[0.1em] font-semibold flex items-center gap-[8px]" style="color:${c}"><span>── PROYEK</span><span class="flex-1 h-[1px] bg-white/10"></span></div><div class="mt-[10px] space-y-[10px]">${state.projects.map(pr=>`<div class="border border-white/10 rounded-[6px] p-[10px] bg-white/[0.04]"><div class="mono text-[11px] font-semibold" style="color:${c}">${text(pr.name)}</div><div class="text-[10.5px] leading-[1.6] mt-[3px] text-white/80">${text(pr.desc)}</div><div class="mono text-[9.5px] mt-[4px] text-white/40">stack: ${text(pr.tech)}</div></div>`).join('')}</div></div>
+        <div class="mt-[18px]"><div class="mono text-[9.5px] tracking-[0.1em] font-semibold flex items-center gap-[8px]" style="color:${c}"><span>── SERTIFIKAT</span><span class="flex-1 h-[1px] bg-white/10"></span></div><div class="mt-[8px] mono text-[10.5px] space-y-[3px]">${state.certificates.map(x=>`<div><span style="color:${c}">▸</span> ${text(x.name)} <span class="text-white/40">— ${text(x.issuer)} (${text(x.year)})</span></div>`).join('')}</div></div>
       </div>
     </div>
   </div>`;
 }
 
-function templateTech(){
-  const p=state.personal;
-  return `<div class="bg-[#0B1220] text-slate-200">
-    <div class="p-6 sm:p-7 flex gap-5 items-center border-b border-white/10">
-      ${state.showPhoto ? (p.photo ? `<img src="${p.photo}" class="w-16 h-16 rounded-lg object-cover border border-white/20">` : `<div class="w-16 h-16 rounded-lg flex items-center justify-center font-mono font-bold text-lg border border-white/20" style="background:${state.color}20;color:${state.color}">&lt;/&gt;</div>`) : ''}
-      <div class="flex-1">
-        <div class="font-mono text-[10px] tracking-widest" style="color:${state.color}">~/cv • ${text(p.fullName).toLowerCase().replace(/\s+/g,'-') || 'rayhand'}</div>
-        <h1 class="text-[22px] font-bold font-mono leading-none mt-1"><span style="color:${state.color}">&gt;</span> ${text(p.fullName)||'Nama Lengkap'}<span class="animate-pulse">_</span></h1>
-        <p class="font-mono text-[11px] mt-1 text-slate-400">// ${text(p.jobTitle)||'Software Engineering Student'}</p>
-      </div>
-      <div class="hidden sm:block font-mono text-[10px] text-slate-400 text-right leading-4">${p.email?`<div>${text(p.email)}</div>`:''}${p.github?`<div>${text(p.github)}</div>`:''}${p.location?`<div>${text(p.location)}</div>`:''}</div>
-    </div>
-    <div class="grid sm:grid-cols-[200px_1fr] gap-0">
-      <div class="p-5 border-r border-white/10 bg-white/[0.03]">
-        <div class="font-mono text-[10px] tracking-widest" style="color:${state.color}">$ cat skills.json</div>
-        <div class="mt-2 font-mono text-[11px] leading-5 text-slate-300">${state.skills.map(s=>`<div><span class="text-slate-500">"${text(s.name)}"</span>: <span style="color:${state.color}">${s.level}%</span></div>`).join('')}</div>
-        <div class="font-mono text-[10px] tracking-widest mt-5" style="color:${state.color}">$ cat contact.txt</div>
-        <div class="mt-2 font-mono text-[10px] leading-5 break-all">${p.phone?`<div>${text(p.phone)}</div>`:''}${p.website?`<div>${text(p.website)}</div>`:''}${p.linkedin?`<div>${text(p.linkedin)}</div>`:''}</div>
-        <div class="font-mono text-[10px] tracking-widest mt-5" style="color:${state.color}">$ cat languages</div>
-        <div class="mt-2 font-mono text-[11px]">${state.languages.map(l=>`<div>${text(l.name)}: <span class="text-slate-500">${text(l.level)}</span></div>`).join('')}</div>
-        <div class="font-mono text-[10px] tracking-widest mt-5" style="color:${state.color}">$ cat education</div>
-        <div class="mt-2 space-y-2 font-mono text-[11px]">${state.educations.map(e=>`<div><div class="font-bold">${text(e.school)}</div><div class="text-slate-500">${text(e.major)} • ${text(e.start)}-${text(e.end)}</div></div>`).join('')}</div>
-      </div>
-      <div class="p-5 sm:p-6">
-        <div class="font-mono text-[11px]"><span style="color:${state.color}">/**</span> <span class="text-slate-400">About me</span> <span style="color:${state.color}">*/</span><p class="mt-2 text-[11.5px] leading-6 text-slate-300 border-l-2 pl-3" style="border-color:${state.color}40">${text(p.about)||'-'}</p></div>
-        ${state.noExperience?'':`<div class="mt-6"><div class="font-mono text-[10px] tracking-widest flex items-center gap-2" style="color:${state.color}">── EXPERIENCE <span class="flex-1 h-px bg-white/10"></span></div><div class="mt-3 space-y-3">${state.experiences.map(e=>`<div class="border border-white/10 rounded-lg p-3 bg-white/[0.04]"><div class="font-mono font-bold text-[11px]">${text(e.position)} <span class="font-normal" style="color:${state.color}">@ ${text(e.company)}</span></div><div class="font-mono text-[10px] text-slate-500">${text(e.start)} → ${text(e.end)} • ${text(e.location)}</div><div class="text-[11px] mt-1 text-slate-300">${text(e.desc)}</div></div>`).join('')}</div></div>`}
-        <div class="mt-6"><div class="font-mono text-[10px] tracking-widest flex items-center gap-2" style="color:${state.color}">── PROJECTS <span class="flex-1 h-px bg-white/10"></span></div><div class="mt-3 grid gap-3">${state.projects.map(pr=>`<div class="border border-white/10 rounded-lg p-3 bg-white/[0.04]"><div class="font-mono font-bold text-[12px]" style="color:${state.color}">${text(pr.name)}</div><div class="text-[11px] mt-1 text-slate-300">${text(pr.desc)}</div><div class="font-mono text-[10px] mt-1 text-slate-500">stack: ${text(pr.tech)}</div></div>`).join('')}</div></div>
-        <div class="mt-6"><div class="font-mono text-[10px] tracking-widest flex items-center gap-2" style="color:${state.color}">── CERTIFICATES <span class="flex-1 h-px bg-white/10"></span></div><div class="mt-2 font-mono text-[11px] space-y-1">${state.certificates.map(c=>`<div><span style="color:${state.color}">▸</span> ${text(c.name)} — <span class="text-slate-500">${text(c.issuer)} (${text(c.year)})</span></div>`).join('')}</div></div>
-      </div>
-    </div>
-  </div>`;
-}
+
 
 function updateTemplateUI(){
   document.querySelectorAll('.template-btn').forEach(b=>{
