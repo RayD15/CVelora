@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kontak — CVForge</title>
+<title>Kontak — CVelora</title>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="assets/css/app.css">
@@ -12,7 +12,7 @@
 <body class="bg-paper text-ink">
 <nav class="sticky top-0 z-50 bg-paper/80 backdrop-blur border-b border-line">
   <div class="max-w-[760px] mx-auto px-5 h-[56px] flex items-center justify-between">
-    <a href="index.html" class="serif text-[18px] tracking-[-0.02em]">CVForge</a>
+    <a href="index.html" class="serif text-[18px] tracking-[-0.02em]">CVelora</a>
     <a href="builder.html" class="bg-ink text-white mono text-[11px] px-4 py-2 rounded-[8px]">BUAT CV</a>
   </div>
 </nav>
@@ -22,9 +22,9 @@
   <p class="mono text-[12px] leading-5 text-stone mt-3">Balas paling lambat 1×24 jam. Untuk bug/template request, tulis sejelas mungkin.</p>
 
   <div class="mt-8 grid sm:grid-cols-2 gap-4">
-    <a href="mailto:halo@cvforge.id?subject=Halo%20CVForge" class="border border-line bg-white p-5 hover:border-ink transition block">
+    <a href="mailto:halo@cvelora.id?subject=Halo%20CVelora" class="border border-line bg-white p-5 hover:border-ink transition block">
       <div class="mono text-[11px] tracking-[0.08em] font-semibold">EMAIL</div>
-      <div class="serif text-[16px] mt-1">halo@cvforge.id</div>
+      <div class="serif text-[16px] mt-1">halo@cvelora.id</div>
       <div class="mono text-[11px] text-stone mt-1">Klik untuk buka email</div>
     </a>
     <div class="border border-line bg-white p-5">
@@ -55,7 +55,7 @@
 </main>
 <footer class="border-t border-line bg-paper mt-12">
   <div class="max-w-[760px] mx-auto px-5 py-6 mono text-[11px] tracking-[0.06em] text-stone flex justify-between">
-    <span>© 2026 CVForge</span>
+    <span>© 2026 CVelora</span>
     <span class="flex gap-4"><a href="builder.html" class="hover:text-ink hover:underline">BUILDER</a><a href="kebijakan.html" class="hover:text-ink hover:underline">KEBIJAKAN</a><a href="kontak.html" class="underline text-ink">KONTAK</a></span>
   </div>
 </footer>
@@ -66,11 +66,11 @@ document.getElementById('kontak-form')?.addEventListener('submit', (e)=>{
   const email=document.getElementById('k-email').value.trim();
   const pesan=document.getElementById('k-pesan').value.trim();
   if(!nama || !email || !pesan){ alert('Lengkapi nama, email, pesan dulu.'); return; }
-  const subject=encodeURIComponent('Kontak CVForge — ' + nama);
+  const subject=encodeURIComponent('Kontak CVelora — ' + nama);
   const body=encodeURIComponent('Nama: '+nama+'\nEmail: '+email+'\n\nPesan:\n'+pesan);
   document.getElementById('k-status').classList.remove('hidden');
-  location.href='mailto:halo@cvforge.id?subject='+subject+'&body='+body;
-  setTimeout(()=>{ document.getElementById('k-status').textContent='Jika email tidak terbuka, kirim manual ke halo@cvforge.id'; }, 1500);
+  location.href='mailto:halo@cvelora.id?subject='+subject+'&body='+body;
+  setTimeout(()=>{ document.getElementById('k-status').textContent='Jika email tidak terbuka, kirim manual ke halo@cvelora.id'; }, 1500);
 });
 </script>
 </body>

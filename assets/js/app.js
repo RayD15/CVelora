@@ -1,4 +1,4 @@
-const LS_KEY = 'cvforge_v1';
+const LS_KEY = 'cvelora_v1';
 const sampleData = {
   personal:{
     fullName:'Rayhand Ayandrie',
@@ -549,7 +549,7 @@ function templateCompact(){
         <div class="cv-section"><div class="mono text-[9.5px] tracking-[0.1em] font-semibold border-b border-[#ece9e3] pb-[4px]" style="color:${c}">PROYEK</div><div class="mt-[8px] space-y-[8px]">${state.projects.map(pr=>`<div class="text-[10.5px] leading-[1.5]"><span class="font-semibold">${text(pr.name)}</span> — ${text(pr.desc)} <span class="mono text-[9.5px]" style="color:${c}">[${text(pr.tech)}]</span></div>`).join('')}</div></div>
       </div>
     </div>
-    <div class="mono text-[8.5px] tracking-[0.08em] text-[#9a9a9a] text-center border-t border-[#ece9e3] mt-[16px] pt-[8px]">CVForge · Compact — dirancang untuk 1 halaman A4</div>
+    <div class="mono text-[8.5px] tracking-[0.08em] text-[#9a9a9a] text-center border-t border-[#ece9e3] mt-[16px] pt-[8px]">CVelora · Compact — dirancang untuk 1 halaman A4</div>
   </div>`;
 }
 function templateElegant(){
@@ -655,8 +655,8 @@ function setupMobileTabs(){ /* simple: stacked, no tabs */ }
 function setupOnboarding(){
   const card=document.getElementById('onboarding-card');
   if(!card) return;
-  if(localStorage.getItem('cvforge_onboarding_dismissed')) card.style.display='none';
-  const hide=()=>{ card.style.display='none'; localStorage.setItem('cvforge_onboarding_dismissed','1'); };
+  if(localStorage.getItem('cvelora_onboarding_dismissed')) card.style.display='none';
+  const hide=()=>{ card.style.display='none'; localStorage.setItem('cvelora_onboarding_dismissed','1'); };
   document.getElementById('btn-close-onboarding')?.addEventListener('click', hide);
 }
 
