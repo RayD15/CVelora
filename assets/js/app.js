@@ -1,12 +1,5 @@
 const LS_KEY = 'cvforge_v1';
-const defaultData = {
-  template:'modern',
-  color:'#0A0A0B',
-  font:'Geist',
-  layout:'two',
-  showPhoto:true,
-  skillBars:true,
-  noExperience:false,
+const sampleData = {
   personal:{
     fullName:'Rayhand Ayandrie',
     jobTitle:'Software Engineering Student',
@@ -43,6 +36,33 @@ const defaultData = {
     {name:'Indonesian', level:'Native'},
     {name:'English', level:'Intermediate'}
   ]
+};
+const defaultData = {
+  template:'modern',
+  color:'#0A0A0B',
+  font:'Geist',
+  layout:'two',
+  showPhoto:true,
+  skillBars:true,
+  noExperience:false,
+  personal:{
+    fullName:'',
+    jobTitle:'',
+    email:'',
+    phone:'',
+    location:'',
+    website:'',
+    linkedin:'',
+    github:'',
+    about:'',
+    photo:''
+  },
+  educations:[],
+  skills:[],
+  experiences:[],
+  projects:[],
+  certificates:[],
+  languages:[]
 };
 
 let state = loadState();
@@ -846,9 +866,12 @@ function bindEvents(){
   });
   const btnSample=document.getElementById('btn-load-sample');
   if(btnSample) btnSample.addEventListener('click', ()=>{
-    if(!confirm('Muat contoh? Data saat ini akan tertimpa.')) return;
+    if(!confirm('Muat contoh? Data saat ini akan tertimpa dengan data Rayhand.')) return;
+    const base=JSON.parse(JSON.stringify(defaultData));
+    state={...base, ...JSON.parse(JSON.stringify(sampleData)), template:base.template, color:base.color, font:base.font, layout:base.layout, showPhoto:base.showPhoto, skillBars:base.skillBars, noExperience:base.noExperience};
+    state.personal={...base.personal, ...sampleData.personal};
     const photoIn=document.getElementById('photo-input'); if(photoIn) photoIn.value='';
-    state=JSON.parse(JSON.stringify(defaultData)); saveState(); renderForms(); renderPreview();
+    saveState(); renderForms(); renderPreview(); showToast('Contoh dimuat — silakan ganti dengan data kamu');
   });
   const aiBtn=document.getElementById('ai-improve');
   if(aiBtn) aiBtn.addEventListener('click', ()=>{
