@@ -614,130 +614,49 @@ function templateTech(){
 
 
 
-// ===== UX HELPERS =====
+// ===== UX HELPERS — SIMPLE 3 LANGKAH =====
 function showToast(msg, ms=2400){
   const el=document.getElementById('toast'); if(!el) return;
   el.textContent=msg; el.classList.remove('hidden'); el.classList.add('show');
   clearTimeout(el._t); el._t=setTimeout(()=>{ el.classList.remove('show'); setTimeout(()=>el.classList.add('hidden'),250); }, ms);
 }
 function calcProgress(){
-  let total=0, done=0;
   const checks=[
-    !!state.personal.fullName.trim(),
-    !!state.personal.jobTitle.trim(),
-    !!state.personal.email.trim() || !!state.personal.phone.trim(),
-    state.personal.about.trim().length>20,
-    state.educations.length>0 && state.educations[0].school.trim(),
-    state.skills.length>=3,
-    (state.noExperience || state.experiences.length>0),
+    !!state.personal.fullName.trim() && !!state.personal.about.trim(),
+    state.educations.length>0 || state.skills.length>=2,
     state.projects.length>0,
-    state.certificates.length>0 || state.languages.length>0,
   ];
-  total=checks.length; done=checks.filter(Boolean).length;
-  const pct=Math.round(done/total*100);
-  return {pct, done, total};
+  const done=checks.filter(Boolean).length, total=checks.length;
+  return {pct: Math.round(done/total*100), done, total};
 }
 function updateProgress(){
   const {pct,done,total}=calcProgress();
-  const fill=document.getElementById('progress-fill'); if(fill) fill.style.width=pct+'%';
   const txt=document.getElementById('progress-text'); if(txt) txt.textContent=pct+'%';
-  const cnt=document.getElementById('progress-count'); if(cnt) cnt.textContent=done+'/'+total;
-  // stepper dots
-  const steps=[
-    {id:'sec-personal', label:'01'},
-    {id:'sec-education', label:'02'},
-    {id:'sec-skills', label:'03'},
-    {id:'sec-experience', label:'04'},
-    {id:'sec-projects', label:'05'},
-    {id:'sec-certificates', label:'06'},
-    {id:'sec-languages', label:'07'},
-  ];
-  const stepper=document.getElementById('stepper');
-  if(stepper){
-    stepper.innerHTML=steps.map((s,i)=>{
-      const done = (()=>{ 
-        if(i===0) return !!state.personal.fullName.trim() && !!state.personal.about.trim();
-        if(i===1) return state.educations.length>0 && !!state.educations[0].school.trim();
-        if(i===2) return state.skills.length>=2;
-        if(i===3) return state.noExperience || state.experiences.length>0;
-        if(i===4) return state.projects.length>0;
-        if(i===5) return state.certificates.length>0;
-        if(i===6) return state.languages.length>0;
-      })();
-      const cls= done ? 'done' : (i===0?'active':'');
-      return `<button type="button" data-jump="${s.id}" class="step-dot ${cls}" title="Loncat ke ${s.label}">${done?'✓':s.label}</button>`;
-    }).join('<span class="w-4 h-[1px] bg-line hidden sm:block"></span>');
-    stepper.querySelectorAll('[data-jump]').forEach(b=> b.addEventListener('click', ()=>{ const id=b.dataset.jump; const el=document.getElementById(id); if(el){ el.scrollIntoView({behavior:"smooth", block:"start"}); el.classList.add('ring-2','ring-ink/10'); setTimeout(()=>el.classList.remove('ring-2','ring-ink/10'),900); // expand if collapsed
-      const content=el.querySelector(".collapsible-content"); if(content && content.classList.contains("collapsed")){ content.classList.remove("collapsed"); content.style.maxHeight=content.scrollHeight+"px"; }
-    }}));
-  }
+  // 3 langkah
+  const s1 = !!state.personal.fullName.trim() && !!state.personal.about.trim();
+  const s2 = state.educations.length>0 && state.skills.length>0;
+  const s3 = state.projects.length>0;
+  const steps=[s1,s2,s3];
+  steps.forEach((ok,i)=>{
+    const el=document.getElementById('step-'+(i+1));
+    if(!el) return;
+    el.classList.toggle('done', !!ok);
+    el.classList.toggle('active', !ok && (i===0 || steps[i-1]));
+    const num=el.querySelector('.step-num'); if(num) num.textContent= ok ? '✓' : String(i+1);
+  });
 }
 function updateSummaries(){
-  const s = state;
-  const set=(id, txt)=>{ const el=document.getElementById(id); if(el) el.textContent=txt; };
-  set('summary-personal', s.personal.fullName ? '· ' + s.personal.fullName.split(' ')[0] : '· kosong');
-  set('summary-education', s.educations.length? `· ${s.educations.length} · ${s.educations[0].school.split(' ').slice(0,2).join(' ')||''}` : '· kosong');
-  set('summary-skills', s.skills.length? `· ${s.skills.length} skill` : '· kosong');
-  set('summary-experience', s.noExperience ? '· pelajar' : (s.experiences.length? `· ${s.experiences.length}` : '· kosong'));
-  set('summary-projects', s.projects.length? `· ${s.projects.length}` : '· kosong');
-  set('summary-certificates', s.certificates.length? `· ${s.certificates.length}` : '· kosong');
-  set('summary-languages', s.languages.length? `· ${s.languages.map(l=>l.name).join(', ').slice(0,18)}` : '· kosong');
-  const badge=document.getElementById('template-badge'); if(badge) badge.textContent=(s.template||'modern').toUpperCase();
-  const pr=document.getElementById('preview-template-name'); if(pr) pr.textContent=(s.template||'modern').toUpperCase();
+  const pr=document.getElementById('preview-template-name'); if(pr) pr.textContent=(state.template||'modern').toUpperCase();
   const about=document.getElementById('about'); const cnt=document.getElementById('about-count');
   if(about && cnt) cnt.textContent=about.value.length;
 }
-function setupCollapsibles(){
-  document.querySelectorAll('.collapsible').forEach(card=>{
-    const head=card.querySelector('.collapsible-head'); const content=card.querySelector('.collapsible-content');
-    if(!head || !content) return;
-    if(head.dataset.bound) return; head.dataset.bound="1";
-    head.addEventListener('click', ()=>{
-      const isCollapsed=content.classList.contains('collapsed');
-      const arrow=head.querySelector('.collapsible-arrow') || head.querySelector('span.mono:last-child');
-      if(isCollapsed){
-        content.classList.remove('collapsed'); content.style.maxHeight=content.scrollHeight+'px';
-        setTimeout(()=> content.style.maxHeight='1200px', 260);
-        if(arrow) arrow.textContent='▾';
-      } else {
-        content.style.maxHeight=content.scrollHeight+'px';
-        requestAnimationFrame(()=>{ content.classList.add('collapsed'); content.style.maxHeight='0px'; });
-        if(arrow) arrow.textContent='▸';
-      }
-    });
-  });
-}
-function setupMobileTabs(){
-  const tabForm=document.getElementById('tab-form'); const tabPrev=document.getElementById('tab-preview');
-  const panelForm=document.getElementById('panel-form'); const panelPrev=document.getElementById('panel-preview');
-  if(!tabForm || !tabPrev || !panelForm || !panelPrev) return;
-  const set=(mode)=>{
-    const isForm= mode==='form';
-    tabForm.className = isForm ? 'flex-1 py-2.5 mono text-[11px] tracking-[0.08em] font-semibold bg-ink text-white rounded-[8px]' : 'flex-1 py-2.5 mono text-[11px] tracking-[0.08em] font-semibold border border-line bg-white rounded-[8px]';
-    tabPrev.className = !isForm ? 'flex-1 py-2.5 mono text-[11px] tracking-[0.08em] font-semibold bg-ink text-white rounded-[8px]' : 'flex-1 py-2.5 mono text-[11px] tracking-[0.08em] font-semibold border border-line bg-white rounded-[8px]';
-    if(window.innerWidth < 1024){
-      panelForm.style.display = isForm ? '' : 'none';
-      panelPrev.style.display = isForm ? 'none' : 'flex';
-      if(!isForm) panelPrev.scrollIntoView({behavior:'smooth', block:'start'});
-    } else {
-      panelForm.style.display=''; panelPrev.style.display='flex';
-    }
-  };
-  tabForm.addEventListener('click', ()=> set('form'));
-  tabPrev.addEventListener('click', ()=> set('preview'));
-  // also bottom preview button
-  const bottomPrev=document.getElementById('btn-preview-mobile'); if(bottomPrev) bottomPrev.addEventListener('click', ()=> set('preview'));
-  // initial
-  set('form');
-  window.addEventListener('resize', ()=>{ if(window.innerWidth>=1024){ panelForm.style.display=''; panelPrev.style.display='flex'; } });
-}
+function setupCollapsibles(){ /* not needed — simple */ }
+function setupMobileTabs(){ /* simple: stacked, no tabs */ }
 function setupOnboarding(){
   const card=document.getElementById('onboarding-card');
   if(!card) return;
-  const dismissed=localStorage.getItem('cvforge_onboarding_dismissed');
-  if(dismissed) card.style.display='none';
+  if(localStorage.getItem('cvforge_onboarding_dismissed')) card.style.display='none';
   const hide=()=>{ card.style.display='none'; localStorage.setItem('cvforge_onboarding_dismissed','1'); };
-  document.getElementById('btn-dismiss-onboarding')?.addEventListener('click', hide);
   document.getElementById('btn-close-onboarding')?.addEventListener('click', hide);
 }
 
@@ -952,9 +871,7 @@ function doDownload(){
   }
 }
 
-// init ux
-setupCollapsibles();
-setupMobileTabs();
+// init ux simple
 setupOnboarding();
 renderForms();
 renderPreview();
