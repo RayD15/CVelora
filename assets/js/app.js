@@ -48,20 +48,50 @@ const defaultData = {
 let state = loadState();
 
 function loadState(){
+  const ALL_TEMPLATES = ['modern','minimal','creative','executive','swiss','professional','compact','elegant','tech'];
+  const VALID_FONTS = ['Geist','Inter','Roboto','Poppins','Open Sans','Montserrat'];
+  const VALID_LAYOUTS = ['two','single'];
+  const HEX_RE = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
+  let base = JSON.parse(JSON.stringify(defaultData));
   try{
     const raw = localStorage.getItem(LS_KEY);
-    if(raw){ const parsed = JSON.parse(raw); return {...JSON.parse(JSON.stringify(defaultData)), ...parsed, personal:{...defaultData.personal, ...(parsed.personal||{})}}; }
+    if(raw){
+      const parsed = JSON.parse(raw);
+      // shallow merge with validation
+      if(parsed.template && ALL_TEMPLATES.includes(parsed.template)) base.template = parsed.template;
+      if(parsed.color && HEX_RE.test(parsed.color)) base.color = parsed.color;
+      if(parsed.font && VALID_FONTS.includes(parsed.font)) base.font = parsed.font;
+      if(parsed.layout && VALID_LAYOUTS.includes(parsed.layout)) base.layout = parsed.layout;
+      if(typeof parsed.showPhoto==='boolean') base.showPhoto = parsed.showPhoto;
+      if(typeof parsed.skillBars==='boolean') base.skillBars = parsed.skillBars;
+      if(typeof parsed.noExperience==='boolean') base.noExperience = parsed.noExperience;
+      if(parsed.personal && typeof parsed.personal==='object'){
+        base.personal = {...base.personal, ...parsed.personal};
+        // sanitize photo: must be data:image/* or https, not script
+        if(base.personal.photo && !(base.personal.photo.startsWith('data:image/') || base.personal.photo.startsWith('https://') || base.personal.photo.startsWith('http://'))){
+          base.personal.photo = '';
+        }
+      }
+      if(Array.isArray(parsed.educations)) base.educations = parsed.educations.slice(0,20);
+      if(Array.isArray(parsed.skills)) base.skills = parsed.skills.slice(0,30);
+      if(Array.isArray(parsed.experiences)) base.experiences = parsed.experiences.slice(0,20);
+      if(Array.isArray(parsed.projects)) base.projects = parsed.projects.slice(0,20);
+      if(Array.isArray(parsed.certificates)) base.certificates = parsed.certificates.slice(0,20);
+      if(Array.isArray(parsed.languages)) base.languages = parsed.languages.slice(0,20);
+    }
+  }catch(e){ console.warn('loadState', e); }
+  // URL param always wins (so landing cards work even with existing save)
+  try{
+    const params = new URLSearchParams(location.search);
+    const q = params.get('template');
+    if(q){
+      const norm = q.toLowerCase().trim();
+      if(ALL_TEMPLATES.includes(norm)){ base.template = norm; }
+    }
   }catch(e){}
-  const ALL_TEMPLATES = ['modern','minimal','creative','executive','swiss','professional','compact','elegant','tech'];
-  const params = new URLSearchParams(location.search);
-  const t = params.get('template');
-  if(t && ALL_TEMPLATES.includes(t)){
-    const d = JSON.parse(JSON.stringify(defaultData));
-    d.template=t; return d;
-  }
-  return JSON.parse(JSON.stringify(defaultData));
+  return base;
 }
-function saveState(){ localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+function saveState(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){ if(e.name==='QuotaExceededError' || e.code===22){ alert('Penyimpanan penuh — foto terlalu besar. Coba kompres foto ke <500KB atau hapus beberapa project.'); } else { console.error('saveState', e); } } }
 
 function el(tag, cls, html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!==undefined) e.innerHTML=html; return e; }
 
@@ -115,10 +145,12 @@ function renderSkills(){
     `;
     c.appendChild(wrap);
   });
+  if(state.skills.length===0) c.innerHTML='<p class="mono text-[11px] text-stone text-center py-2 border border-dashed border-line">Belum ada skill — klik + TAMBAH.</p>';
 }
 function renderExperiences(){
   const c=document.getElementById('experience-list'); c.innerHTML='';
   if(state.noExperience){ c.innerHTML='<p class="mono text-[11px] text-amber-800 bg-amber-50 border border-amber-200 p-3">Mode Student aktif — Experience disembunyikan di preview. Fokus ke Project & Sertifikat.</p>'; return; }
+  if(state.experiences.length===0){ c.innerHTML='<p class="mono text-[11px] text-stone text-center py-2 border border-dashed border-line">Belum ada pengalaman — klik + TAMBAH atau centang Student.</p>'; return; }
   state.experiences.forEach((e,i)=>{
     const wrap=el('div','border border-line bg-[#FFFBF5] p-3 space-y-2');
     wrap.innerHTML=`
@@ -143,6 +175,7 @@ function renderProjects(){
     `;
     c.appendChild(wrap);
   });
+  if(state.projects.length===0) c.innerHTML='<p class="mono text-[11px] text-stone text-center py-2 border border-dashed border-line">Belum ada project — klik + TAMBAH.</p>';
 }
 function renderCertificates(){
   const c=document.getElementById('certificate-list'); c.innerHTML='';
@@ -156,6 +189,7 @@ function renderCertificates(){
     `;
     c.appendChild(wrap);
   });
+  if(state.certificates.length===0) c.innerHTML='<p class="mono text-[11px] text-stone text-center py-2 border border-dashed border-line">Belum ada sertifikat.</p>';
 }
 function renderLanguages(){
   const c=document.getElementById('language-list'); c.innerHTML='';
@@ -170,10 +204,11 @@ function renderLanguages(){
     `;
     c.appendChild(wrap);
   });
+  if(state.languages.length===0) c.innerHTML='<p class="mono text-[11px] text-stone text-center py-2 border border-dashed border-line">Belum ada bahasa.</p>';
 }
 
-function esc(s){ return (s||'').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-function text(s){ return (s||'').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function text(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
 
 // Preview templates
 const TEMPLATE_META = {
@@ -221,12 +256,12 @@ function _sectionHead(title, color){
 }
 function _photoCircle(p, size=68){
   if(!state.showPhoto) return '';
-  if(p.photo) return `<img src="${p.photo}" class="object-cover border border-white/40 shrink-0" style="width:${size}px;height:${size}px;border-radius:50%">`;
+  if(p.photo && (p.photo.startsWith('data:image/')||p.photo.startsWith('https://')) ) return `<img alt="Foto profil" src="${esc(p.photo)}" class="object-cover border border-white/40 shrink-0" style="width:${size}px;height:${size}px;border-radius:50%">`;
   return `<div class="flex items-center justify-center font-bold text-white shrink-0" style="width:${size}px;height:${size}px;border-radius:50%;background:${state.color};font-size:${Math.round(size*0.36)}px">${(p.fullName||'?').charAt(0).toUpperCase()}</div>`;
 }
 function _photoSquare(p, size=68, r=10){
   if(!state.showPhoto) return '';
-  if(p.photo) return `<img src="${p.photo}" class="object-cover border border-white/30 shrink-0" style="width:${size}px;height:${size}px;border-radius:${r}px">`;
+  if(p.photo && (p.photo.startsWith('data:image/')||p.photo.startsWith('https://')) ) return `<img alt="Foto profil" src="${esc(p.photo)}" class="object-cover border border-white/30 shrink-0" style="width:${size}px;height:${size}px;border-radius:${r}px">`;
   return `<div class="flex items-center justify-center font-bold text-white shrink-0" style="width:${size}px;height:${size}px;border-radius:${r}px;background:${state.color}">${(p.fullName||'?').charAt(0).toUpperCase()}</div>`;
 }
 
@@ -305,12 +340,7 @@ function templateMinimal(){
       <h1 class="serif text-[28px] leading-none tracking-[-0.02em] font-semibold">${text(p.fullName)||'Nama Lengkap'}</h1>
       <div class="mono text-[10.5px] tracking-[0.16em] mt-[7px] uppercase" style="color:${c}">${text(p.jobTitle)||'Job Title'}</div>
       <div class="mono text-[10px] leading-[1.6] mt-[10px] text-[#6b6b6b] flex flex-wrap justify-center gap-x-[10px] gap-y-1">
-        ${p.email?`<span>${text(p.email)}</span>`:''}
-        ${p.phone?`<span class="text-[#d6d0c2]">·</span><span>${text(p.phone)}</span>`:''}
-        ${p.location?`<span class="text-[#d6d0c2]">·</span><span>${text(p.location)}</span>`:''}
-        ${p.website?`<span class="text-[#d6d0c2]">·</span><span>${text(p.website)}</span>`:''}
-        ${p.linkedin?`<span class="text-[#d6d0c2]">·</span><span>${text(p.linkedin)}</span>`:''}
-        ${p.github?`<span class="text-[#d6d0c2]">·</span><span>${text(p.github)}</span>`:''}
+        ${[p.email?text(p.email):'', p.phone?text(p.phone):'', p.location?text(p.location):'', p.website?text(p.website):'', p.linkedin?text(p.linkedin):'', p.github?text(p.github):''].filter(Boolean).map((s,i)=> (i?' <span class="text-[#d6d0c2]">·</span> ':'') + '<span>'+s+'</span>').join('')}
       </div>
       <div class="h-[1px] bg-[#ece9e3] mt-[18px]"></div>
       <div class="h-[2px] w-[28px] mx-auto -mt-[1px]" style="background:${c}"></div>
@@ -396,7 +426,7 @@ function templateExecutive(){
       <div class="flex-1 min-w-0">
         <h1 class="serif text-[24px] leading-none tracking-[-0.02em] font-semibold">${text(p.fullName)||'Nama Lengkap'}</h1>
         <div class="mono text-[10px] tracking-[0.14em] mt-[5px] uppercase" style="color:${c}">${text(p.jobTitle)||'Job Title'}</div>
-        <div class="mono text-[10px] leading-[1.6] mt-[8px] text-[#6b6b6b] flex flex-wrap gap-x-[10px]">${p.email?`<span>${text(p.email)}</span>`:''}${p.phone?`<span>· ${text(p.phone)}</span>`:''}${p.location?`<span>· ${text(p.location)}</span>`:''}${p.website?`<span>· ${text(p.website)}</span>`:''}</div>
+        <div class="mono text-[10px] leading-[1.6] mt-[8px] text-[#6b6b6b] flex flex-wrap gap-x-[10px]">${[p.email,p.phone,p.location,p.website].filter(Boolean).map(v=>text(v)).join(' · ')}</div>
       </div>
     </div>
     <div class="h-[1px] bg-[#ece9e3] my-[18px]"></div>
@@ -481,7 +511,7 @@ function templateCompact(){
     <div class="flex justify-between gap-[16px] items-start border-b-[2px] pb-[14px]" style="border-color:${c}">
       <div class="min-w-0">
         <h1 class="serif text-[20px] leading-none tracking-[-0.01em] font-semibold">${text(p.fullName)||'Nama Lengkap'} <span class="mono text-[10px] tracking-[0.08em] font-normal ml-[8px] align-middle" style="color:${c}">${text(p.jobTitle)||'Job Title'}</span></h1>
-        <div class="mono text-[10px] leading-[1.6] mt-[6px] text-[#6b6b6b] flex flex-wrap gap-x-[8px]">${p.email?`<span>${text(p.email)}</span>`:''}${p.phone?`<span>· ${text(p.phone)}</span>`:''}${p.location?`<span>· ${text(p.location)}</span>`:''}${p.website?`<span>· ${text(p.website)}</span>`:''}${p.linkedin?`<span>· ${text(p.linkedin)}</span>`:''}</div>
+        <div class="mono text-[10px] leading-[1.6] mt-[8px] text-[#6b6b6b] flex flex-wrap gap-x-[10px]">${[p.email,p.phone,p.location,p.linkedin].filter(Boolean).map(v=>text(v)).join(' · ')}</div>
       </div>
       ${state.showPhoto && p.photo ? `<img src="${p.photo}" class="w-[52px] h-[52px] rounded-[6px] object-cover border border-[#ece9e3] shrink-0">` : ''}
     </div>
@@ -579,42 +609,78 @@ function updateTemplateUI(){
 
 // Event wiring
 function bindEvents(){
-  // personal
+  // personal - with null guard
   ['fullName','jobTitle','email','phone','location','website','linkedin','github','about'].forEach(id=>{
-    document.getElementById(id).addEventListener('input', e=>{
+    const el=document.getElementById(id); if(!el) return;
+    el.addEventListener('input', e=>{
       state.personal[id]=e.target.value; saveState(); renderPreview();
     });
   });
-  document.getElementById('font-select').addEventListener('change', e=>{state.font=e.target.value; saveState(); renderPreview();});
-  document.getElementById('layout-select').addEventListener('change', e=>{state.layout=e.target.value; saveState(); renderPreview();});
-  document.getElementById('show-photo').addEventListener('change', e=>{state.showPhoto=e.target.checked; saveState(); renderPreview();});
-  document.getElementById('skill-bars').addEventListener('change', e=>{state.skillBars=e.target.checked; saveState(); renderPreview();});
-  document.getElementById('no-exp').addEventListener('change', e=>{state.noExperience=e.target.checked; saveState(); renderForms(); renderPreview();});
-  document.getElementById('photo-input').addEventListener('change', e=>{
+  const fontSel=document.getElementById('font-select'); if(fontSel) fontSel.addEventListener('change', e=>{state.font=e.target.value; saveState(); renderPreview();});
+  const layoutSel=document.getElementById('layout-select');
+  const updateLayoutUI=()=>{
+    if(!layoutSel) return;
+    const onlyModern = state.template==='modern';
+    layoutSel.disabled=!onlyModern;
+    layoutSel.title= onlyModern ? '' : 'Layout hanya untuk Modern — template lain single-column';
+    layoutSel.style.opacity= onlyModern ? '1' : '0.5';
+  };
+  if(layoutSel) layoutSel.addEventListener('change', e=>{state.layout=e.target.value; saveState(); renderPreview();});
+  const showPhoto=document.getElementById('show-photo'); if(showPhoto) showPhoto.addEventListener('change', e=>{state.showPhoto=e.target.checked; saveState(); renderPreview();});
+  const skillBars=document.getElementById('skill-bars'); if(skillBars){
+    const updateSkillUI=()=>{
+      const affects = ['modern','executive'].includes(state.template);
+      skillBars.disabled=false;
+      skillBars.title= affects ? '' : 'Hanya Modern & Executive yang pakai bar — template lain selalu pakai tag (ATS-friendly)';
+      // keep enabled but hint
+    };
+    skillBars.addEventListener('change', e=>{state.skillBars=e.target.checked; saveState(); renderPreview();});
+    // expose for updateTemplateUI
+    window._updateSkillBarsUI=updateSkillUI; updateSkillUI();
+  }
+  const noExp=document.getElementById('no-exp'); if(noExp) noExp.addEventListener('change', e=>{state.noExperience=e.target.checked; saveState(); renderForms(); renderPreview();});
+  // expose layout updater
+  window._updateLayoutUI=updateLayoutUI; updateLayoutUI();
+  const photoInput=document.getElementById('photo-input');
+  if(photoInput) photoInput.addEventListener('change', e=>{
     const f=e.target.files[0]; if(!f) return;
-    if(f.size>2*1024*1024){ alert('Maks 2MB'); return;}
-    const r=new FileReader(); r.onload=()=>{state.personal.photo=r.result; saveState(); renderPreview();}; r.readAsDataURL(f);
+    const validTypes=['image/jpeg','image/png','image/webp','image/jpg'];
+    if(f.type && !validTypes.includes(f.type) && !f.type.startsWith('image/')){ alert('Format foto harus JPG/PNG/WebP'); e.target.value=''; return; }
+    if(f.type==='image/svg+xml'){ alert('SVG tidak diizinkan'); e.target.value=''; return; }
+    if(f.size>2*1024*1024){ alert('Maks 2MB — kompres foto dulu'); e.target.value=''; return;}
+    const r=new FileReader();
+    r.onerror=()=>{ alert('Gagal membaca file'); e.target.value=''; };
+    r.onload=()=>{
+      if(!r.result || typeof r.result!=='string' || !r.result.startsWith('data:image/')){ alert('File bukan gambar valid'); return; }
+      state.personal.photo=r.result; saveState(); renderPreview();
+    };
+    try{ r.readAsDataURL(f); }catch(err){ alert('Gagal membaca file'); }
   });
   // template
-  document.querySelectorAll('.template-btn').forEach(b=> b.addEventListener('click', ()=>{state.template=b.dataset.template; saveState(); renderForms(); renderPreview();}));
-  document.querySelectorAll('.color-btn').forEach(b=> b.addEventListener('click', ()=>{state.color=b.dataset.color; document.getElementById('custom-color').value=state.color; saveState(); renderPreview(); updateTemplateUI();}));
-  document.getElementById('custom-color').addEventListener('input', e=>{state.color=e.target.value; saveState(); renderPreview(); updateTemplateUI();});
+  document.querySelectorAll('.template-btn').forEach(b=> b.addEventListener('click', ()=>{state.template=b.dataset.template; saveState(); renderForms(); renderPreview(); if(window._updateLayoutUI) window._updateLayoutUI(); if(window._updateSkillBarsUI) window._updateSkillBarsUI(); }));
+  document.querySelectorAll('.color-btn').forEach(b=> b.addEventListener('click', ()=>{const c=b.dataset.color; if(!/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(c)) return; state.color=c; const cc=document.getElementById('custom-color'); if(cc) cc.value=state.color; const hx=document.getElementById('color-hex'); if(hx) hx.textContent=state.color.toUpperCase(); saveState(); renderPreview(); updateTemplateUI();}));
+  const customColor=document.getElementById('custom-color'); if(customColor) customColor.addEventListener('input', e=>{const c=e.target.value; if(!/^#([0-9a-f]{6})$/i.test(c)) return; state.color=c; const hx=document.getElementById('color-hex'); if(hx) hx.textContent=c.toUpperCase(); saveState(); renderPreview(); updateTemplateUI();});
 
   // delegated inputs
+  const ALLOWED_KEYS={education:['school','major','start','end','desc'],skill:['name','level'],experience:['position','company','location','start','end','desc'],project:['name','desc','tech','url','github'],certificate:['name','issuer','year','url'],language:['name','level']};
   document.addEventListener('input', e=>{
     const t=e.target; if(!t.dataset.t) return;
-    const idx=parseInt(t.dataset.i), key=t.dataset.k, type=t.dataset.t;
+    const idx=parseInt(t.dataset.i,10), key=t.dataset.k, type=t.dataset.t;
+    if(isNaN(idx) || !key || key==='__proto__' || key==='constructor' || key==='prototype') return;
+    const allowed=ALLOWED_KEYS[type]; if(!allowed || !allowed.includes(key)) return;
     const arr = mapType(type);
-    if(!arr[idx]) return;
-    arr[idx][key] = t.type==='range' ? parseInt(t.value) : t.value;
-    if(t.type==='range') t.nextElementSibling.textContent = t.value + '%';
+    if(!arr || !arr[idx]) return;
+    arr[idx][key] = t.type==='range' ? (parseInt(t.value,10)||0) : t.value;
+    if(t.type==='range' && t.nextElementSibling) t.nextElementSibling.textContent = t.value + '%';
     saveState(); renderPreview();
   });
   document.addEventListener('change', e=>{
     const t=e.target; if(!t.dataset.t) return;
-    const idx=parseInt(t.dataset.i), key=t.dataset.k, type=t.dataset.t;
+    const idx=parseInt(t.dataset.i,10), key=t.dataset.k, type=t.dataset.t;
+    if(key==='__proto__'||key==='constructor'||key==='prototype') return;
     const arr = mapType(type);
-    if(type==='language' && key==='level'){ arr[idx][key]=t.value; saveState(); renderPreview();}
+    if(!arr || !arr[idx]) return;
+    if(type==='language' && key==='level'){ const v=['Native','Fluent','Intermediate','Beginner'].includes(t.value)?t.value:'Intermediate'; arr[idx][key]=v; saveState(); renderPreview();}
   });
   document.addEventListener('click', e=>{
     const del=e.target.closest('[data-del]');
@@ -626,33 +692,55 @@ function bindEvents(){
     if(add){ handleAdd(add.dataset.add); }
   });
 
-  document.getElementById('btn-download').addEventListener('click', doDownload);
+  const dl=document.getElementById('btn-download'); if(dl) dl.addEventListener('click', doDownload);
   const mob=document.getElementById('btn-download-mobile'); if(mob) mob.addEventListener('click', doDownload);
-  document.getElementById('btn-print').addEventListener('click', ()=>window.print());
-  document.getElementById('btn-reset').addEventListener('click', ()=>{
-    if(confirm('Reset semua data?')){ localStorage.removeItem(LS_KEY); state=JSON.parse(JSON.stringify(defaultData)); saveState(); renderForms(); renderPreview();}
+  const pr=document.getElementById('btn-print'); if(pr) pr.addEventListener('click', ()=>window.print());
+  const btnReset=document.getElementById('btn-reset');
+  if(btnReset) btnReset.addEventListener('click', ()=>{
+    if(confirm('Reset semua data? Data yang sudah diisi akan hilang.')){
+      localStorage.removeItem(LS_KEY);
+      const photoIn=document.getElementById('photo-input'); if(photoIn) photoIn.value='';
+      state=JSON.parse(JSON.stringify(defaultData));
+      // clear URL template param
+      const u=new URL(location.href); u.searchParams.delete('template'); history.replaceState(null,'',u);
+      saveState(); renderForms(); renderPreview();
+    }
   });
-  document.getElementById('btn-save').addEventListener('click', ()=>{saveState(); alert('Tersimpan ✓');});
-  document.getElementById('btn-load-sample').addEventListener('click', ()=>{
+  const btnSave=document.getElementById('btn-save');
+  if(btnSave) btnSave.addEventListener('click', ()=>{
+    try{ saveState(); btnSave.textContent='TERSIMPAN ✓'; setTimeout(()=>btnSave.textContent='SIMPAN',1500); }catch(e){ alert('Gagal simpan'); }
+  });
+  const btnSample=document.getElementById('btn-load-sample');
+  if(btnSample) btnSample.addEventListener('click', ()=>{
+    if(!confirm('Muat contoh? Data saat ini akan tertimpa.')) return;
+    const photoIn=document.getElementById('photo-input'); if(photoIn) photoIn.value='';
     state=JSON.parse(JSON.stringify(defaultData)); saveState(); renderForms(); renderPreview();
   });
-  document.getElementById('ai-improve').addEventListener('click', ()=>{
+  const aiBtn=document.getElementById('ai-improve');
+  if(aiBtn) aiBtn.addEventListener('click', ()=>{
     const cur=state.personal.about||'';
-    if(!cur.trim()){ alert('Isi About Me terlebih dahulu.'); return;}
-    // local "AI" improve: capitalize, trim, add professional suffix if short
-    let improved = cur.trim();
-    // simple polish: ensure starts capital, ends with period
+    const el=document.getElementById('about');
+    if(!cur.trim()){ alert('Isi About Me dulu (2-3 kalimat tentang kamu).'); if(el) el.focus(); return;}
+    const prev=cur;
+    let improved = cur.trim().replace(/\s+/g,' ');
     improved = improved.charAt(0).toUpperCase() + improved.slice(1);
     if(!/[.!?]$/.test(improved)) improved+='.';
-    // replace "saya" informal tweaks
-    improved = improved.replace(/\bsaya\b/gi,'Saya').replace(/\bgw\b/gi,'saya').replace(/\bsuka\b/gi,'memiliki ketertarikan pada');
-    // inject professional flavor if very short
-    if(improved.split(' ').length < 15){
-      improved += ' Berkomitmen untuk terus belajar, bekerja secara kolaboratif, dan memberikan kontribusi terbaik.';
-    }
-    state.personal.about = improved;
-    document.getElementById('about').value = improved;
-    saveState(); renderPreview();
+    improved = improved.replace(/\bgw\b/gi,'saya').replace(/\bsuka banget\b/gi,'memiliki ketertarikan pada').replace(/\bsuka\b/gi,'tertarik pada');
+    // jangan tambah kalimat panjang otomatis — hanya rapikan
+    if(improved.length > 600){ improved = improved.slice(0,600).trim(); if(!/[.!?]$/.test(improved)) improved+='.'; }
+    if(improved===prev){ aiBtn.textContent='SUDAH RAPI ✓'; setTimeout(()=>aiBtn.textContent='PERBAIKI KALIMAT →',1500); return; }
+    aiBtn.textContent='MEMPERBAIKI…';
+    setTimeout(()=>{
+      state.personal.about = improved;
+      if(el) el.value = improved;
+      saveState(); renderPreview();
+      aiBtn.textContent='BATALKAN';
+      const undo=()=>{ state.personal.about=prev; if(el) el.value=prev; saveState(); renderPreview(); aiBtn.textContent='PERBAIKI KALIMAT →'; aiBtn.removeEventListener('click', undo); bindEvents(); };
+      const handler=()=>{ undo(); aiBtn.removeEventListener('click', handler); };
+      // single undo click
+      aiBtn.addEventListener('click', handler, {once:true});
+      setTimeout(()=>{ if(aiBtn.textContent==='BATALKAN') aiBtn.textContent='PERBAIKI KALIMAT →'; }, 4000);
+    }, 250);
   });
 }
 
@@ -665,6 +753,9 @@ function mapType(t){
   if(t==='language') return state.languages;
 }
 function handleAdd(type){
+  const caps={education:12,skill:20,experience:15,project:15,certificate:12,language:8};
+  const arr=mapType(type); const cap=caps[type]||10;
+  if(arr.length>=cap){ alert('Maksimal '+cap+' item untuk '+type); return; }
   if(type==='education') state.educations.push({school:'',major:'',start:'',end:'',desc:''});
   if(type==='skill') state.skills.push({name:'',level:70});
   if(type==='experience') state.experiences.push({position:'',company:'',location:'',start:'',end:'',desc:''});
@@ -675,21 +766,26 @@ function handleAdd(type){
 }
 
 function doDownload(){
-  const name=(state.personal.fullName||'CV').trim().replace(/\s+/g,'_') + '_CV.pdf';
+  const safe=(state.personal.fullName||'CV').trim().replace(/\s+/g,'_').replace(/[^a-zA-Z0-9_\-]/g,'') || 'CV';
+  const name=safe + '_CV.pdf';
   const el=document.getElementById('cv-preview');
+  if(!el){ alert('Preview tidak ditemukan'); return; }
+  const btn=document.getElementById('btn-download'); const btnM=document.getElementById('btn-download-mobile');
+  [btn,btnM].forEach(b=>{ if(b){ b.disabled=true; b.dataset.oldText=b.textContent; b.textContent='MEMPROSES…'; }});
+  const isMobile = window.innerWidth < 768;
   const opt={
     margin:0,
     filename:name,
-    image:{type:'jpeg', quality:0.98},
-    html2canvas:{scale:2, useCORS:true, backgroundColor:'#ffffff'},
+    image:{type:'jpeg', quality:0.92},
+    html2canvas:{scale: isMobile ? 1.5 : 2, useCORS:true, backgroundColor:'#ffffff', logging:false},
     jsPDF:{unit:'mm', format:'a4', orientation:'portrait'},
     pagebreak:{mode:['css','legacy']}
   };
-  // use html2pdf if available else print
+  const done=()=>{ [btn,btnM].forEach(b=>{ if(b){ b.disabled=false; if(b.dataset.oldText) b.textContent=b.dataset.oldText; }}); };
   if(window.html2pdf){
-    window.html2pdf().set(opt).from(el).save();
+    window.html2pdf().set(opt).from(el).save().then(done).catch(e=>{ console.error(e); alert('Gagal export PDF: '+ (e.message||e)); done(); if(!isMobile) window.print(); });
   } else {
-    window.print();
+    window.print(); done();
   }
 }
 
