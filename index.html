@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CVForge — Buat CV Profesional dalam 10 Menit</title>
+<meta name="description" content="CVForge membantu pelajar, mahasiswa & fresh graduate membuat CV profesional dengan mudah, cepat, dan ATS-friendly.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/app.css">
+<script>
+tailwind.config={theme:{extend:{colors:{primary:'#16A34A',dark:'#0F172A',muted:'#64748b',soft:'#F8FAFC',border:'#E2E8F0'}}}}
+</script>
+<style>html{scroll-behavior:smooth}</style>
+</head>
+<body class="bg-soft text-dark antialiased">
+
+<!-- NAV -->
+<nav class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-border">
+  <div class="max-w-[1120px] mx-auto px-4 sm:px-6 h-[64px] flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2 font-extrabold text-[20px] tracking-tight">
+      <span class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white text-sm">◆</span>
+      CVForge
+    </a>
+    <div class="hidden md:flex items-center gap-8 text-sm font-medium text-muted">
+      <a href="#template" class="hover:text-dark">Template</a>
+      <a href="#keunggulan" class="hover:text-dark">Keunggulan</a>
+      <a href="#cara" class="hover:text-dark">Cara Kerja</a>
+      <a href="#faq" class="hover:text-dark">FAQ</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="builder.html" class="hidden sm:inline-flex px-4 py-2 text-sm font-semibold">Masuk</a>
+      <a href="builder.html" class="inline-flex items-center gap-2 bg-primary hover:bg-green-700 text-white px-5 py-2.5 rounded-full text-sm font-semibold transition">Buat CV Sekarang →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="max-w-[1120px] mx-auto px-4 sm:px-6 pt-10 sm:pt-16 pb-8">
+  <div class="grid lg:grid-cols-2 gap-10 items-center">
+    <div>
+      <div class="inline-flex items-center gap-2 bg-green-50 border border-green-200 text-green-700 px-3 py-1 rounded-full text-xs font-semibold">✨ Gratis • Tanpa daftar • ATS-Friendly</div>
+      <h1 class="mt-5 text-[34px] sm:text-[48px] font-extrabold leading-[1.05] tracking-tight">
+        Buat CV profesional<br>
+        <span class="text-primary">dalam 10 menit.</span>
+      </h1>
+      <p class="mt-4 text-[16px] leading-7 text-muted max-w-[520px]">
+        CVForge membantu pelajar SMK, mahasiswa & fresh graduate membuat CV yang rapi, modern, dan siap kirim untuk PKL, beasiswa, atau kerja — tanpa ribet desain.
+      </p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="builder.html" class="inline-flex items-center gap-2 bg-primary hover:bg-green-700 text-white px-7 py-3.5 rounded-full font-semibold shadow-lg shadow-green-200">Buat CV Sekarang →</a>
+        <a href="#template" class="inline-flex items-center gap-2 bg-white border border-border px-6 py-3.5 rounded-full font-semibold hover:bg-slate-50">Lihat Template</a>
+      </div>
+      <div class="mt-6 flex items-center gap-4 text-xs text-muted">
+        <span class="flex items-center gap-1.5">● <b class="text-dark">12.000+</b> CV dibuat</span>
+        <span class="flex items-center gap-1.5">● 4.9/5 rating</span>
+        <span class="flex items-center gap-1.5">● PDF A4 siap cetak</span>
+      </div>
+    </div>
+
+    <!-- HERO PREVIEW MOCK -->
+    <div class="relative">
+      <div class="bg-white rounded-[20px] border border-border shadow-[0_20px_60px_rgba(0,0,0,0.08)] p-4 sm:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex gap-1.5"><span class="w-3 h-3 rounded-full bg-red-400"></span><span class="w-3 h-3 rounded-full bg-yellow-400"></span><span class="w-3 h-3 rounded-full bg-green-400"></span></div>
+          <span class="text-xs font-medium text-muted">Live Preview — Modern Template</span>
+          <span class="text-xs bg-green-50 text-green-700 px-2 py-1 rounded-full font-semibold">ATS ✓</span>
+        </div>
+        <div class="border border-border rounded-xl overflow-hidden grid grid-cols-[110px_1fr] sm:grid-cols-[160px_1fr] text-[11px] leading-4">
+          <div class="bg-slate-900 text-white p-4 sm:p-5">
+            <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-white/20 mx-auto mb-3"></div>
+            <div class="h-2 bg-white/90 rounded w-3/4 mx-auto"></div>
+            <div class="h-1.5 bg-white/40 rounded w-1/2 mx-auto mt-1.5"></div>
+            <div class="mt-5 space-y-2">
+              <div class="h-1.5 bg-white/20 rounded"></div><div class="h-1.5 bg-white/20 rounded w-5/6"></div><div class="h-1.5 bg-white/20 rounded w-4/6"></div>
+            </div>
+            <div class="mt-5">
+              <div class="text-[9px] tracking-widest opacity-60">SKILLS</div>
+              <div class="mt-2 space-y-1.5"><div class="h-1 bg-white/20 rounded"></div><div class="h-1 bg-white/20 rounded"></div><div class="h-1 bg-white/20 rounded"></div></div>
+            </div>
+          </div>
+          <div class="p-4 sm:p-5 bg-white text-slate-700">
+            <div class="h-2 bg-slate-900 rounded w-1/3"></div>
+            <div class="h-1.5 bg-slate-200 rounded w-full mt-3"></div><div class="h-1.5 bg-slate-200 rounded w-5/6 mt-1.5"></div>
+            <div class="mt-4 h-1.5 bg-slate-900 rounded w-1/4"></div>
+            <div class="mt-2 space-y-1.5"><div class="h-1.5 bg-slate-100 rounded"></div><div class="h-1.5 bg-slate-100 rounded"></div></div>
+            <div class="mt-4 h-1.5 bg-slate-900 rounded w-1/4"></div>
+            <div class="mt-2 grid grid-cols-2 gap-2"><div class="border rounded p-2"><div class="h-1.5 bg-slate-200 rounded"></div><div class="h-1 bg-slate-100 rounded mt-1.5"></div></div><div class="border rounded p-2"><div class="h-1.5 bg-slate-200 rounded"></div><div class="h-1 bg-slate-100 rounded mt-1.5"></div></div></div>
+          </div>
+        </div>
+        <div class="mt-4 flex items-center justify-between text-xs">
+          <span class="text-muted">Auto-save • Real-time preview</span>
+          <span class="bg-dark text-white px-3 py-1.5 rounded-full font-semibold">Download PDF</span>
+        </div>
+      </div>
+      <!-- floating badge -->
+      <div class="hidden sm:flex absolute -right-4 top-8 bg-white border border-border shadow-xl rounded-2xl px-4 py-3 items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-green-100 flex items-center justify-center">✓</div>
+        <div><div class="text-sm font-bold leading-none">CV siap kirim</div><div class="text-xs text-muted">Tanpa edit manual</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEMPLATE SHOWCASE -->
+<section id="template" class="max-w-[1120px] mx-auto px-4 sm:px-6 py-10">
+  <div class="text-center max-w-2xl mx-auto">
+    <h2 class="text-[28px] sm:text-[32px] font-extrabold tracking-tight">3 Template profesional, siap pakai</h2>
+    <p class="text-muted mt-2">Pilih gaya yang sesuai — semua template ATS-friendly dan bisa kustom warna & font.</p>
+  </div>
+  <div class="grid md:grid-cols-3 gap-5 mt-8">
+    <!-- Modern -->
+    <div class="bg-white rounded-2xl border border-border p-3 shadow-sm">
+      <div class="rounded-xl border border-border overflow-hidden h-[260px] bg-white grid grid-cols-[96px_1fr] text-[9px] leading-3">
+        <div class="bg-[#0F172A] text-white p-3"><div class="w-10 h-10 rounded-full bg-white/20 mx-auto"></div><div class="mt-3 space-y-1"><div class="h-1 bg-white/30 rounded"></div><div class="h-1 bg-white/20 rounded w-3/4"></div></div></div>
+        <div class="p-3"><div class="h-1.5 bg-slate-900 w-1/2 rounded"></div><div class="h-1 bg-slate-200 rounded mt-2"></div></div>
+      </div>
+      <div class="p-3">
+        <div class="font-bold">Modern</div><div class="text-xs text-muted">Dua kolom, tegas, cocok untuk RPL & Teknik</div>
+        <a href="builder.html?template=modern" class="mt-3 inline-flex w-full justify-center bg-dark text-white rounded-full py-2 text-sm font-semibold">Gunakan Template →</a>
+      </div>
+    </div>
+    <!-- Minimal -->
+    <div class="bg-white rounded-2xl border border-border p-3 shadow-sm">
+      <div class="rounded-xl border border-border overflow-hidden h-[260px] bg-white p-4 text-[9px]">
+        <div class="text-center border-b pb-3"><div class="h-2 w-24 bg-slate-900 mx-auto rounded"></div><div class="h-1 w-32 bg-slate-400 mx-auto rounded mt-1.5"></div></div>
+        <div class="mt-3 h-1 bg-slate-900 w-16 rounded"></div><div class="h-1 bg-slate-100 rounded mt-2"></div>
+      </div>
+      <div class="p-3">
+        <div class="font-bold">Minimal — ATS</div><div class="text-xs text-muted">Typography bersih, paling aman untuk ATS</div>
+        <a href="builder.html?template=minimal" class="mt-3 inline-flex w-full justify-center bg-white border border-border rounded-full py-2 text-sm font-semibold">Gunakan Template →</a>
+      </div>
+    </div>
+    <!-- Creative -->
+    <div class="bg-white rounded-2xl border border-border p-3 shadow-sm">
+      <div class="rounded-xl border border-border overflow-hidden h-[260px] bg-white text-[9px]">
+        <div class="h-[56px] bg-primary"></div>
+        <div class="p-3 -mt-6"><div class="w-10 h-10 rounded-full border-2 border-white bg-slate-200"></div><div class="h-1.5 w-20 bg-slate-900 rounded mt-2"></div></div>
+      </div>
+      <div class="p-3">
+        <div class="font-bold">Creative</div><div class="text-xs text-muted">Visual & warna, cocok untuk desain & freelancer</div>
+        <a href="builder.html?template=creative" class="mt-3 inline-flex w-full justify-center bg-white border border-border rounded-full py-2 text-sm font-semibold">Gunakan Template →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEUNGGULAN -->
+<section id="keunggulan" class="bg-white border-y border-border">
+  <div class="max-w-[1120px] mx-auto px-4 sm:px-6 py-12">
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="rounded-2xl border border-border p-6 bg-soft"><div class="w-10 h-10 rounded-xl bg-white border flex items-center justify-center">⚡</div><h3 class="font-bold mt-3">Live Preview</h3><p class="text-sm text-muted mt-1">Setiap ketikan langsung terlihat di preview tanpa refresh.</p></div>
+      <div class="rounded-2xl border border-border p-6 bg-soft"><div class="w-10 h-10 rounded-xl bg-white border flex items-center justify-center">🎨</div><h3 class="font-bold mt-3">Kustomisasi Lengkap</h3><p class="text-sm text-muted mt-1">Ganti warna, font, layout 1/2 kolom sesuai selera.</p></div>
+      <div class="rounded-2xl border border-border p-6 bg-soft"><div class="w-10 h-10 rounded-xl bg-white border flex items-center justify-center">📄</div><h3 class="font-bold mt-3">PDF A4 Siap Cetak</h3><p class="text-sm text-muted mt-1">Export 1 klik, text selectable, tidak terpotong.</p></div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6 mt-6">
+      <div class="rounded-2xl border border-border p-6"><h3 class="font-bold">Untuk Pelajar</h3><p class="text-sm text-muted mt-1">Opsi “Belum punya pengalaman” — tonjolkan project & sertifikat.</p></div>
+      <div class="rounded-2xl border border-border p-6"><h3 class="font-bold">ATS-Friendly</h3><p class="text-sm text-muted mt-1">Struktur heading yang terbaca sistem rekrutmen.</p></div>
+      <div class="rounded-2xl border border-border p-6"><h3 class="font-bold">Simpan & Lanjut Nanti</h3><p class="text-sm text-muted mt-1">Data tersimpan otomatis di browser, bisa edit kapan saja.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CARA KERJA -->
+<section id="cara" class="max-w-[1120px] mx-auto px-4 sm:px-6 py-12">
+  <h2 class="text-2xl font-extrabold text-center">Cara kerja — 4 langkah jadi</h2>
+  <div class="grid md:grid-cols-4 gap-4 mt-8">
+    <div class="bg-white border border-border rounded-2xl p-6 text-center"><div class="w-12 h-12 rounded-full bg-dark text-white flex items-center justify-center mx-auto font-bold">1</div><div class="font-bold mt-3">Isi Data Diri</div><p class="text-sm text-muted mt-1">Nama, kontak, about, pendidikan, skill, project</p></div>
+    <div class="bg-white border border-border rounded-2xl p-6 text-center"><div class="w-12 h-12 rounded-full bg-dark text-white flex items-center justify-center mx-auto font-bold">2</div><div class="font-bold mt-3">Pilih Template</div><p class="text-sm text-muted mt-1">Modern, Minimal, atau Creative — ganti kapan saja</p></div>
+    <div class="bg-white border border-border rounded-2xl p-6 text-center"><div class="w-12 h-12 rounded-full bg-dark text-white flex items-center justify-center mx-auto font-bold">3</div><div class="font-bold mt-3">Kustomisasi</div><p class="text-sm text-muted mt-1">Warna, font, layout & foto profil</p></div>
+    <div class="bg-white border border-border rounded-2xl p-6 text-center"><div class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center mx-auto font-bold">4</div><div class="font-bold mt-3">Download PDF</div><p class="text-sm text-muted mt-1">1 klik jadi file Rayhand_Ayandrie_CV.pdf</p></div>
+  </div>
+  <div class="text-center mt-8"><a href="builder.html" class="inline-flex bg-primary hover:bg-green-700 text-white px-8 py-3.5 rounded-full font-semibold">Buat CV Sekarang →</a></div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="bg-white border-y border-border">
+  <div class="max-w-[800px] mx-auto px-4 sm:px-6 py-12">
+    <h2 class="text-2xl font-extrabold text-center">FAQ</h2>
+    <div class="mt-8 divide-y border rounded-2xl">
+      <details class="p-5 group open:bg-soft"><summary class="font-semibold cursor-pointer list-none flex justify-between">Apakah gratis? <span class="text-muted group-open:rotate-180 transition">⌄</span></summary><p class="text-sm text-muted mt-2">Ya, MVP CVForge gratis dan berjalan langsung di browser tanpa perlu daftar.</p></details>
+      <details class="p-5 group"><summary class="font-semibold cursor-pointer list-none flex justify-between">Apakah CV-nya ATS-friendly? <span class="text-muted">⌄</span></summary><p class="text-sm text-muted mt-2">Template Minimal dirancang khusus ATS. Hindari bar skill jika melamar via ATS — gunakan daftar skill.</p></details>
+      <details class="p-5 group"><summary class="font-semibold cursor-pointer list-none flex justify-between">Bisakah tanpa pengalaman kerja? <span class="text-muted">⌄</span></summary><p class="text-sm text-muted mt-2">Bisa. Centang “Belum punya pengalaman” dan tonjolkan project, organisasi, dan sertifikat.</p></details>
+      <details class="p-5 group"><summary class="font-semibold cursor-pointer list-none flex justify-between">Apakah data saya aman? <span class="text-muted">⌄</span></summary><p class="text-sm text-muted mt-2">Data disimpan lokal di browser (localStorage). Tidak dikirim ke server pada versi MVP.</p></details>
+      <details class="p-5 group"><summary class="font-semibold cursor-pointer list-none flex justify-between">Bagaimana cara download PDF? <span class="text-muted">⌄</span></summary><p class="text-sm text-muted mt-2">Klik “Download PDF” di builder — file A4, text selectable, siap cetak/kirim.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="max-w-[1120px] mx-auto px-4 sm:px-6 py-8 text-sm text-muted flex flex-col sm:flex-row gap-4 justify-between">
+  <div>© 2026 CVForge. Dibuat untuk pelajar & fresh graduate Indonesia.</div>
+  <div class="flex gap-4"><a href="builder.html" class="hover:text-dark">Builder</a><a href="#" class="hover:text-dark">Kebijakan</a><a href="#" class="hover:text-dark">Kontak</a></div>
+</footer>
+
+</body>
+</html>
