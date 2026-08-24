@@ -116,6 +116,7 @@ function renderForms(){
   renderProjects();
   renderCertificates();
   renderLanguages();
+  try{ updateProgress(); updateSummaries(); }catch(e){}
 }
 
 function renderEducation(){
@@ -239,6 +240,7 @@ function renderPreview(){
   };
   const fn = map[state.template] || templateModern;
   root.innerHTML = fn();
+  try{ updateProgress(); updateSummaries(); }catch(e){}
 }
 
 /* ---------- helper: tidy primitives ---------- */
@@ -591,6 +593,136 @@ function templateTech(){
 
 
 
+
+// ===== UX HELPERS =====
+function showToast(msg, ms=2400){
+  const el=document.getElementById('toast'); if(!el) return;
+  el.textContent=msg; el.classList.remove('hidden'); el.classList.add('show');
+  clearTimeout(el._t); el._t=setTimeout(()=>{ el.classList.remove('show'); setTimeout(()=>el.classList.add('hidden'),250); }, ms);
+}
+function calcProgress(){
+  let total=0, done=0;
+  const checks=[
+    !!state.personal.fullName.trim(),
+    !!state.personal.jobTitle.trim(),
+    !!state.personal.email.trim() || !!state.personal.phone.trim(),
+    state.personal.about.trim().length>20,
+    state.educations.length>0 && state.educations[0].school.trim(),
+    state.skills.length>=3,
+    (state.noExperience || state.experiences.length>0),
+    state.projects.length>0,
+    state.certificates.length>0 || state.languages.length>0,
+  ];
+  total=checks.length; done=checks.filter(Boolean).length;
+  const pct=Math.round(done/total*100);
+  return {pct, done, total};
+}
+function updateProgress(){
+  const {pct,done,total}=calcProgress();
+  const fill=document.getElementById('progress-fill'); if(fill) fill.style.width=pct+'%';
+  const txt=document.getElementById('progress-text'); if(txt) txt.textContent=pct+'%';
+  const cnt=document.getElementById('progress-count'); if(cnt) cnt.textContent=done+'/'+total;
+  // stepper dots
+  const steps=[
+    {id:'sec-personal', label:'01'},
+    {id:'sec-education', label:'02'},
+    {id:'sec-skills', label:'03'},
+    {id:'sec-experience', label:'04'},
+    {id:'sec-projects', label:'05'},
+    {id:'sec-certificates', label:'06'},
+    {id:'sec-languages', label:'07'},
+  ];
+  const stepper=document.getElementById('stepper');
+  if(stepper){
+    stepper.innerHTML=steps.map((s,i)=>{
+      const done = (()=>{ 
+        if(i===0) return !!state.personal.fullName.trim() && !!state.personal.about.trim();
+        if(i===1) return state.educations.length>0 && !!state.educations[0].school.trim();
+        if(i===2) return state.skills.length>=2;
+        if(i===3) return state.noExperience || state.experiences.length>0;
+        if(i===4) return state.projects.length>0;
+        if(i===5) return state.certificates.length>0;
+        if(i===6) return state.languages.length>0;
+      })();
+      const cls= done ? 'done' : (i===0?'active':'');
+      return `<button type="button" data-jump="${s.id}" class="step-dot ${cls}" title="Loncat ke ${s.label}">${done?'✓':s.label}</button>`;
+    }).join('<span class="w-4 h-[1px] bg-line hidden sm:block"></span>');
+    stepper.querySelectorAll('[data-jump]').forEach(b=> b.addEventListener('click', ()=>{ const id=b.dataset.jump; const el=document.getElementById(id); if(el){ el.scrollIntoView({behavior:"smooth", block:"start"}); el.classList.add('ring-2','ring-ink/10'); setTimeout(()=>el.classList.remove('ring-2','ring-ink/10'),900); // expand if collapsed
+      const content=el.querySelector(".collapsible-content"); if(content && content.classList.contains("collapsed")){ content.classList.remove("collapsed"); content.style.maxHeight=content.scrollHeight+"px"; }
+    }}));
+  }
+}
+function updateSummaries(){
+  const s = state;
+  const set=(id, txt)=>{ const el=document.getElementById(id); if(el) el.textContent=txt; };
+  set('summary-personal', s.personal.fullName ? '· ' + s.personal.fullName.split(' ')[0] : '· kosong');
+  set('summary-education', s.educations.length? `· ${s.educations.length} · ${s.educations[0].school.split(' ').slice(0,2).join(' ')||''}` : '· kosong');
+  set('summary-skills', s.skills.length? `· ${s.skills.length} skill` : '· kosong');
+  set('summary-experience', s.noExperience ? '· pelajar' : (s.experiences.length? `· ${s.experiences.length}` : '· kosong'));
+  set('summary-projects', s.projects.length? `· ${s.projects.length}` : '· kosong');
+  set('summary-certificates', s.certificates.length? `· ${s.certificates.length}` : '· kosong');
+  set('summary-languages', s.languages.length? `· ${s.languages.map(l=>l.name).join(', ').slice(0,18)}` : '· kosong');
+  const badge=document.getElementById('template-badge'); if(badge) badge.textContent=(s.template||'modern').toUpperCase();
+  const pr=document.getElementById('preview-template-name'); if(pr) pr.textContent=(s.template||'modern').toUpperCase();
+  const about=document.getElementById('about'); const cnt=document.getElementById('about-count');
+  if(about && cnt) cnt.textContent=about.value.length;
+}
+function setupCollapsibles(){
+  document.querySelectorAll('.collapsible').forEach(card=>{
+    const head=card.querySelector('.collapsible-head'); const content=card.querySelector('.collapsible-content');
+    if(!head || !content) return;
+    // avoid binding twice
+    if(head.dataset.bound) return; head.dataset.bound="1";
+    // Don't toggle when clicking + TAMBAH inside header - stop propagation there
+    card.querySelectorAll('[data-add]').forEach(b=> b.addEventListener('click', e=> e.stopPropagation()));
+    head.addEventListener('click', ()=>{
+      const isCollapsed=content.classList.contains('collapsed');
+      if(isCollapsed){
+        content.classList.remove('collapsed'); content.style.maxHeight=content.scrollHeight+'px';
+        setTimeout(()=> content.style.maxHeight='1200px', 260);
+        head.querySelector('span.mono:last-child') && (head.querySelector('span.mono:last-child').textContent='▾');
+      } else {
+        content.style.maxHeight=content.scrollHeight+'px';
+        requestAnimationFrame(()=>{ content.classList.add('collapsed'); content.style.maxHeight='0px'; });
+        head.querySelector('span.mono:last-child') && (head.querySelector('span.mono:last-child').textContent='▸');
+      }
+    });
+  });
+}
+function setupMobileTabs(){
+  const tabForm=document.getElementById('tab-form'); const tabPrev=document.getElementById('tab-preview');
+  const panelForm=document.getElementById('panel-form'); const panelPrev=document.getElementById('panel-preview');
+  if(!tabForm || !tabPrev || !panelForm || !panelPrev) return;
+  const set=(mode)=>{
+    const isForm= mode==='form';
+    tabForm.className = isForm ? 'flex-1 py-2.5 mono text-[11px] tracking-[0.08em] font-semibold bg-ink text-white rounded-[8px]' : 'flex-1 py-2.5 mono text-[11px] tracking-[0.08em] font-semibold border border-line bg-white rounded-[8px]';
+    tabPrev.className = !isForm ? 'flex-1 py-2.5 mono text-[11px] tracking-[0.08em] font-semibold bg-ink text-white rounded-[8px]' : 'flex-1 py-2.5 mono text-[11px] tracking-[0.08em] font-semibold border border-line bg-white rounded-[8px]';
+    if(window.innerWidth < 1024){
+      panelForm.style.display = isForm ? '' : 'none';
+      panelPrev.style.display = isForm ? 'none' : 'flex';
+      if(!isForm) panelPrev.scrollIntoView({behavior:'smooth', block:'start'});
+    } else {
+      panelForm.style.display=''; panelPrev.style.display='flex';
+    }
+  };
+  tabForm.addEventListener('click', ()=> set('form'));
+  tabPrev.addEventListener('click', ()=> set('preview'));
+  // also bottom preview button
+  const bottomPrev=document.getElementById('btn-preview-mobile'); if(bottomPrev) bottomPrev.addEventListener('click', ()=> set('preview'));
+  // initial
+  set('form');
+  window.addEventListener('resize', ()=>{ if(window.innerWidth>=1024){ panelForm.style.display=''; panelPrev.style.display='flex'; } });
+}
+function setupOnboarding(){
+  const card=document.getElementById('onboarding-card');
+  if(!card) return;
+  const dismissed=localStorage.getItem('cvforge_onboarding_dismissed');
+  if(dismissed) card.style.display='none';
+  const hide=()=>{ card.style.display='none'; localStorage.setItem('cvforge_onboarding_dismissed','1'); };
+  document.getElementById('btn-dismiss-onboarding')?.addEventListener('click', hide);
+  document.getElementById('btn-close-onboarding')?.addEventListener('click', hide);
+}
+
 function updateTemplateUI(){
   document.querySelectorAll('.template-btn').forEach(b=>{
     const active = b.dataset.template===state.template;
@@ -598,7 +730,9 @@ function updateTemplateUI(){
     b.classList.toggle('bg-[#FFFBF5]', active);
     b.classList.toggle('border-line', !active);
     b.style.boxShadow = active ? 'inset 0 0 0 1px #0A0A0B' : '';
+    b.setAttribute('aria-pressed', String(active));
   });
+  try{ updateProgress(); updateSummaries(); }catch(e){}
   document.querySelectorAll('.color-btn').forEach(b=>{
     const active = b.dataset.color===state.color;
     b.style.outline = active ? '2px solid #0A0A0B' : 'none';
@@ -766,6 +900,14 @@ function handleAdd(type){
 }
 
 function doDownload(){
+  const nameEl=document.getElementById('fullName');
+  if(!state.personal.fullName.trim()){
+    showToast('Isi Nama Lengkap dulu di 01 — PERSONAL');
+    if(nameEl){ nameEl.focus(); nameEl.style.borderColor='#ef4444'; setTimeout(()=>nameEl.style.borderColor='',1600); }
+    const sec=document.getElementById('sec-personal'); const cont=sec?.querySelector('.collapsible-content'); if(cont && cont.classList.contains('collapsed')) cont.classList.remove('collapsed');
+    document.getElementById('sec-personal')?.scrollIntoView({behavior:'smooth', block:'start'});
+    return;
+  }
   const safe=(state.personal.fullName||'CV').trim().replace(/\s+/g,'_').replace(/[^a-zA-Z0-9_\-]/g,'') || 'CV';
   const name=safe + '_CV.pdf';
   const el=document.getElementById('cv-preview');
@@ -789,8 +931,13 @@ function doDownload(){
   }
 }
 
-// init
+// init ux
+setupCollapsibles();
+setupMobileTabs();
+setupOnboarding();
 renderForms();
 renderPreview();
 bindEvents();
+try{ document.getElementById('about')?.addEventListener('input', ()=>{ const c=document.getElementById('about-count'); if(c) c.textContent=document.getElementById('about').value.length; updateProgress(); }); }catch(e){}
+
 // auto-save debounce also handled per input via saveState
