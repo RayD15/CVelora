@@ -79,7 +79,7 @@ Semua template support ganti warna & font. Konten ikut tinggi kertas (tidak koso
 
 ## Kebijakan
 
-Data tetap di browser (`localStorage`). Tidak dikirim ke server. Hapus via **RESET** di builder. Lihat `kebijakan.html`. Kontak: `halo@cvelora.id` — `kontak.html`.
+Data tetap di browser (`localStorage`). Tidak dikirim ke server. Hapus via **RESET** di builder. Lihat `kebijakan.html`. Kontak: `erhaye1510@gmail.com` — `kontak.html`.
 
 ## Roadmap
 
