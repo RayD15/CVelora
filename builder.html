@@ -40,13 +40,13 @@
 <div class="bg-white border-b border-line no-print">
   <div class="max-w-[1440px] mx-auto px-4 py-3">
     <div class="flex items-center gap-0 max-w-[560px]">
-      <div class="step active" id="step-1"><span class="step-num">1</span><span class="mono text-[11px] hidden sm:inline">Data Diri</span></div>
+      <button type="button" class="step active" id="step-1" data-jump="sec-personal"><span class="step-num">1</span><span class="mono text-[11px] hidden sm:inline">Data Diri</span></button>
       <div class="step-line"></div>
-      <div class="step" id="step-2"><span class="step-num">2</span><span class="mono text-[11px] hidden sm:inline">Pendidikan & Skill</span></div>
+      <button type="button" class="step" id="step-2" data-jump="sec-edu-skill"><span class="step-num">2</span><span class="mono text-[11px] hidden sm:inline">Pendidikan & Skill</span></button>
       <div class="step-line"></div>
-      <div class="step" id="step-3"><span class="step-num">3</span><span class="mono text-[11px] hidden sm:inline">Karya & Selesai</span></div>
+      <button type="button" class="step" id="step-3" data-jump="sec-projects"><span class="step-num">3</span><span class="mono text-[11px] hidden sm:inline">Karya & Selesai</span></button>
     </div>
-    <p class="mono text-[11px] text-stone mt-2">Isi urut 1 → 2 → 3. Preview kanan langsung jadi — ganti template kapan saja.</p>
+    <p class="mono text-[11px] text-stone mt-2">Klik <b class="text-ink">1/2/3</b> untuk loncat — atau scroll, preview kanan ikut berubah.</p>
   </div>
 </div>
 
@@ -63,31 +63,36 @@
 
       <!-- 01 PERSONAL -->
       <div id="sec-personal" class="border border-line bg-white">
-        <div class="px-4 py-3 border-b border-line bg-[#FFFBF5]"><h2 class="mono text-[11px] tracking-[0.12em] font-semibold">01 — DATA DIRI</h2><p class="mono text-[11px] text-stone mt-1">Wajib: nama + tentang kamu.</p></div>
+        <div class="px-4 py-3 border-b border-line bg-[#FFFBF5]"><h2 class="mono text-[11px] tracking-[0.12em] font-semibold">01 — DATA DIRI</h2><p class="mono text-[11px] text-stone mt-1">Wajib: nama + tentang kamu. Kontak bisa diisi nanti.</p></div>
         <div class="p-4 space-y-3">
           <div class="grid grid-cols-2 gap-3">
             <div><label for="fullName" class="form-label">Nama Lengkap *</label><input id="fullName" required class="form-input mt-1.5" placeholder="Rayhand Ayandrie" autocomplete="name"><p id="err-fullName" class="mono text-[10px] text-red-600 hidden mt-1">Isi nama dulu.</p></div>
             <div><label for="jobTitle" class="form-label">Ingin melamar sebagai</label><input id="jobTitle" class="form-input mt-1.5" placeholder="Siswa RPL / Frontend Intern"></div>
           </div>
           <div><label for="about" class="form-label">Tentang kamu — 2 kalimat jujur</label><textarea id="about" rows="3" class="form-input mt-1.5" placeholder="Contoh: Siswa RPL yang suka bikin website. Pernah buat inventaris sekolah pakai PHP & MySQL."></textarea><div class="mono text-[10px] text-stone mt-1 flex justify-between"><span><span id="about-count">0</span>/400</span><button type="button" id="ai-improve" class="border border-line px-2 py-0.5 hover:border-ink">RAPIKAN →</button></div></div>
-          <div class="grid grid-cols-2 gap-3">
-            <div><label for="email" class="form-label">Email</label><input id="email" type="email" class="form-input mt-1.5" placeholder="email@contoh.com" autocomplete="email"></div>
-            <div><label for="phone" class="form-label">WA / Telepon</label><input id="phone" type="tel" class="form-input mt-1.5" placeholder="0812..." autocomplete="tel"></div>
-          </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div><label for="location" class="form-label">Lokasi</label><input id="location" class="form-input mt-1.5" placeholder="Jakarta"></div>
-            <div><label for="photo-input" class="form-label">Foto (opsional)</label><input id="photo-input" type="file" accept="image/png, image/jpeg, image/webp" class="form-input mt-1.5 mono text-[11px]"></div>
-          </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div><label for="linkedin" class="form-label">LinkedIn (opsional)</label><input id="linkedin" type="url" class="form-input mt-1.5" placeholder="https://linkedin.com/in/..."></div>
-            <div><label for="github" class="form-label">GitHub (opsional)</label><input id="github" type="url" class="form-input mt-1.5" placeholder="https://github.com/..."></div>
-          </div>
-          <input id="website" type="hidden">
+          <details class="border border-line bg-[#FFFBF5] group">
+            <summary class="px-3 py-2 mono text-[11px] tracking-[0.06em] font-semibold cursor-pointer list-none flex justify-between items-center">KONTAK & FOTO (OPSIONAL) <span class="text-stone group-open:rotate-180 transition">▾</span></summary>
+            <div class="p-3 space-y-3 bg-white border-t border-line">
+              <div class="grid grid-cols-2 gap-3">
+                <div><label for="email" class="form-label">Email</label><input id="email" type="email" class="form-input mt-1.5" placeholder="email@contoh.com" autocomplete="email"></div>
+                <div><label for="phone" class="form-label">WA / Telepon</label><input id="phone" type="tel" class="form-input mt-1.5" placeholder="0812..." autocomplete="tel"></div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div><label for="location" class="form-label">Lokasi</label><input id="location" class="form-input mt-1.5" placeholder="Jakarta"></div>
+                <div><label for="photo-input" class="form-label">Foto</label><input id="photo-input" type="file" accept="image/png, image/jpeg, image/webp" class="form-input mt-1.5 mono text-[11px]"></div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div><label for="linkedin" class="form-label">LinkedIn</label><input id="linkedin" type="url" class="form-input mt-1.5" placeholder="https://linkedin.com/in/..."></div>
+                <div><label for="github" class="form-label">GitHub</label><input id="github" type="url" class="form-input mt-1.5" placeholder="https://github.com/..."></div>
+              </div>
+              <input id="website" type="hidden">
+            </div>
+          </details>
         </div>
       </div>
 
       <!-- 02 PENDIDIKAN & SKILL -->
-      <div class="border border-line bg-white">
+      <div id="sec-edu-skill" class="border border-line bg-white">
         <div class="px-4 py-3 border-b border-line bg-[#FFFBF5]"><h2 class="mono text-[11px] tracking-[0.12em] font-semibold">02 — PENDIDIKAN & SKILL</h2><p class="mono text-[11px] text-stone mt-1">Tulis sekolah terbaru + 4-6 skill utama.</p></div>
         <div class="p-4 space-y-5">
           <div>
@@ -97,14 +102,14 @@
           <div class="h-[1px] bg-line"></div>
           <div>
             <div class="flex items-center justify-between"><label class="form-label">Skill — 6 paling relevan</label><button type="button" data-add="skill" class="mono text-[11px] border border-ink bg-ink text-white px-3 py-1 hover:bg-black">+ TAMBAH</button></div>
-            <label class="mono text-[11px] flex items-center gap-2 mt-2"><input id="skill-bars" type="checkbox" checked> tampilkan level % (matikan kalau kirim via portal ATS)</label>
+            <label class="mono text-[11px] flex items-center gap-2 mt-2"><input id="skill-bars" type="checkbox" checked> tampilkan level % (matikan untuk lamaran online seperti JobStreet/Glints)</label>
             <div id="skill-list" class="mt-2 space-y-2"></div>
           </div>
         </div>
       </div>
 
       <!-- 03 KARYA -->
-      <div class="border border-line bg-white">
+      <div id="sec-projects" class="border border-line bg-white">
         <div class="px-4 py-3 border-b border-line bg-[#FFFBF5]"><h2 class="mono text-[11px] tracking-[0.12em] font-semibold">03 — KARYA & PROYEK</h2><p class="mono text-[11px] text-stone mt-1">Paling penting untuk pelajar — tulis project nyata.</p></div>
         <div class="p-4 space-y-4">
           <div id="project-list" class="space-y-3"></div>
@@ -113,7 +118,7 @@
       </div>
 
       <!-- TAMBAHAN OPSIONAL — collapsed default -->
-      <details class="border border-line bg-white group">
+      <details id="sec-tambahan" class="border border-line bg-white group">
         <summary class="px-4 py-3 mono text-[11px] tracking-[0.08em] font-semibold cursor-pointer list-none flex justify-between items-center">TAMBAHAN (OPSIONAL) — Pengalaman / Sertifikat / Bahasa <span class="text-stone group-open:rotate-180 transition">▾</span></summary>
         <div class="p-4 space-y-5 border-t border-line">
           <div>
@@ -149,16 +154,16 @@
         <h3 class="mono text-[11px] tracking-[0.08em] font-semibold">GANTI TAMPILAN — 9 TEMPLATE</h3>
         <span class="mono text-[10px] text-stone" id="preview-template-name">MODERN</span>
       </div>
-      <div class="grid grid-cols-3 sm:grid-cols-9 gap-1.5 mt-3">
-        <button type="button" data-template="modern" aria-pressed="false" class="template-btn border p-1.5 text-center bg-white hover:border-ink"><span class="mono text-[9px] font-semibold">MODERN</span><span class="mono text-[7px] block text-emerald-600">ATS OK</span></button>
-        <button type="button" data-template="minimal" aria-pressed="false" class="template-btn border p-1.5 text-center bg-white hover:border-ink"><span class="mono text-[9px] font-semibold">MINIMAL</span><span class="mono text-[7px] block text-emerald-600">ATS</span></button>
-        <button type="button" data-template="creative" aria-pressed="false" class="template-btn border p-1.5 text-center bg-white hover:border-ink"><span class="mono text-[9px] font-semibold">CREATIVE</span></button>
-        <button type="button" data-template="executive" aria-pressed="false" class="template-btn border p-1.5 text-center bg-white hover:border-ink"><span class="mono text-[9px] font-semibold">EXEC</span></button>
-        <button type="button" data-template="swiss" aria-pressed="false" class="template-btn border p-1.5 text-center bg-white hover:border-ink"><span class="mono text-[9px] font-semibold">SWISS</span></button>
-        <button type="button" data-template="professional" aria-pressed="false" class="template-btn border p-1.5 text-center bg-white hover:border-ink"><span class="mono text-[9px] font-semibold">PRO</span></button>
-        <button type="button" data-template="compact" aria-pressed="false" class="template-btn border p-1.5 text-center bg-white hover:border-ink"><span class="mono text-[9px] font-semibold">COMPACT</span><span class="mono text-[7px] block text-emerald-600">ATS</span></button>
-        <button type="button" data-template="elegant" aria-pressed="false" class="template-btn border p-1.5 text-center bg-white hover:border-ink"><span class="mono text-[9px] font-semibold">ELEGANT</span></button>
-        <button type="button" data-template="tech" aria-pressed="false" class="template-btn border p-1.5 text-center bg-white hover:border-ink"><span class="mono text-[9px] font-semibold">TECH</span></button>
+      <div class="grid grid-cols-3 sm:grid-cols-9 gap-2 mt-3">
+        <button type="button" data-template="modern" aria-pressed="false" class="template-btn border bg-white p-1 hover:border-ink text-left"><div class="aspect-[3/4] border bg-white grid grid-cols-[7px_1fr] overflow-hidden"><div class="bg-ink"></div><div class="p-1"><div class="h-1 bg-ink w-3/4"></div></div></div><div class="mono text-[8px] font-semibold mt-1 leading-none">MODERN</div><span class="mono text-[7px] text-emerald-600">ATS OK</span></button>
+        <button type="button" data-template="minimal" aria-pressed="false" class="template-btn border bg-white p-1 hover:border-ink text-left"><div class="aspect-[3/4] border bg-white p-1"><div class="h-1 bg-ink w-8 mx-auto"></div><div class="h-px bg-ink/20 mt-1"></div></div><div class="mono text-[8px] font-semibold mt-1 leading-none">MINIMAL</div><span class="mono text-[7px] text-emerald-600">ATS</span></button>
+        <button type="button" data-template="creative" aria-pressed="false" class="template-btn border bg-white p-1 hover:border-ink text-left"><div class="aspect-[3/4] border overflow-hidden"><div class="h-3 bg-ink"></div><div class="w-3 h-3 rounded-full bg-[#E8E0D5] border-2 border-white -mt-1 ml-1"></div></div><div class="mono text-[8px] font-semibold mt-1 leading-none">CREATIVE</div></button>
+        <button type="button" data-template="executive" aria-pressed="false" class="template-btn border bg-white p-1 hover:border-ink text-left"><div class="aspect-[3/4] border bg-white p-1"><div class="h-px bg-ink"></div><div class="w-3 h-3 rounded-full bg-ink mt-1"></div></div><div class="mono text-[8px] font-semibold mt-1 leading-none">EXEC</div></button>
+        <button type="button" data-template="swiss" aria-pressed="false" class="template-btn border bg-white p-1 hover:border-ink text-left"><div class="aspect-[3/4] border grid grid-cols-[5px_1fr] overflow-hidden"><div class="bg-[#E11D48]"></div><div class="p-1"><div class="h-1 bg-ink w-3/4"></div></div></div><div class="mono text-[8px] font-semibold mt-1 leading-none">SWISS</div></button>
+        <button type="button" data-template="professional" aria-pressed="false" class="template-btn border bg-white p-1 hover:border-ink text-left"><div class="aspect-[3/4] border bg-white grid grid-cols-[6px_1fr] overflow-hidden"><div class="bg-[#F1F1EC] border-r"></div><div class="p-1"><div class="h-1 bg-ink w-2/3"></div></div></div><div class="mono text-[8px] font-semibold mt-1 leading-none">PRO</div></button>
+        <button type="button" data-template="compact" aria-pressed="false" class="template-btn border bg-white p-1 hover:border-ink text-left"><div class="aspect-[3/4] border bg-white p-1"><div class="h-px bg-ink"></div><div class="grid grid-cols-2 gap-0.5 mt-1"><div class="h-2 border"></div><div class="h-2 border"></div></div></div><div class="mono text-[8px] font-semibold mt-1 leading-none">COMPACT</div><span class="mono text-[7px] text-emerald-600">ATS</span></button>
+        <button type="button" data-template="elegant" aria-pressed="false" class="template-btn border bg-white p-1 hover:border-ink text-left"><div class="aspect-[3/4] border bg-white p-1 text-center"><div class="mono text-[5px]">CV</div><div class="h-px bg-ink/30 mt-0.5"></div></div><div class="mono text-[8px] font-semibold mt-1 leading-none">ELEGANT</div></button>
+        <button type="button" data-template="tech" aria-pressed="false" class="template-btn border bg-white p-1 hover:border-ink text-left"><div class="aspect-[3/4] border bg-[#0B1220] p-1"><div class="mono text-[5px] text-emerald-400">~/cv</div></div><div class="mono text-[8px] font-semibold mt-1 leading-none">TECH</div></button>
       </div>
       <div class="grid grid-cols-2 gap-3 mt-3">
         <label class="form-label">Warna <span id="color-hex" class="mono text-[10px] font-normal normal-case">#0A0A0B</span>

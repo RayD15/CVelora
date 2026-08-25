@@ -632,7 +632,6 @@ function calcProgress(){
 function updateProgress(){
   const {pct,done,total}=calcProgress();
   const txt=document.getElementById('progress-text'); if(txt) txt.textContent=pct+'%';
-  // 3 langkah
   const s1 = !!state.personal.fullName.trim() && !!state.personal.about.trim();
   const s2 = state.educations.length>0 && state.skills.length>0;
   const s3 = state.projects.length>0;
@@ -643,6 +642,23 @@ function updateProgress(){
     el.classList.toggle('done', !!ok);
     el.classList.toggle('active', !ok && (i===0 || steps[i-1]));
     const num=el.querySelector('.step-num'); if(num) num.textContent= ok ? '✓' : String(i+1);
+  });
+  // auto-buka tambahan jika sudah ada data
+  const tambahan=document.getElementById('sec-tambahan');
+  if(tambahan && (state.experiences.length>0 || state.certificates.length>0 || state.languages.length>0 || state.noExperience)){
+    tambahan.open=true;
+  }
+}
+function setupStepperClicks(){
+  ['sec-personal','sec-edu-skill','sec-projects'].forEach((id, idx)=>{
+    const btn=document.getElementById('step-'+(idx+1));
+    if(btn && !btn.dataset.bound){
+      btn.dataset.bound="1";
+      btn.addEventListener('click', ()=>{
+        const target=document.getElementById(id);
+        if(target){ target.scrollIntoView({behavior:'smooth', block:'start'}); target.classList.add('ring-1','ring-ink/20'); setTimeout(()=>target.classList.remove('ring-1','ring-ink/20'),900); }
+      });
+    }
   });
 }
 function updateSummaries(){
@@ -873,6 +889,7 @@ function doDownload(){
 
 // init ux simple
 setupOnboarding();
+setupStepperClicks();
 renderForms();
 renderPreview();
 bindEvents();
